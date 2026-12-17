@@ -80,6 +80,18 @@ public class Route {
         return naverRouteList.stream().map(naverRoute -> Route.from(naverRoute, searchId, routeRequestDTO)).toList();
     }
 
+    /** 소요 시간(ms). 값이 없거나 숫자가 아니면 null */
+    public Long getDurationMillis() {
+        if (duration == null || duration.isBlank()) {
+            return null;
+        }
+        try {
+            return Long.parseLong(duration.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
     public static Point convertStringToPoint(String location) {
         String[] locationArr = location.split(",");
         double longitude = Double.parseDouble(locationArr[0]);

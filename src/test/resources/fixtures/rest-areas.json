@@ -1,0 +1,2126 @@
+[
+    {
+        "name": "대천(목포)",
+        "latitude": 36.372995,
+        "longitude": 126.555684,
+        "routeName": "서해안선",
+        "restAreaId": 1,
+        "accessBearing": 172,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "대천(서울)",
+        "latitude": 36.374457,
+        "longitude": 126.558327,
+        "routeName": "서해안선",
+        "restAreaId": 2,
+        "accessBearing": 352,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "덕유산(하남)",
+        "latitude": 35.816481,
+        "longitude": 127.646149,
+        "routeName": "통영대전선",
+        "restAreaId": 3,
+        "accessBearing": 10,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "덕유산(통영)",
+        "latitude": 35.813428,
+        "longitude": 127.643173,
+        "routeName": "통영대전선",
+        "restAreaId": 4,
+        "accessBearing": 190,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "덕평(강릉)",
+        "latitude": 37.241456,
+        "longitude": 127.390189,
+        "routeName": "영동선",
+        "restAreaId": 5,
+        "accessBearing": 93,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "동명(부산)",
+        "latitude": 36.0069901,
+        "longitude": 128.546504,
+        "routeName": "중앙선",
+        "restAreaId": 6,
+        "accessBearing": 154,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "동명(춘천)",
+        "latitude": 36.006426,
+        "longitude": 128.5493901,
+        "routeName": "중앙선",
+        "restAreaId": 7,
+        "accessBearing": 333,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "동해(삼척)",
+        "latitude": 37.601776,
+        "longitude": 129.073636,
+        "routeName": "동해선(속초-삼척)",
+        "restAreaId": 8,
+        "accessBearing": 139,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "마장(하남)(상)",
+        "latitude": 37.263849,
+        "longitude": 127.407043,
+        "routeName": "중부선",
+        "restAreaId": 9,
+        "accessBearing": 323,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "망향(부산)",
+        "latitude": 36.8556501,
+        "longitude": 127.180929,
+        "routeName": "경부선",
+        "restAreaId": 10,
+        "accessBearing": 205,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "매송(목포)",
+        "latitude": 37.265084,
+        "longitude": 126.888544,
+        "routeName": "서해안선",
+        "restAreaId": 11,
+        "accessBearing": 213,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "매송(서울)",
+        "latitude": 37.264769,
+        "longitude": 126.891795,
+        "routeName": "서해안선",
+        "restAreaId": 12,
+        "accessBearing": 33,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "문경(양평)",
+        "latitude": 36.621068,
+        "longitude": 128.1523901,
+        "routeName": "중부내륙선",
+        "restAreaId": 13,
+        "accessBearing": 332,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "문경(창원)",
+        "latitude": 36.620549,
+        "longitude": 128.149982,
+        "routeName": "중부내륙선",
+        "restAreaId": 14,
+        "accessBearing": 153,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "문막(강릉)",
+        "latitude": 37.335469,
+        "longitude": 127.8582201,
+        "routeName": "영동선",
+        "restAreaId": 15,
+        "accessBearing": 36,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "문막(인천)",
+        "latitude": 37.297853,
+        "longitude": 127.817261,
+        "routeName": "영동선",
+        "restAreaId": 16,
+        "accessBearing": 197,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "문산(순천)",
+        "latitude": 35.171374,
+        "longitude": 128.151591,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 17,
+        "accessBearing": 253,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "문의청남대(영덕)",
+        "latitude": 36.542544,
+        "longitude": 127.483797,
+        "routeName": "서산영덕선(청주-영덕)",
+        "restAreaId": 18,
+        "accessBearing": 118,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "문의청남대(청주)",
+        "latitude": 36.544083,
+        "longitude": 127.484613,
+        "routeName": "서산영덕선(청주-영덕)",
+        "restAreaId": 19,
+        "accessBearing": 299,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "백양사(순천)",
+        "latitude": 35.394425,
+        "longitude": 126.805361,
+        "routeName": "호남선",
+        "restAreaId": 20,
+        "accessBearing": 184,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "백양사(천안)",
+        "latitude": 35.393018,
+        "longitude": 126.807376,
+        "routeName": "호남선",
+        "restAreaId": 21,
+        "accessBearing": 3,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "벌곡(논산)",
+        "latitude": 36.217974,
+        "longitude": 127.273468,
+        "routeName": "호남지선",
+        "restAreaId": 22,
+        "accessBearing": 211,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "벌곡(대전)",
+        "latitude": 36.210451,
+        "longitude": 127.270542,
+        "routeName": "호남지선",
+        "restAreaId": 23,
+        "accessBearing": 29,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "보성녹차(순천)",
+        "latitude": 34.807313,
+        "longitude": 127.181003,
+        "routeName": "남해선(영암-순천)",
+        "restAreaId": 24,
+        "accessBearing": 99,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "보성녹차(영암)",
+        "latitude": 34.807313,
+        "longitude": 127.181003,
+        "routeName": "남해선(영암-순천)",
+        "restAreaId": 25,
+        "accessBearing": 239,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "부안고려청자(목포)",
+        "latitude": 35.671628,
+        "longitude": 126.732073,
+        "routeName": "서해안선",
+        "restAreaId": 26,
+        "accessBearing": 210,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "부안고려청자(서울)",
+        "latitude": 35.671598,
+        "longitude": 126.734592,
+        "routeName": "서해안선",
+        "restAreaId": 27,
+        "accessBearing": 30,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "부여백제(공주)",
+        "latitude": 36.258352,
+        "longitude": 126.8000701,
+        "routeName": "서천공주선",
+        "restAreaId": 28,
+        "accessBearing": 38,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "부여백제(서천)",
+        "latitude": 36.258383,
+        "longitude": 126.796755,
+        "routeName": "서천공주선",
+        "restAreaId": 29,
+        "accessBearing": 216,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "사천(부산)",
+        "latitude": 35.073173,
+        "longitude": 128.010802,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 30,
+        "accessBearing": 93,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "사천(순천)",
+        "latitude": 35.074968,
+        "longitude": 128.012589,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 31,
+        "accessBearing": 267,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "산청(대전)",
+        "latitude": 35.333522,
+        "longitude": 127.938998,
+        "routeName": "통영대전선",
+        "restAreaId": 32,
+        "accessBearing": 351,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "산청(통영)",
+        "latitude": 35.333504,
+        "longitude": 127.937049,
+        "routeName": "통영대전선",
+        "restAreaId": 33,
+        "accessBearing": 172,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "서산(목포)",
+        "latitude": 36.742991,
+        "longitude": 126.565029,
+        "routeName": "서해안선",
+        "restAreaId": 34,
+        "accessBearing": 192,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "서산(서울)",
+        "latitude": 36.734194,
+        "longitude": 126.566302,
+        "routeName": "서해안선",
+        "restAreaId": 35,
+        "accessBearing": 10,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "서여주(양평)",
+        "latitude": 37.278607,
+        "longitude": 127.580501,
+        "routeName": "중부내륙선",
+        "restAreaId": 36,
+        "accessBearing": 354,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "서여주(창원)",
+        "latitude": 37.279412,
+        "longitude": 127.578083,
+        "routeName": "중부내륙선",
+        "restAreaId": 37,
+        "accessBearing": 176,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "서울만남(부산)",
+        "latitude": 37.460166,
+        "longitude": 127.041908,
+        "routeName": "경부선",
+        "restAreaId": 38,
+        "accessBearing": 142,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "서천(목포)",
+        "latitude": 36.129505,
+        "longitude": 126.626485,
+        "routeName": "서해안선",
+        "restAreaId": 39,
+        "accessBearing": 144,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "서천(서울)",
+        "latitude": 36.131929,
+        "longitude": 126.627834,
+        "routeName": "서해안선",
+        "restAreaId": 40,
+        "accessBearing": 328,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "선산(양평)",
+        "latitude": 36.277941,
+        "longitude": 128.249296,
+        "routeName": "중부내륙선",
+        "restAreaId": 41,
+        "accessBearing": 318,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "선산(창원)",
+        "latitude": 36.274223,
+        "longitude": 128.250745,
+        "routeName": "중부내륙선",
+        "restAreaId": 42,
+        "accessBearing": 134,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "섬진강(부산)",
+        "latitude": 34.9847001,
+        "longitude": 127.770697,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 43,
+        "accessBearing": 53,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "섬진강(순천)",
+        "latitude": 34.985669,
+        "longitude": 127.769329,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 44,
+        "accessBearing": 233,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "성주(양평)",
+        "latitude": 36.0082601,
+        "longitude": 128.261541,
+        "routeName": "중부내륙선",
+        "restAreaId": 45,
+        "accessBearing": 26,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "성주(창원)",
+        "latitude": 36.010603,
+        "longitude": 128.259675,
+        "routeName": "중부내륙선",
+        "restAreaId": 46,
+        "accessBearing": 206,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "속리산(청주)",
+        "latitude": 36.447804,
+        "longitude": 127.869061,
+        "routeName": "서산영덕선(청주-영덕)",
+        "restAreaId": 47,
+        "accessBearing": 289,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "순천(순천)",
+        "latitude": 35.0085501,
+        "longitude": 127.445044,
+        "routeName": "호남선",
+        "restAreaId": 48,
+        "accessBearing": 107,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "시흥하늘(일산)",
+        "latitude": 37.383794,
+        "longitude": 126.855452,
+        "routeName": "수도권제1순환선",
+        "restAreaId": 49,
+        "accessBearing": 355,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "신탄진(서울)",
+        "latitude": 36.426834,
+        "longitude": 127.418438,
+        "routeName": "경부선",
+        "restAreaId": 50,
+        "accessBearing": 0,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "안동(부산)",
+        "latitude": 36.553167,
+        "longitude": 128.641923,
+        "routeName": "중앙선",
+        "restAreaId": 51,
+        "accessBearing": 194,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "안동(춘천)",
+        "latitude": 36.5534301,
+        "longitude": 128.645144,
+        "routeName": "중앙선",
+        "restAreaId": 52,
+        "accessBearing": 14,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "안산(인천)",
+        "latitude": 37.351075,
+        "longitude": 126.818799,
+        "routeName": "영동선",
+        "restAreaId": 53,
+        "accessBearing": 275,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "안성(부산)",
+        "latitude": 37.013407,
+        "longitude": 127.1448001,
+        "routeName": "경부선",
+        "restAreaId": 54,
+        "accessBearing": 156,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "안성(서울)",
+        "latitude": 37.076681,
+        "longitude": 127.132496,
+        "routeName": "경부선",
+        "restAreaId": 55,
+        "accessBearing": 331,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "안성맞춤(제천)",
+        "latitude": 36.968057,
+        "longitude": 127.274261,
+        "routeName": "평택제천선",
+        "restAreaId": 56,
+        "accessBearing": 94,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "안성맞춤(평택)",
+        "latitude": 36.969915,
+        "longitude": 127.274619,
+        "routeName": "평택제천선",
+        "restAreaId": 57,
+        "accessBearing": 273,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "양산(서울)",
+        "latitude": 35.323172,
+        "longitude": 129.056867,
+        "routeName": "경부선",
+        "restAreaId": 58,
+        "accessBearing": 309,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "언양(서울)",
+        "latitude": 35.597942,
+        "longitude": 129.141801,
+        "routeName": "경부선",
+        "restAreaId": 59,
+        "accessBearing": 22,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "여산(순천)",
+        "latitude": 36.048555,
+        "longitude": 127.102333,
+        "routeName": "호남선",
+        "restAreaId": 60,
+        "accessBearing": 188,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "여산(천안)",
+        "latitude": 36.048528,
+        "longitude": 127.104716,
+        "routeName": "호남선",
+        "restAreaId": 61,
+        "accessBearing": 8,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "여주(강릉)",
+        "latitude": 37.238022,
+        "longitude": 127.568892,
+        "routeName": "영동선",
+        "restAreaId": 62,
+        "accessBearing": 100,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "여주(인천)",
+        "latitude": 37.239739,
+        "longitude": 127.569949,
+        "routeName": "영동선",
+        "restAreaId": 63,
+        "accessBearing": 280,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "영산(창원)",
+        "latitude": 35.429794,
+        "longitude": 128.495915,
+        "routeName": "중부내륙선",
+        "restAreaId": 64,
+        "accessBearing": 209,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "영천(대구)",
+        "latitude": 36.053254,
+        "longitude": 129.044422,
+        "routeName": "새만금포항선",
+        "restAreaId": 65,
+        "accessBearing": 294,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "영천(포항)",
+        "latitude": 36.051451,
+        "longitude": 129.042544,
+        "routeName": "새만금포항선",
+        "restAreaId": 66,
+        "accessBearing": 112,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "예산(당진)",
+        "latitude": 36.619429,
+        "longitude": 126.846389,
+        "routeName": "당진대전선",
+        "restAreaId": 67,
+        "accessBearing": 321,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "예산(대전)",
+        "latitude": 36.6234601,
+        "longitude": 126.839619,
+        "routeName": "당진대전선",
+        "restAreaId": 68,
+        "accessBearing": 148,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "오수(순천)",
+        "latitude": 35.540925,
+        "longitude": 127.309267,
+        "routeName": "순천완주선",
+        "restAreaId": 69,
+        "accessBearing": 201,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "오수(완주)",
+        "latitude": 35.540271,
+        "longitude": 127.311622,
+        "routeName": "순천완주선",
+        "restAreaId": 70,
+        "accessBearing": 21,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "오창(남이)",
+        "latitude": 36.758481,
+        "longitude": 127.481777,
+        "routeName": "중부선",
+        "restAreaId": 71,
+        "accessBearing": 218,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "오창(하남)",
+        "latitude": 36.756581,
+        "longitude": 127.481909,
+        "routeName": "중부선",
+        "restAreaId": 72,
+        "accessBearing": 38,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "옥계(속초)",
+        "latitude": 37.616198,
+        "longitude": 129.060129,
+        "routeName": "동해선(속초-삼척)",
+        "restAreaId": 73,
+        "accessBearing": 297,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "옥산(부산)",
+        "latitude": 36.657743,
+        "longitude": 127.369817,
+        "routeName": "경부선",
+        "restAreaId": 74,
+        "accessBearing": 166,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "옥천(부산)",
+        "latitude": 36.296863,
+        "longitude": 127.595223,
+        "routeName": "경부선",
+        "restAreaId": 75,
+        "accessBearing": 122,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "옥천(서울)",
+        "latitude": 36.297616,
+        "longitude": 127.598777,
+        "routeName": "경부선",
+        "restAreaId": 76,
+        "accessBearing": 300,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "옥천만남의광장",
+        "latitude": 36.308718,
+        "longitude": 127.572308,
+        "routeName": "경부선",
+        "restAreaId": 77,
+        "accessBearing": null,
+        "routeDirection": "양방향"
+    },
+    {
+        "name": "와촌(포항)",
+        "latitude": 35.951819,
+        "longitude": 128.775563,
+        "routeName": "새만금포항선",
+        "restAreaId": 78,
+        "accessBearing": 86,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "외동(포항)",
+        "latitude": 35.672753,
+        "longitude": 129.285277,
+        "routeName": "동해선(부산-포항)",
+        "restAreaId": 79,
+        "accessBearing": 196,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "외동(부산)",
+        "latitude": 35.672847,
+        "longitude": 129.288543,
+        "routeName": "동해선(부산-포항)",
+        "restAreaId": 80,
+        "accessBearing": 18,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "용인(강릉)",
+        "latitude": 37.245583,
+        "longitude": 127.2419801,
+        "routeName": "영동선",
+        "restAreaId": 81,
+        "accessBearing": 102,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "용인(인천)",
+        "latitude": 37.248318,
+        "longitude": 127.238342,
+        "routeName": "영동선",
+        "restAreaId": 82,
+        "accessBearing": 282,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "울주(울산)",
+        "latitude": 35.510821,
+        "longitude": 129.130435,
+        "routeName": "밀양울산선",
+        "restAreaId": 83,
+        "accessBearing": null,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "울주(함양)",
+        "latitude": 35.5131601,
+        "longitude": 129.128519,
+        "routeName": "밀양울산선",
+        "restAreaId": 84,
+        "accessBearing": null,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "원주(부산)",
+        "latitude": 37.435194,
+        "longitude": 127.929063,
+        "routeName": "중앙선",
+        "restAreaId": 85,
+        "accessBearing": 176,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "원주(춘천)",
+        "latitude": 37.434542,
+        "longitude": 127.931768,
+        "routeName": "중앙선",
+        "restAreaId": 86,
+        "accessBearing": 357,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "진영(순천)",
+        "latitude": 35.280059,
+        "longitude": 128.716044,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 87,
+        "accessBearing": 268,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "진주(부산)",
+        "latitude": 35.159772,
+        "longitude": 128.1220101,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 88,
+        "accessBearing": 70,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "천등산(제천)",
+        "latitude": 37.061597,
+        "longitude": 127.939378,
+        "routeName": "평택제천선",
+        "restAreaId": 89,
+        "accessBearing": 97,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "천등산(평택)",
+        "latitude": 37.076872,
+        "longitude": 127.989171,
+        "routeName": "평택제천선",
+        "restAreaId": 90,
+        "accessBearing": 266,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "천안삼거리(서울)",
+        "latitude": 36.787809,
+        "longitude": 127.173455,
+        "routeName": "경부선",
+        "restAreaId": 91,
+        "accessBearing": 337,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "천안호두(부산)",
+        "latitude": 36.730226,
+        "longitude": 127.263879,
+        "routeName": "경부선",
+        "restAreaId": 92,
+        "accessBearing": 98,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "청송(영덕)",
+        "latitude": 36.455725,
+        "longitude": 129.0131901,
+        "routeName": "서산영덕선(청주-영덕)",
+        "restAreaId": 93,
+        "accessBearing": 99,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "청송(청주)",
+        "latitude": 36.4568462,
+        "longitude": 129.0119714,
+        "routeName": "서산영덕선(청주-영덕)",
+        "restAreaId": 94,
+        "accessBearing": 278,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "청주(서울)",
+        "latitude": 36.716005,
+        "longitude": 127.349315,
+        "routeName": "경부선",
+        "restAreaId": 95,
+        "accessBearing": 321,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "청통(대구)",
+        "latitude": 35.993928,
+        "longitude": 128.859145,
+        "routeName": "새만금포항선",
+        "restAreaId": 96,
+        "accessBearing": 213,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "추풍령(부산)",
+        "latitude": 36.200356,
+        "longitude": 128.000331,
+        "routeName": "경부선",
+        "restAreaId": 97,
+        "accessBearing": 175,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "추풍령(서울)",
+        "latitude": 36.199708,
+        "longitude": 128.003242,
+        "routeName": "경부선",
+        "restAreaId": 98,
+        "accessBearing": 354,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "춘천(부산)",
+        "latitude": 37.8126801,
+        "longitude": 127.766078,
+        "routeName": "중앙선",
+        "restAreaId": 99,
+        "accessBearing": 185,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "춘향(순천)",
+        "latitude": 35.3367566,
+        "longitude": 127.3515503,
+        "routeName": "순천완주선",
+        "restAreaId": 100,
+        "accessBearing": 157,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "춘향(완주)",
+        "latitude": 35.3376914,
+        "longitude": 127.3537495,
+        "routeName": "순천완주선",
+        "restAreaId": 101,
+        "accessBearing": 337,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "충주(양평)",
+        "latitude": 37.023175,
+        "longitude": 127.839297,
+        "routeName": "중부내륙선",
+        "restAreaId": 102,
+        "accessBearing": 314,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "충주(창원)",
+        "latitude": 37.022229,
+        "longitude": 127.837071,
+        "routeName": "중부내륙선",
+        "restAreaId": 103,
+        "accessBearing": 132,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "치악(부산)",
+        "latitude": 37.253647,
+        "longitude": 128.048514,
+        "routeName": "중앙선",
+        "restAreaId": 104,
+        "accessBearing": 130,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "치악(춘천)",
+        "latitude": 37.256692,
+        "longitude": 128.0488701,
+        "routeName": "중앙선",
+        "restAreaId": 105,
+        "accessBearing": 300,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "칠곡(부산)",
+        "latitude": 36.019795,
+        "longitude": 128.428517,
+        "routeName": "경부선",
+        "restAreaId": 106,
+        "accessBearing": 162,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "칠곡(서울)",
+        "latitude": 36.012005,
+        "longitude": 128.4308001,
+        "routeName": "경부선",
+        "restAreaId": 107,
+        "accessBearing": 11,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "칠서(양평)",
+        "latitude": 35.3708801,
+        "longitude": 128.496807,
+        "routeName": "중부내륙선",
+        "restAreaId": 108,
+        "accessBearing": 0,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "통도사(부산)",
+        "latitude": 35.488841,
+        "longitude": 129.090775,
+        "routeName": "경부선",
+        "restAreaId": 109,
+        "accessBearing": 193,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "평사(부산)",
+        "latitude": 35.885522,
+        "longitude": 128.867541,
+        "routeName": "경부선",
+        "restAreaId": 110,
+        "accessBearing": 73,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "평창(강릉)",
+        "latitude": 37.6055701,
+        "longitude": 128.452681,
+        "routeName": "영동선",
+        "restAreaId": 111,
+        "accessBearing": 95,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "평창(인천)",
+        "latitude": 37.610876,
+        "longitude": 128.463363,
+        "routeName": "영동선",
+        "restAreaId": 112,
+        "accessBearing": 209,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "평택(평택)",
+        "latitude": 37.045585,
+        "longitude": 126.943774,
+        "routeName": "평택제천선",
+        "restAreaId": 113,
+        "accessBearing": 292,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "하남드림",
+        "latitude": 37.530281,
+        "longitude": 127.206084,
+        "routeName": "중부선",
+        "restAreaId": 114,
+        "accessBearing": null,
+        "routeDirection": "양방향"
+    },
+    {
+        "name": "함안(부산)",
+        "latitude": 35.294068,
+        "longitude": 128.346957,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 115,
+        "accessBearing": 100,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "낙동강구미휴게소",
+        "latitude": 36.34366,
+        "longitude": 128.300492,
+        "routeName": "상주영천선",
+        "restAreaId": 116,
+        "accessBearing": 332,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "양평휴게소(원주)",
+        "latitude": 37.397226,
+        "longitude": 127.726705,
+        "routeName": "광주원주선",
+        "restAreaId": 117,
+        "accessBearing": 105,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "양평휴게소(광주)",
+        "latitude": 37.399238,
+        "longitude": 127.723546,
+        "routeName": "광주원주선",
+        "restAreaId": 118,
+        "accessBearing": 287,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "경기광주휴게소(원주)",
+        "latitude": 37.37974,
+        "longitude": 127.43626,
+        "routeName": "광주원주선",
+        "restAreaId": 119,
+        "accessBearing": 88,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "경기광주휴게소(광주)",
+        "latitude": 37.380758,
+        "longitude": 127.425385,
+        "routeName": "광주원주선",
+        "restAreaId": 120,
+        "accessBearing": 270,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "송산포도휴게소",
+        "latitude": 37.234958,
+        "longitude": 126.760237,
+        "routeName": "평택시흥선",
+        "restAreaId": 121,
+        "accessBearing": null,
+        "routeDirection": "양방향"
+    },
+    {
+        "name": "오산휴게소(동탄)",
+        "latitude": 37.175917,
+        "longitude": 127.038088,
+        "routeName": "수도권제2순환선(봉담-동탄)",
+        "restAreaId": 122,
+        "accessBearing": 67,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "오산휴게소(과천)",
+        "latitude": 37.178892,
+        "longitude": 127.036575,
+        "routeName": "수도권제2순환선(봉담-동탄)",
+        "restAreaId": 123,
+        "accessBearing": 247,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "가평휴게소(춘천)",
+        "latitude": 37.702608,
+        "longitude": 127.546298,
+        "routeName": "서울양양선",
+        "restAreaId": 124,
+        "accessBearing": 16,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "가평휴게소(서울)",
+        "latitude": 37.701486,
+        "longitude": 127.543445,
+        "routeName": "서울양양선",
+        "restAreaId": 125,
+        "accessBearing": 193,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "장안휴게소(포항)",
+        "latitude": 35.381913,
+        "longitude": 129.247302,
+        "routeName": "동해선(부산-포항)",
+        "restAreaId": 126,
+        "accessBearing": 184,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "장안휴게소(부산)",
+        "latitude": 35.379502,
+        "longitude": 129.247713,
+        "routeName": "동해선(부산-포항)",
+        "restAreaId": 127,
+        "accessBearing": 359,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "양주",
+        "latitude": 37.4046243,
+        "longitude": 126.5510345,
+        "routeName": "수도권제1순환선",
+        "restAreaId": 128,
+        "accessBearing": null,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "청도새마을휴게소(부산)",
+        "latitude": 35.599057,
+        "longitude": 128.768933,
+        "routeName": "중앙선",
+        "restAreaId": 129,
+        "accessBearing": 189,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "청도새마을휴게소(대구)",
+        "latitude": 35.589988,
+        "longitude": 128.76767,
+        "routeName": "중앙선",
+        "restAreaId": 130,
+        "accessBearing": 7,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "탄천휴게소",
+        "latitude": 36.320162,
+        "longitude": 127.071268,
+        "routeName": "논산천안선",
+        "restAreaId": 131,
+        "accessBearing": 184,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "이인휴게소",
+        "latitude": 36.351691,
+        "longitude": 127.068272,
+        "routeName": "논산천안선",
+        "restAreaId": 132,
+        "accessBearing": 8,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "정안알밤휴게소(하행)",
+        "latitude": 36.572056,
+        "longitude": 127.113535,
+        "routeName": "논산천안선",
+        "restAreaId": 133,
+        "accessBearing": 186,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "강릉(인천)",
+        "latitude": 37.760275,
+        "longitude": 128.8053601,
+        "routeName": "영동선",
+        "restAreaId": 134,
+        "accessBearing": 236,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "정안알밤휴게소(상행)",
+        "latitude": 36.568514,
+        "longitude": 127.113663,
+        "routeName": "논산천안선",
+        "restAreaId": 135,
+        "accessBearing": 13,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "영종대교휴게소",
+        "latitude": 37.553795,
+        "longitude": 126.607044,
+        "routeName": "인천국제공항선",
+        "restAreaId": 136,
+        "accessBearing": 251,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "함안(순천)",
+        "latitude": 35.294701,
+        "longitude": 128.344767,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 137,
+        "accessBearing": 275,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "함양(대전)",
+        "latitude": 35.551611,
+        "longitude": 127.7604201,
+        "routeName": "통영대전선",
+        "restAreaId": 138,
+        "accessBearing": 342,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "함양(통영)",
+        "latitude": 35.551322,
+        "longitude": 127.758563,
+        "routeName": "통영대전선",
+        "restAreaId": 139,
+        "accessBearing": 162,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "함평나비(광주)",
+        "latitude": 35.037283,
+        "longitude": 126.511676,
+        "routeName": "무안광주선",
+        "restAreaId": 140,
+        "accessBearing": 67,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "함평나비(무안)",
+        "latitude": 35.038198,
+        "longitude": 126.508813,
+        "routeName": "무안광주선",
+        "restAreaId": 141,
+        "accessBearing": 242,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "함평천지(목포)",
+        "latitude": 35.069687,
+        "longitude": 126.478247,
+        "routeName": "서해안선",
+        "restAreaId": 142,
+        "accessBearing": 181,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "함평천지(시흥)",
+        "latitude": 35.130746,
+        "longitude": 126.482295,
+        "routeName": "서해안선",
+        "restAreaId": 143,
+        "accessBearing": 0,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "행담도(서울)",
+        "latitude": 36.944819,
+        "longitude": 126.807525,
+        "routeName": "서해안선",
+        "restAreaId": 144,
+        "accessBearing": 91,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "현풍(대구)",
+        "latitude": 35.701841,
+        "longitude": 128.4381001,
+        "routeName": "중부내륙지선",
+        "restAreaId": 145,
+        "accessBearing": 9,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "현풍(마산)",
+        "latitude": 35.701783,
+        "longitude": 128.435359,
+        "routeName": "중부내륙지선",
+        "restAreaId": 146,
+        "accessBearing": 189,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "홍성(목포)",
+        "latitude": 36.552584,
+        "longitude": 126.579514,
+        "routeName": "서해안선",
+        "restAreaId": 147,
+        "accessBearing": 176,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "홍성(서울)",
+        "latitude": 36.5524301,
+        "longitude": 126.5818701,
+        "routeName": "서해안선",
+        "restAreaId": 148,
+        "accessBearing": 356,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "홍천(서울)",
+        "latitude": 37.758898,
+        "longitude": 128.0065801,
+        "routeName": "서울양양선",
+        "restAreaId": 149,
+        "accessBearing": 275,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "홍천(양양)",
+        "latitude": 37.757369,
+        "longitude": 128.003099,
+        "routeName": "서울양양선",
+        "restAreaId": 150,
+        "accessBearing": 102,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "홍천강(춘천)",
+        "latitude": 37.712386,
+        "longitude": 127.827719,
+        "routeName": "중앙선",
+        "restAreaId": 151,
+        "accessBearing": 291,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "화서(영덕)",
+        "latitude": 36.444053,
+        "longitude": 127.922637,
+        "routeName": "서산영덕선(청주-영덕)",
+        "restAreaId": 152,
+        "accessBearing": 94,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "화성(목포)",
+        "latitude": 37.143612,
+        "longitude": 126.8790801,
+        "routeName": "서해안선",
+        "restAreaId": 153,
+        "accessBearing": 180,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "화성(서울)",
+        "latitude": 37.143497,
+        "longitude": 126.881289,
+        "routeName": "서해안선",
+        "restAreaId": 154,
+        "accessBearing": 0,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "황간(부산)",
+        "latitude": 36.248899,
+        "longitude": 127.8526701,
+        "routeName": "경부선",
+        "restAreaId": 155,
+        "accessBearing": 177,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "황간(서울)",
+        "latitude": 36.249437,
+        "longitude": 127.854835,
+        "routeName": "경부선",
+        "restAreaId": 156,
+        "accessBearing": 357,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "황전(순천)",
+        "latitude": 35.148905,
+        "longitude": 127.454145,
+        "routeName": "순천완주선",
+        "restAreaId": 157,
+        "accessBearing": 152,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "황전(완주)",
+        "latitude": 35.153306,
+        "longitude": 127.454683,
+        "routeName": "순천완주선",
+        "restAreaId": 158,
+        "accessBearing": 331,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "횡성(강릉)",
+        "latitude": 37.462755,
+        "longitude": 128.133969,
+        "routeName": "영동선",
+        "restAreaId": 159,
+        "accessBearing": 100,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "횡성(인천)",
+        "latitude": 37.464983,
+        "longitude": 128.135449,
+        "routeName": "영동선",
+        "restAreaId": 160,
+        "accessBearing": 277,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "의정부(구리)",
+        "latitude": 37.435893,
+        "longitude": 127.114709,
+        "routeName": "세종포천선(구리-포천)",
+        "restAreaId": 161,
+        "accessBearing": null,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "별내(포천)",
+        "latitude": 37.7068902,
+        "longitude": 127.126789,
+        "routeName": "세종포천선(구리-포천)",
+        "restAreaId": 162,
+        "accessBearing": null,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "삼국유사군위휴게소",
+        "latitude": 36.079721,
+        "longitude": 128.696781,
+        "routeName": "상주영천선",
+        "restAreaId": 163,
+        "accessBearing": 304,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "군위영천휴게소",
+        "latitude": 36.071348,
+        "longitude": 128.708164,
+        "routeName": "상주영천선",
+        "restAreaId": 164,
+        "accessBearing": 112,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "낙동강의성휴게소",
+        "latitude": 36.346071,
+        "longitude": 128.2962,
+        "routeName": "상주영천선",
+        "restAreaId": 165,
+        "accessBearing": 152,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "강릉(강릉)",
+        "latitude": 37.758206,
+        "longitude": 128.806648,
+        "routeName": "영동선",
+        "restAreaId": 167,
+        "accessBearing": 57,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "강천산(광주)",
+        "latitude": 35.3657501,
+        "longitude": 127.105451,
+        "routeName": "광주대구선",
+        "restAreaId": 168,
+        "accessBearing": 266,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "강천산(대구)",
+        "latitude": 35.364369,
+        "longitude": 127.104757,
+        "routeName": "광주대구선",
+        "restAreaId": 169,
+        "accessBearing": 85,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "거창(광주)",
+        "latitude": 35.708862,
+        "longitude": 128.057962,
+        "routeName": "광주대구선",
+        "restAreaId": 170,
+        "accessBearing": 271,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "거창(대구)",
+        "latitude": 35.706469,
+        "longitude": 128.056945,
+        "routeName": "광주대구선",
+        "restAreaId": 171,
+        "accessBearing": 92,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "건천(부산)",
+        "latitude": 35.830716,
+        "longitude": 129.1093101,
+        "routeName": "경부선",
+        "restAreaId": 172,
+        "accessBearing": 91,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "건천(서울)",
+        "latitude": 35.831894,
+        "longitude": 129.109244,
+        "routeName": "경부선",
+        "restAreaId": 173,
+        "accessBearing": 271,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "경산(서울)",
+        "latitude": 35.879323,
+        "longitude": 128.810331,
+        "routeName": "경부선",
+        "restAreaId": 174,
+        "accessBearing": 267,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "경주(부산)",
+        "latitude": 35.724761,
+        "longitude": 129.1929501,
+        "routeName": "경부선",
+        "restAreaId": 175,
+        "accessBearing": 189,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "고성공룡나라(대전)",
+        "latitude": 35.056665,
+        "longitude": 128.252359,
+        "routeName": "통영대전선",
+        "restAreaId": 176,
+        "accessBearing": 303,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "고성공룡나라(통영)",
+        "latitude": 35.0518101,
+        "longitude": 128.262763,
+        "routeName": "통영대전선",
+        "restAreaId": 177,
+        "accessBearing": 108,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "고창고인돌(목포)",
+        "latitude": 35.468653,
+        "longitude": 126.673871,
+        "routeName": "서해안선",
+        "restAreaId": 178,
+        "accessBearing": 202,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "고창고인돌(서울)",
+        "latitude": 35.4620701,
+        "longitude": 126.673477,
+        "routeName": "서해안선",
+        "restAreaId": 179,
+        "accessBearing": 21,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "곡성(순천)",
+        "latitude": 35.258498,
+        "longitude": 127.150737,
+        "routeName": "호남선",
+        "restAreaId": 180,
+        "accessBearing": 109,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "곡성(천안)",
+        "latitude": 35.259632,
+        "longitude": 127.152741,
+        "routeName": "호남선",
+        "restAreaId": 181,
+        "accessBearing": 290,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "공주(당진)",
+        "latitude": 36.498679,
+        "longitude": 127.164921,
+        "routeName": "당진대전선",
+        "restAreaId": 182,
+        "accessBearing": 255,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "공주(대전)",
+        "latitude": 36.496946,
+        "longitude": 127.1666701,
+        "routeName": "당진대전선",
+        "restAreaId": 183,
+        "accessBearing": 75,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "괴산(양평)",
+        "latitude": 36.831894,
+        "longitude": 127.960141,
+        "routeName": "중부내륙선",
+        "restAreaId": 184,
+        "accessBearing": 351,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "괴산(창원)",
+        "latitude": 36.831456,
+        "longitude": 127.957845,
+        "routeName": "중부내륙선",
+        "restAreaId": 185,
+        "accessBearing": 172,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "구리(일산)",
+        "latitude": 37.628023,
+        "longitude": 127.139237,
+        "routeName": "수도권제1순환선",
+        "restAreaId": 186,
+        "accessBearing": 340,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "구정(삼척)",
+        "latitude": 37.722214,
+        "longitude": 128.8511601,
+        "routeName": "동해선(속초-삼척)",
+        "restAreaId": 187,
+        "accessBearing": 136,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "구정(속초)",
+        "latitude": 37.723012,
+        "longitude": 128.854228,
+        "routeName": "동해선(속초-삼척)",
+        "restAreaId": 188,
+        "accessBearing": 316,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "군산(목포)",
+        "latitude": 35.980591,
+        "longitude": 126.828971,
+        "routeName": "서해안선",
+        "restAreaId": 189,
+        "accessBearing": 138,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "군산(서울)",
+        "latitude": 36.018831,
+        "longitude": 126.797698,
+        "routeName": "서해안선",
+        "restAreaId": 190,
+        "accessBearing": 347,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "군위(부산)",
+        "latitude": 36.266556,
+        "longitude": 128.574852,
+        "routeName": "중앙선",
+        "restAreaId": 191,
+        "accessBearing": 199,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "군위(춘천)",
+        "latitude": 36.266002,
+        "longitude": 128.576774,
+        "routeName": "중앙선",
+        "restAreaId": 192,
+        "accessBearing": 19,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "금강(부산)",
+        "latitude": 36.279148,
+        "longitude": 127.672231,
+        "routeName": "경부선",
+        "restAreaId": 193,
+        "accessBearing": 82,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "인삼랜드(하남)",
+        "latitude": 36.154689,
+        "longitude": 127.497681,
+        "routeName": "통영대전선",
+        "restAreaId": 219,
+        "accessBearing": 316,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "인삼랜드(통영)",
+        "latitude": 36.152874,
+        "longitude": 127.495954,
+        "routeName": "통영대전선",
+        "restAreaId": 220,
+        "accessBearing": 136,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "금왕(제천)",
+        "latitude": 36.9694501,
+        "longitude": 127.590845,
+        "routeName": "평택제천선",
+        "restAreaId": 221,
+        "accessBearing": 40,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "금왕(평택)",
+        "latitude": 36.970655,
+        "longitude": 127.589499,
+        "routeName": "평택제천선",
+        "restAreaId": 222,
+        "accessBearing": 220,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "기흥(부산)",
+        "latitude": 37.235125,
+        "longitude": 127.104595,
+        "routeName": "경부선",
+        "restAreaId": 223,
+        "accessBearing": 168,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "김천(부산)",
+        "latitude": 36.129252,
+        "longitude": 128.164782,
+        "routeName": "경부선",
+        "restAreaId": 224,
+        "accessBearing": 85,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "김천(서울)",
+        "latitude": 36.131107,
+        "longitude": 128.164009,
+        "routeName": "경부선",
+        "restAreaId": 225,
+        "accessBearing": 269,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "김해금관가야",
+        "latitude": 35.269933,
+        "longitude": 129.003134,
+        "routeName": "부산외곽순환선",
+        "restAreaId": 226,
+        "accessBearing": null,
+        "routeDirection": "양방향"
+    },
+    {
+        "name": "남성주참외(양평)",
+        "latitude": 35.858422,
+        "longitude": 128.319904,
+        "routeName": "중부내륙선",
+        "restAreaId": 227,
+        "accessBearing": 351,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "남성주참외(창원)",
+        "latitude": 35.869015,
+        "longitude": 128.316816,
+        "routeName": "중부내륙선",
+        "restAreaId": 228,
+        "accessBearing": 174,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "내린천(서울)",
+        "latitude": 37.916535,
+        "longitude": 128.286377,
+        "routeName": "서울양양선",
+        "restAreaId": 229,
+        "accessBearing": null,
+        "routeDirection": "양방향"
+    },
+    {
+        "name": "논공(광주)",
+        "latitude": 35.767421,
+        "longitude": 128.403493,
+        "routeName": "광주대구선",
+        "restAreaId": 230,
+        "accessBearing": 241,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "논공(대구)",
+        "latitude": 35.764989,
+        "longitude": 128.402909,
+        "routeName": "광주대구선",
+        "restAreaId": 231,
+        "accessBearing": 48,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "단양팔경(부산)",
+        "latitude": 36.995459,
+        "longitude": 128.287616,
+        "routeName": "중앙선",
+        "restAreaId": 232,
+        "accessBearing": 199,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "단양팔경(춘천)",
+        "latitude": 36.942903,
+        "longitude": 128.322142,
+        "routeName": "중앙선",
+        "restAreaId": 233,
+        "accessBearing": 313,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "음성(남이)",
+        "latitude": 37.019638,
+        "longitude": 127.480712,
+        "routeName": "중부선",
+        "restAreaId": 234,
+        "accessBearing": 189,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "음성(하남)",
+        "latitude": 37.022065,
+        "longitude": 127.484315,
+        "routeName": "중부선",
+        "restAreaId": 235,
+        "accessBearing": 4,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "의성(영덕)",
+        "latitude": 36.409501,
+        "longitude": 128.447699,
+        "routeName": "서산영덕선(청주-영덕)",
+        "restAreaId": 236,
+        "accessBearing": 92,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "의성(청주)",
+        "latitude": 36.410954,
+        "longitude": 128.4447101,
+        "routeName": "서산영덕선(청주-영덕)",
+        "restAreaId": 237,
+        "accessBearing": 271,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "이서(순천)",
+        "latitude": 35.803936,
+        "longitude": 127.023705,
+        "routeName": "호남선",
+        "restAreaId": 238,
+        "accessBearing": 191,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "이서(천안)",
+        "latitude": 35.801932,
+        "longitude": 127.025759,
+        "routeName": "호남선",
+        "restAreaId": 239,
+        "accessBearing": 10,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "이천(남이)",
+        "latitude": 37.264574,
+        "longitude": 127.403687,
+        "routeName": "중부선",
+        "restAreaId": 240,
+        "accessBearing": 136,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "이천(하남)",
+        "latitude": 37.293979,
+        "longitude": 127.378203,
+        "routeName": "중부선",
+        "restAreaId": 241,
+        "accessBearing": 315,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "입장거봉포도(서울)",
+        "latitude": 36.942997,
+        "longitude": 127.192467,
+        "routeName": "경부선",
+        "restAreaId": 242,
+        "accessBearing": 359,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "장유(서부산)",
+        "latitude": 35.212074,
+        "longitude": 128.7935801,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 243,
+        "accessBearing": 180,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "장흥정남진",
+        "latitude": 34.720894,
+        "longitude": 126.931319,
+        "routeName": "남해선(영암-순천)",
+        "restAreaId": 244,
+        "accessBearing": null,
+        "routeDirection": "양방향"
+    },
+    {
+        "name": "정읍녹두장군(순천)",
+        "latitude": 35.601465,
+        "longitude": 126.862006,
+        "routeName": "호남선",
+        "restAreaId": 245,
+        "accessBearing": 231,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "정읍녹두장군(천안)",
+        "latitude": 35.599975,
+        "longitude": 126.864336,
+        "routeName": "호남선",
+        "restAreaId": 246,
+        "accessBearing": 51,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "주암(순천)",
+        "latitude": 35.076197,
+        "longitude": 127.2641001,
+        "routeName": "호남선",
+        "restAreaId": 247,
+        "accessBearing": 166,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "주암(천안)",
+        "latitude": 35.076587,
+        "longitude": 127.265762,
+        "routeName": "호남선",
+        "restAreaId": 248,
+        "accessBearing": 346,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "죽암(부산)",
+        "latitude": 36.4868101,
+        "longitude": 127.429261,
+        "routeName": "경부선",
+        "restAreaId": 249,
+        "accessBearing": 177,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "죽암(서울)",
+        "latitude": 36.496775,
+        "longitude": 127.4306501,
+        "routeName": "경부선",
+        "restAreaId": 250,
+        "accessBearing": 357,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "죽전(서울)",
+        "latitude": 37.332371,
+        "longitude": 127.104795,
+        "routeName": "경부선",
+        "restAreaId": 251,
+        "accessBearing": 0,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "지리산(광주)",
+        "latitude": 35.483942,
+        "longitude": 127.567106,
+        "routeName": "광주대구선",
+        "restAreaId": 252,
+        "accessBearing": 249,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "지리산(대구)",
+        "latitude": 35.481353,
+        "longitude": 127.566804,
+        "routeName": "광주대구선",
+        "restAreaId": 253,
+        "accessBearing": 62,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "진안마이산(익산)",
+        "latitude": 35.777898,
+        "longitude": 127.425279,
+        "routeName": "새만금포항지선",
+        "restAreaId": 254,
+        "accessBearing": 290,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "진안마이산(장수)",
+        "latitude": 35.7748201,
+        "longitude": 127.426362,
+        "routeName": "새만금포항지선",
+        "restAreaId": 255,
+        "accessBearing": 106,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "진영(부산)",
+        "latitude": 35.2779101,
+        "longitude": 128.715388,
+        "routeName": "남해선(부산-순천)",
+        "restAreaId": 256,
+        "accessBearing": 94,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "덕평(인천)",
+        "latitude": 37.241456,
+        "longitude": 127.390189,
+        "routeName": "영동선",
+        "restAreaId": 257,
+        "accessBearing": 273,
+        "routeDirection": "상행"
+    },
+    {
+        "name": "안산(강릉)",
+        "latitude": 37.351075,
+        "longitude": 126.818799,
+        "routeName": "영동선",
+        "restAreaId": 259,
+        "accessBearing": 95,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "평택(제천)",
+        "latitude": 37.045585,
+        "longitude": 126.943774,
+        "routeName": "평택제천선",
+        "restAreaId": 262,
+        "accessBearing": 112,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "마장(하남)(하)",
+        "latitude": 37.263849,
+        "longitude": 127.407043,
+        "routeName": "중부선",
+        "restAreaId": 266,
+        "accessBearing": 143,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "행담도(목포)",
+        "latitude": 36.944819,
+        "longitude": 126.807525,
+        "routeName": "서해안선",
+        "restAreaId": 271,
+        "accessBearing": 272,
+        "routeDirection": "하행"
+    },
+    {
+        "name": "시흥하늘(판교)",
+        "latitude": 37.383794,
+        "longitude": 126.855452,
+        "routeName": "수도권제1순환선",
+        "restAreaId": 277,
+        "accessBearing": 175,
+        "routeDirection": "하행"
+    }
+]

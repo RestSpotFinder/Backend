@@ -75,7 +75,12 @@ tasks.register('copySecret', Copy) {
 }
 
 test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        // 실제 DB·외부 API 설정(Config 서브모듈)이 필요한 테스트는 -PincludeIntegration 을 줄 때만 실행한다
+        if (!project.hasProperty('includeIntegration')) {
+            excludeTags 'integration'
+        }
+    }
     testLogging {
         events "passed", "skipped", "failed"
     }

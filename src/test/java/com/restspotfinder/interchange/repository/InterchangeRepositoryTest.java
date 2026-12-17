@@ -6,6 +6,7 @@ import com.restspotfinder.domain.place.entity.NaverPlace;
 import com.restspotfinder.domain.place.service.NaverPlaceService;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import com.restspotfinder.domain.restarea.repository.RestAreaRepository;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.util.List;
 import java.util.Map;
 
+@Tag("integration") // 실제 DB·외부 API 설정이 필요하다: ./gradlew test -PincludeIntegration
 @SpringBootTest
 @ExtendWith(SpringExtension.class)
 class InterchangeRepositoryTest {

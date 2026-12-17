@@ -1,6 +1,7 @@
 package com.restspotfinder.place.service;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -17,6 +18,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
+@Tag("integration") // 실제 DB·외부 API 설정이 필요하다: ./gradlew test -PincludeIntegration
 @SpringBootTest
 @AutoConfigureMockMvc
 public class NaverAddressServiceTest {

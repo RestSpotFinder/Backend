@@ -2,7 +2,7 @@ package com.restspotfinder.domain.restarea.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.restspotfinder.domain.route.enums.Direction;
+import com.restspotfinder.domain.route.geo.RoutePath;
 import com.restspotfinder.domain.fuel.entity.FuelStation;
 import jakarta.persistence.*;
 import lombok.*;
@@ -10,7 +10,6 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Point;
 
-import java.util.Objects;
 
 
 @Entity
@@ -20,6 +19,10 @@ import java.util.Objects;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RestArea {
+    public static final String BOTH_DIRECTIONS = "양방향";
+    /** 경로 진행 방위각과 진입 방위각의 허용 오차(도) */
+    public static final double MAX_HEADING_DIFFERENCE = 60;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long restAreaId;
@@ -55,18 +58,32 @@ public class RestArea {
     private String naverMapUrl; // 매칭되는 네이버 맵 페이지 URL
 
     private String mainImg; // 네이버맵 대표 이미지 src
+    /**
+     * 이 휴게소에 진입할 수 있는 차량의 진행 방위각 (0 = 북, 90 = 동, 시계 방향).
+     * 양방향 휴게소이거나 아직 지정하지 않았으면 null.
+     */
+    private Integer accessBearing;
     
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fuelId", referencedColumnName = "serviceAreaCode", insertable = false, updatable = false)
     private FuelStation fuelStation;
 
-    public boolean isAccessible(Direction routeDirectionFromRoute) {
-        return routeDirectionFromRoute != null &&
-                (
-                        routeDirectionFromRoute == Direction.UNKNOWN ||
-                                Objects.equals(this.routeDirection, routeDirectionFromRoute.getLabel()) ||
-                                Objects.equals(this.routeDirection, Direction.BOTH.getLabel())
-                );
+    /**
+     * 경로의 한 통과(pass)에서 이 휴게소로 진입할 수 있는지 판별한다.
+     * <ol>
+     *     <li>양방향 휴게소는 진행 방향과 무관하게 진입 가능</li>
+     *     <li>진입 방위각(accessBearing)이 있으면 경로의 진행 방위각과 비교</li>
+     *     <li>방위각이 아직 없는 휴게소는 우측통행 기준으로 진행 방향 오른쪽에 있을 때만 진입 가능</li>
+     * </ol>
+     */
+    public boolean isAccessibleFrom(RoutePath.Pass pass) {
+        if (BOTH_DIRECTIONS.equals(routeDirection)) {
+            return true;
+        }
+        if (accessBearing != null) {
+            return RoutePath.headingDifference(pass.headingDegrees(), accessBearing) <= MAX_HEADING_DIFFERENCE;
+        }
+        return pass.onRightSide();
     }
 
     public static RestArea from(JsonNode node) {
