@@ -1,61 +1,79 @@
 package com.restspotfinder.domain.place.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.restspotfinder.domain.apicount.service.ApiCountService;
 import com.restspotfinder.domain.place.entity.NaverPlace;
-import jakarta.transaction.Transactional;
-import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
-import com.restspotfinder.exception.BusinessException;
 import com.restspotfinder.domain.place.error.PlaceErrorCode;
+import com.restspotfinder.exception.BusinessException;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
 
+/** NAVER Developers 지역 검색 API 클라이언트 */
+@Slf4j
 @Component
-@RequiredArgsConstructor
 public class NaverPlaceService {
+    private static final int DISPLAY_COUNT = 5;
+
     private final ApiCountService apiCountService;
-    @Value("${naver.developers.search-url}")
-    String SEARCH_URL;
-    @Value("${naver.developers.client-id}")
-    String CLIENT_ID;
-    @Value("${naver.developers.client-secret}")
-    String CLIENT_SECRET;
+    private final RestClient restClient;
+    private final String searchUrl;
+    private final String clientId;
+    private final String clientSecret;
 
-    @Transactional
-    public List<NaverPlace> getPlaceListBySearchTerm(String searchTerm) {
-        apiCountService.checkPlaceSearchCount(LocalDate.now());
-        
-        String requestURL = SEARCH_URL + "?display=5&query=" + searchTerm;
-        JsonNode jsonNode = connect(requestURL);
-
-        return NaverPlace.fromArray((ArrayNode) jsonNode.get("items"));
+    public NaverPlaceService(
+            ApiCountService apiCountService,
+            RestClient externalApiRestClient,
+            @Value("${naver.developers.search-url}") String searchUrl,
+            @Value("${naver.developers.client-id}") String clientId,
+            @Value("${naver.developers.client-secret}") String clientSecret) {
+        this.apiCountService = apiCountService;
+        this.restClient = externalApiRestClient;
+        this.searchUrl = searchUrl;
+        this.clientId = clientId;
+        this.clientSecret = clientSecret;
     }
 
-    public JsonNode connect(String requestURL) {
+    public List<NaverPlace> getPlaceListBySearchTerm(String searchTerm) {
+        apiCountService.checkPlaceSearchCount(LocalDate.now());
+
+        URI uri = UriComponentsBuilder.fromHttpUrl(searchUrl)
+                .queryParam("display", DISPLAY_COUNT)
+                .queryParam("query", "{query}")
+                .encode()
+                .buildAndExpand(searchTerm)
+                .toUri();
+
+        JsonNode items = request(uri).path("items");
+        if (!items.isArray()) {
+            return List.of();
+        }
+        return NaverPlace.fromArray((ArrayNode) items);
+    }
+
+    private JsonNode request(URI uri) {
         try {
-            HttpComponentsClientHttpRequestFactory httpRequestFactory = new HttpComponentsClientHttpRequestFactory();
-            RestTemplate restTemplate = new RestTemplate(httpRequestFactory);
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("X-Naver-Client-Id", CLIENT_ID);
-            headers.set("X-Naver-Client-Secret", CLIENT_SECRET);
-
-            HttpEntity<Object> entity = new HttpEntity<>(headers);
-            ResponseEntity<String> responseEntity = restTemplate.exchange(requestURL, HttpMethod.GET, entity, String.class);
-
-            return new ObjectMapper().readTree(responseEntity.getBody());
-        } catch (Exception e) {
-            throw new BusinessException(PlaceErrorCode.EXTERNAL_API_ERROR);
+            JsonNode body = restClient.get()
+                    .uri(uri)
+                    .header("X-Naver-Client-Id", clientId)
+                    .header("X-Naver-Client-Secret", clientSecret)
+                    .retrieve()
+                    .body(JsonNode.class);
+            if (body == null) {
+                throw new BusinessException(PlaceErrorCode.EXTERNAL_API_ERROR);
+            }
+            return body;
+        } catch (RestClientException e) {
+            log.error("네이버 장소 검색 API 호출 실패: {}", e.getMessage());
+            throw new BusinessException(PlaceErrorCode.EXTERNAL_API_ERROR, e);
         }
     }
 }

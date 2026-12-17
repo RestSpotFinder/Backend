@@ -1,7 +1,6 @@
 package com.restspotfinder.domain.place.controller;
 
 import com.restspotfinder.domain.place.service.NaverAddressService;
-import com.restspotfinder.domain.apicount.service.ApiCountService;
 import com.restspotfinder.domain.place.entity.NaverPlace;
 import com.restspotfinder.domain.place.dto.PlaceResponse;
 import com.restspotfinder.domain.place.service.NaverPlaceService;
@@ -25,7 +24,6 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/api/place")
 public class PlaceController {
-    private final ApiCountService apiCountService;
     private final NaverPlaceService naverPlaceSearchService;
     private final NaverAddressService naverAddressService;
 

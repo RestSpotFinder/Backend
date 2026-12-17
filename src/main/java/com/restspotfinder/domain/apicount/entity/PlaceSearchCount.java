@@ -26,7 +26,4 @@ public class PlaceSearchCount {
                 .build();
     }
 
-    public void increase(){
-        ++naverCount;
-    }
 }

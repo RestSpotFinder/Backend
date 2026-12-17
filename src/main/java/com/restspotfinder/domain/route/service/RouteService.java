@@ -24,22 +24,23 @@ public class RouteService {
     private final SearchRepository searchRepository;
     private final NaverRouteService naverRouteService;
     private final ApiCountService apiCountService;
+    private final RouteRecorder routeRecorder;
 
-    @Transactional
+    /**
+     * 경로를 탐색하고 저장한다.
+     * <p>
+     * 이 메서드 자체는 트랜잭션이 아니다. 한도 카운터는 별도 트랜잭션으로 즉시 커밋되고,
+     * 네이버 API 응답을 기다리는 동안에는 DB 커넥션이나 잠금을 쥐지 않는다.
+     */
     public Routes create(RouteRequestDTO routeRequestDTO) {
-        // 월간 한도 60,000 건
-        apiCountService.checkRoutSearchCount(LocalDate.now());
+        apiCountService.checkRouteSearchCount(LocalDate.now());
 
         List<NaverRoute> naverRouteList = naverRouteService.getRouteData(routeRequestDTO);
-        Search search = searchRepository.save(Search.fromRequestDTO(routeRequestDTO));
 
-        List<Route> routeList = Route.fromList(naverRouteList, search.getSearchId(), routeRequestDTO);
-        List<Route> savedRouteList = routeRepository.saveAll(routeList);
-
-        return new Routes(savedRouteList);
+        return routeRecorder.record(routeRequestDTO, naverRouteList);
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public Route getOneById(long routeId){
         return routeRepository.findById(routeId)
                 .orElseThrow(() -> new BusinessException(RouteErrorCode.NOT_FOUND));

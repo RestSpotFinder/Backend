@@ -24,7 +24,4 @@ public class AddressSearchCount {
                 .build();
     }
 
-    public void increase(){
-        ++naverCount;
-    }
 }
