@@ -18,7 +18,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.locationtech.jts.geom.Coordinate;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 
 import java.time.LocalDate;
@@ -46,7 +46,7 @@ class RouteServiceConcurrencyTest extends PostgisTestSupport {
     private SearchRepository searchRepository;
     @Autowired
     private RouteSearchCountRepository routeSearchCountRepository;
-    @MockBean
+    @MockitoBean
     private NaverRouteService naverRouteService;
 
     @BeforeEach

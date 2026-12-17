@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.locationtech.jts.geom.Coordinate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -39,6 +39,7 @@ import java.util.zip.GZIPInputStream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 /**
  * 애플리케이션 전체를 띄워 HTTP 로 호출하는 테스트.
@@ -65,7 +66,7 @@ class ApiIntegrationTest {
     private RouteRepository routeRepository;
     @Autowired
     private SearchRepository searchRepository;
-    @MockBean
+    @MockitoBean
     private NaverRouteService naverRouteService;
 
     private final HttpClient httpClient = HttpClient.newHttpClient();
@@ -163,6 +164,60 @@ class ApiIntegrationTest {
         byte[] decompressed = new GZIPInputStream(new ByteArrayInputStream(response.body())).readAllBytes();
         assertThat(OBJECT_MAPPER.readTree(decompressed).get(0).get("coordinates")).hasSize(PATH.length);
         assertThat(response.body().length).isLessThan(decompressed.length / 3);
+    }
+
+    @Test
+    @DisplayName("출발지 형식이 잘못되면 네이버를 호출하지 않고 400 VALIDATION_FAILED 로 응답한다")
+    void invalidStart() throws Exception {
+        HttpResponse<String> response = get("/api/route?start=서울&goal=127.0,36.54", false);
+
+        JsonNode body = OBJECT_MAPPER.readTree(response.body());
+        assertThat(response.statusCode()).isEqualTo(400);
+        assertThat(body.get("code").asText()).isEqualTo("VALIDATION_FAILED");
+        assertThat(body.get("message").asText()).contains("출발지");
+        verifyNoInteractions(naverRouteService);
+    }
+
+    @Test
+    @DisplayName("도착지가 없거나, page 가 범위를 벗어나거나, 경유지가 6개 이상이면 400 으로 응답한다")
+    void invalidRouteRequests() throws Exception {
+        String sixWaypoints = "127.0,36.1|127.0,36.2|127.0,36.3|127.0,36.4|127.0,36.5|127.0,36.6";
+
+        assertThat(get("/api/route?start=" + START, false).statusCode()).isEqualTo(400);
+        assertThat(get("/api/route?start=" + START + "&goal=127.0,36.54&page=3", false).statusCode()).isEqualTo(400);
+        assertThat(get("/api/route?start=" + START + "&goal=127.0,36.54&waypoints=" + sixWaypoints, false).statusCode()).isEqualTo(400);
+        verifyNoInteractions(naverRouteService);
+    }
+
+    @Test
+    @DisplayName("경유지 5개까지는 허용한다")
+    void fiveWaypoints() throws Exception {
+        String fiveWaypoints = "127.0,36.1|127.0,36.2|127.0,36.3|127.0,36.4|127.0,36.5";
+
+        assertThat(get("/api/route?start=" + START + "&goal=127.0,36.54&waypoints=" + fiveWaypoints, false).statusCode()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("숫자가 아닌 routeId, 누락된 파라미터, 알 수 없는 pathFormat 은 500 이 아니라 400 으로 응답한다")
+    void badParameters() throws Exception {
+        assertThat(get("/api/restarea/route?routeId=abc", false).statusCode()).isEqualTo(400);
+        assertThat(get("/api/restarea/route", false).statusCode()).isEqualTo(400);
+        assertThat(get("/api/route?start=" + START + "&goal=127.0,36.54&pathFormat=xml", false).statusCode()).isEqualTo(400);
+    }
+
+    @Test
+    @DisplayName("빈 검색어로 장소를 검색하면 400 으로 응답한다")
+    void blankSearchTerm() throws Exception {
+        HttpResponse<String> response = get("/api/place/naver?searchTerm=", false);
+
+        assertThat(response.statusCode()).isEqualTo(400);
+        assertThat(OBJECT_MAPPER.readTree(response.body()).get("message").asText()).isEqualTo("검색어를 입력해 주세요.");
+    }
+
+    @Test
+    @DisplayName("없는 URL 은 404 로 응답한다")
+    void unknownUrl() throws Exception {
+        assertThat(get("/api/nothing-here", false).statusCode()).isEqualTo(404);
     }
 
     private JsonNode getJson(String pathAndQuery) throws Exception {

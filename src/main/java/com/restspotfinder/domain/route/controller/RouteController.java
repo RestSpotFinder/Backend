@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ public class RouteController {
     @ApiResponse(responseCode = "200", content = {@Content(mediaType = "application/json", array =
     @ArraySchema(schema = @Schema(implementation = RouteResponse.class)))})
     @GetMapping
-    public ResponseEntity<?> getRouteByPoint(@ModelAttribute RouteRequestDTO routeRequestDTO,
+    public ResponseEntity<?> getRouteByPoint(@Valid @ModelAttribute RouteRequestDTO routeRequestDTO,
                                              @RequestParam(defaultValue = "coordinates") PathFormat pathFormat) {
         Routes routes = routeService.create(routeRequestDTO);
 
