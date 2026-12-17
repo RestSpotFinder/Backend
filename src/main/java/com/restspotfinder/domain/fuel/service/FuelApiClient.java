@@ -1,6 +1,6 @@
 package com.restspotfinder.domain.fuel.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.restspotfinder.domain.fuel.entity.FuelStation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -52,7 +52,7 @@ public class FuelApiClient {
     }
 
     private JsonNode fetchPage(int pageNo) {
-        URI uri = UriComponentsBuilder.fromHttpUrl(apiUrl)
+        URI uri = UriComponentsBuilder.fromUriString(apiUrl)
                 .queryParam("key", apiKey)
                 .queryParam("type", "json")
                 .queryParam("pageNo", pageNo)

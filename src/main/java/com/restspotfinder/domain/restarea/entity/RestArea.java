@@ -1,7 +1,7 @@
 package com.restspotfinder.domain.restarea.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.restspotfinder.domain.route.geo.RoutePath;
 import com.restspotfinder.domain.fuel.entity.FuelStation;
 import jakarta.persistence.*;
@@ -92,30 +92,30 @@ public class RestArea {
         double yValue = node.get("위도").asDouble(0);
         Point point = geometryFactory.createPoint(new Coordinate(xValue, yValue));
         return RestArea.builder()
-                .name(node.get("휴게소명").asText("")) // 기본값으로 "" 사용
-                .routeName(node.get("도로노선명").asText(""))
-                .routeDirection(node.get("도로노선방향").asText(""))
+                .name(node.get("휴게소명").asString("")) // 기본값으로 "" 사용
+                .routeName(node.get("도로노선명").asString(""))
+                .routeDirection(node.get("도로노선방향").asString(""))
                 .point(point)
                 .latitude(node.get("위도").asDouble(0)) // 기본값으로 0 사용
                 .longitude(node.get("경도").asDouble(0))
-                .type(node.get("휴게소종류").asText(""))
-                .operatingStartTime(node.get("휴게소운영시작시각").asText(""))
-                .operatingEndTime(node.get("휴게소운영종료시각").asText(""))
+                .type(node.get("휴게소종류").asString(""))
+                .operatingStartTime(node.get("휴게소운영시작시각").asString(""))
+                .operatingEndTime(node.get("휴게소운영종료시각").asString(""))
                 .parkingSpaceCount(node.get("주차면수").asInt(0))
-                .isMaintenanceAvailable("Y".equals(node.get("경정비가능여부").asText(null)))
-                .hasGasStation("Y".equals(node.get("주유소유무").asText(null)))
-                .hasLpgChargingStation("Y".equals(node.get("LPG충전소유무").asText(null)))
-                .hasElectricChargingStation("Y".equals(node.get("전기차충전소유무").asText(null)))
-                .isBusTransferAvailable("Y".equals(node.get("버스환승가능여부").asText(null)))
-                .isRestArea("Y".equals(node.get("쉼터유무").asText(null)))
-                .hasRestroom("Y".equals(node.get("화장실유무").asText(null)))
-                .hasPharmacy("Y".equals(node.get("약국유무").asText(null)))
-                .hasNursingRoom("Y".equals(node.get("수유실유무").asText(null)))
-                .hasStore("Y".equals(node.get("매점유무").asText(null)))
-                .hasRestaurant("Y".equals(node.get("음식점유무").asText(null)))
-                .otherFacilities(node.get("기타편의시설").asText(""))
-                .representativeFood(node.get("휴게소대표음식명").asText(""))
-                .phoneNumber(node.get("휴게소전화번호").asText(""))
+                .isMaintenanceAvailable("Y".equals(node.get("경정비가능여부").asString(null)))
+                .hasGasStation("Y".equals(node.get("주유소유무").asString(null)))
+                .hasLpgChargingStation("Y".equals(node.get("LPG충전소유무").asString(null)))
+                .hasElectricChargingStation("Y".equals(node.get("전기차충전소유무").asString(null)))
+                .isBusTransferAvailable("Y".equals(node.get("버스환승가능여부").asString(null)))
+                .isRestArea("Y".equals(node.get("쉼터유무").asString(null)))
+                .hasRestroom("Y".equals(node.get("화장실유무").asString(null)))
+                .hasPharmacy("Y".equals(node.get("약국유무").asString(null)))
+                .hasNursingRoom("Y".equals(node.get("수유실유무").asString(null)))
+                .hasStore("Y".equals(node.get("매점유무").asString(null)))
+                .hasRestaurant("Y".equals(node.get("음식점유무").asString(null)))
+                .otherFacilities(node.get("기타편의시설").asString(""))
+                .representativeFood(node.get("휴게소대표음식명").asString(""))
+                .phoneNumber(node.get("휴게소전화번호").asString(""))
                 .build();
     }
 }

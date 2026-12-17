@@ -1,7 +1,7 @@
 package com.restspotfinder.domain.place.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import com.restspotfinder.domain.apicount.service.ApiCountService;
 import com.restspotfinder.domain.place.entity.NaverPlace;
 import com.restspotfinder.domain.place.error.PlaceErrorCode;
@@ -45,7 +45,7 @@ public class NaverPlaceService {
     public List<NaverPlace> getPlaceListBySearchTerm(String searchTerm) {
         apiCountService.checkPlaceSearchCount(LocalDate.now());
 
-        URI uri = UriComponentsBuilder.fromHttpUrl(searchUrl)
+        URI uri = UriComponentsBuilder.fromUriString(searchUrl)
                 .queryParam("display", DISPLAY_COUNT)
                 .queryParam("query", "{query}")
                 .encode()

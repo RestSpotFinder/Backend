@@ -40,7 +40,7 @@ public class RouteRequestDTO {
      * 경유지가 없으면 waypoints 파라미터를 아예 넣지 않고, 경유지 구분자(|) 등은 URL 인코딩한다.
      */
     public URI toDirectionsUri(String directionsUrl) {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(directionsUrl)
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(directionsUrl)
                 .queryParam("start", start)
                 .queryParam("goal", goal);
         if (!isWaypointsEmpty()) {

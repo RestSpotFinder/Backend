@@ -1,8 +1,7 @@
 package com.restspotfinder.route.dto;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.restspotfinder.domain.route.dto.RouteResponse;
 import com.restspotfinder.domain.route.entity.Route;
 import com.restspotfinder.domain.route.enums.PathFormat;
@@ -19,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
 class RouteResponseTest {
-    private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
+    private final ObjectMapper objectMapper = new ObjectMapper();
     private final Coordinate[] path = {
             new Coordinate(126.97797, 37.56654),
             new Coordinate(127.5, 36.5),
@@ -35,8 +34,8 @@ class RouteResponseTest {
         assertThat(json.get("coordinates").get(0).get("lat").asDouble()).isEqualTo(37.56654);
         assertThat(json.get("coordinates").get(0).get("lng").asDouble()).isEqualTo(126.97797);
         assertThat(json.has("polyline")).isFalse();
-        assertThat(json.get("distance").asText()).isEqualTo("396015");
-        assertThat(json.get("optionText").asText()).isEqualTo("실시간 최적");
+        assertThat(json.get("distance").asString()).isEqualTo("396015");
+        assertThat(json.get("optionText").asString()).isEqualTo("실시간 최적");
     }
 
     @Test
@@ -45,7 +44,7 @@ class RouteResponseTest {
         JsonNode json = objectMapper.valueToTree(RouteResponse.from(route(), PathFormat.polyline));
 
         assertThat(json.has("coordinates")).isFalse();
-        Coordinate[] decoded = PolylineCodec.decode(json.get("polyline").asText());
+        Coordinate[] decoded = PolylineCodec.decode(json.get("polyline").asString());
         assertThat(decoded).hasSize(3);
         for (int i = 0; i < path.length; i++) {
             assertThat(decoded[i].getX()).isCloseTo(path[i].getX(), within(1e-5));

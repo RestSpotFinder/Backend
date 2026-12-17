@@ -1,7 +1,7 @@
 package com.restspotfinder.domain.route.entity;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import com.restspotfinder.domain.route.enums.RouteOption;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -43,7 +43,7 @@ public class NaverRoute {
     }
 
     public static String extractText(JsonNode node, RouteOption option, String term){
-       return node.get("route").get(option.getValue()).get(0).get("summary").get(term).asText();
+       return node.get("route").get(option.getValue()).get(0).get("summary").get(term).asString();
     }
 
     public static Coordinate[] extractPath(JsonNode jsonNode, RouteOption option){

@@ -1,12 +1,14 @@
 package com.restspotfinder.common.data;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import org.springframework.core.io.ClassPathResource;
 import com.restspotfinder.exception.BusinessException;
 import com.restspotfinder.domain.restarea.error.RestAreaErrorCode;
+
+import tools.jackson.core.JacksonException;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -27,7 +29,7 @@ public class RestAreaDataConverter {
                 RestArea restArea = RestArea.from(node);
                 restAreaList.add(restArea);
             }
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             throw new BusinessException(RestAreaErrorCode.JSON_CONVERT_ERROR);
         }
         

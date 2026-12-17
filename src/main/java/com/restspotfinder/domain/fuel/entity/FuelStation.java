@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 
 @Entity
 @Getter
@@ -30,16 +30,16 @@ public class FuelStation {
 
     public static FuelStation from(JsonNode node) {
         return FuelStation.builder()
-                .serviceAreaCode(node.path("serviceAreaCode").asText())
-                .serviceAreaName(node.path("serviceAreaName").asText())
-                .routeName(node.path("routeName").asText())
-                .direction(node.path("direction").asText())
-                .gasolinePrice(node.path("gasolinePrice").asText())
-                .diselPrice(node.path("diselPrice").asText())
-                .lpgPrice(node.path("lpgPrice").asText())
-                .oilCompany(node.path("oilCompany").asText())
-                .telNo(node.path("telNo").asText())
-                .svarAddr(node.path("svarAddr").asText())
+                .serviceAreaCode(node.path("serviceAreaCode").asString())
+                .serviceAreaName(node.path("serviceAreaName").asString())
+                .routeName(node.path("routeName").asString())
+                .direction(node.path("direction").asString())
+                .gasolinePrice(node.path("gasolinePrice").asString())
+                .diselPrice(node.path("diselPrice").asString())
+                .lpgPrice(node.path("lpgPrice").asString())
+                .oilCompany(node.path("oilCompany").asString())
+                .telNo(node.path("telNo").asString())
+                .svarAddr(node.path("svarAddr").asString())
                 .build();
     }
 }

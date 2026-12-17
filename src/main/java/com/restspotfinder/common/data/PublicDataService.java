@@ -1,14 +1,16 @@
 package com.restspotfinder.common.data;
 
 import lombok.extern.slf4j.Slf4j;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
 import com.restspotfinder.domain.interchange.entity.Interchange;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import com.restspotfinder.domain.sleeparea.domain.SleepArea;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
+
+import tools.jackson.core.JacksonException;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -30,7 +32,7 @@ public class PublicDataService {
                 RestArea restArea = RestArea.from(node);
                 restAreaList.add(restArea);
             }
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             log.error("공공 데이터 파일을 읽지 못했습니다.", e);
         }
         return restAreaList;
@@ -47,7 +49,7 @@ public class PublicDataService {
                 Interchange ic = Interchange.from(node);
                 interchangeList.add(ic);
             }
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             log.error("공공 데이터 파일을 읽지 못했습니다.", e);
         }
         return interchangeList;
@@ -65,7 +67,7 @@ public class PublicDataService {
                 SleepArea sleepArea = SleepArea.from(node);
                 sleepAreaList.add(sleepArea);
             }
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             log.error("공공 데이터 파일을 읽지 못했습니다.", e);
         }
         return sleepAreaList;

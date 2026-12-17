@@ -1,6 +1,6 @@
 package com.restspotfinder.domain.sleeparea.domain;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -59,23 +59,23 @@ public class SleepArea {
         double latitude = node.get("위도").asDouble(0);
 
         return SleepArea.builder()
-                .sleepAreaName(node.get("졸음쉼터명").asText(""))
-                .stateName(node.get("시도명").asText(""))
-                .cityName(node.get("시군구명").asText(""))
-                .routeType(node.get("도로종류").asText(""))
-                .routeName(node.get("도로노선명").asText(""))
+                .sleepAreaName(node.get("졸음쉼터명").asString(""))
+                .stateName(node.get("시도명").asString(""))
+                .cityName(node.get("시군구명").asString(""))
+                .routeType(node.get("도로종류").asString(""))
+                .routeName(node.get("도로노선명").asString(""))
                 .routeNumber(node.get("도로노선번호").asInt(0))
-                .routeDirection(node.get("도로노선방향").asText(""))
-                .address(node.get("소재지도로명주소").asText(""))
-                .addressOld(node.get("소재지지번주소").asText(""))
+                .routeDirection(node.get("도로노선방향").asString(""))
+                .address(node.get("소재지도로명주소").asString(""))
+                .addressOld(node.get("소재지지번주소").asString(""))
                 .latitude(latitude)
                 .longitude(longitude)
                 .parkingSpaceCount(node.get("주차면수").asInt(0))
-                .hasRestroom("Y".equals(node.get("화장실유무").asText(null)))
-                .otherFacilities(node.get("기타편의시설").asText(""))
-                .managementAgency(node.get("관리기관명").asText(""))
-                .managementPhone(node.get("관리기관전화번호").asText(""))
-                .dataDate(node.get("데이터기준일자").asText(""))
+                .hasRestroom("Y".equals(node.get("화장실유무").asString(null)))
+                .otherFacilities(node.get("기타편의시설").asString(""))
+                .managementAgency(node.get("관리기관명").asString(""))
+                .managementPhone(node.get("관리기관전화번호").asString(""))
+                .dataDate(node.get("데이터기준일자").asString(""))
                 .build();
     }
 }
