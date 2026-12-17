@@ -46,17 +46,21 @@ public class RouteService {
                 .orElseThrow(() -> new BusinessException(RouteErrorCode.NOT_FOUND));
     }
 
+    /**
+     * 이전에 검색한 경로를 다시 조회한다.
+     * 보관 기한이 지나 삭제된 경로면 ROUTE_EXPIRED 를 던지므로, 클라이언트는 같은 출발·도착지로 다시 검색하면 된다.
+     */
     @Transactional
     public Routes getListBySearchId(long searchId) {
         List<Route> routeList = routeRepository.findBySearchId(searchId);
 
-        if (routeList == null || routeList.isEmpty()) {
-            throw new BusinessException(RouteErrorCode.INVALID_ROUTE_LIST);
+        if (routeList.isEmpty()) {
+            throw new BusinessException(RouteErrorCode.ROUTE_EXPIRED);
         }
         Routes routes = new Routes(routeList);
 
-        Search search = Search.fromRoutes(routes);
-        searchRepository.save(search);
+        // 새 검색(route)과 구분되도록 다시 보기(recent)로 기록한다
+        searchRepository.save(Search.fromRecent(routes));
 
         return routes;
     }
