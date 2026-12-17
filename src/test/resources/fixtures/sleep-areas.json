@@ -1,0 +1,2081 @@
+[
+{
+"name": "시초",
+"routeName": "서천공주선",
+"routeDirection": "공주기점 + 서천종점",
+"latitude": 36.12771449,
+"longitude": 126.7661638,
+"accessBearing": 185,
+"directionConfirmed": true
+},
+{
+"name": "부여",
+"routeName": "서천공주선",
+"routeDirection": "서천기점 + 공주종점",
+"latitude": 36.31945138,
+"longitude": 126.8743153,
+"accessBearing": 39,
+"directionConfirmed": false
+},
+{
+"name": "삼례",
+"routeName": "호남선",
+"routeDirection": "천안기점 + 순천종점",
+"latitude": 35.90227648,
+"longitude": 127.0575491,
+"accessBearing": 178,
+"directionConfirmed": true
+},
+{
+"name": "삼례",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.91813603,
+"longitude": 127.0700848,
+"accessBearing": 53,
+"directionConfirmed": true
+},
+{
+"name": "전주",
+"routeName": "호남선",
+"routeDirection": "천안기점 + 순천종점",
+"latitude": 35.86956429,
+"longitude": 127.0513858,
+"accessBearing": 192,
+"directionConfirmed": true
+},
+{
+"name": "전주",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.86947805,
+"longitude": 127.0516682,
+"accessBearing": 12,
+"directionConfirmed": true
+},
+{
+"name": "서전주",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.81832633,
+"longitude": 127.0295201,
+"accessBearing": 10,
+"directionConfirmed": true
+},
+{
+"name": "태인",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.66350643,
+"longitude": 126.9322504,
+"accessBearing": 59,
+"directionConfirmed": true
+},
+{
+"name": "정우",
+"routeName": "호남선",
+"routeDirection": "천안기점 + 순천종점",
+"latitude": 35.63536201,
+"longitude": 126.9008508,
+"accessBearing": 227,
+"directionConfirmed": true
+},
+{
+"name": "정우",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.63629248,
+"longitude": 126.9028255,
+"accessBearing": 47,
+"directionConfirmed": true
+},
+{
+"name": "내장산",
+"routeName": "호남선",
+"routeDirection": "천안기점 + 순천종점",
+"latitude": 35.49545628,
+"longitude": 126.797915,
+"accessBearing": 193,
+"directionConfirmed": true
+},
+{
+"name": "내장산",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.53752305,
+"longitude": 126.8138166,
+"accessBearing": 22,
+"directionConfirmed": true
+},
+{
+"name": "마이산",
+"routeName": "익산장수선",
+"routeDirection": "장수기점 + 익산종점",
+"latitude": 35.77052762,
+"longitude": 127.3590723,
+"accessBearing": 310,
+"directionConfirmed": true
+},
+{
+"name": "마이산",
+"routeName": "익산장수선",
+"routeDirection": "익산기점 + 장수종점",
+"latitude": 35.76763628,
+"longitude": 127.3629332,
+"accessBearing": 129,
+"directionConfirmed": true
+},
+{
+"name": "금산",
+"routeName": "통영대전선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 36.03243515,
+"longitude": 127.5720737,
+"accessBearing": 149,
+"directionConfirmed": true
+},
+{
+"name": "금산",
+"routeName": "통영대전선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 36.06077801,
+"longitude": 127.551852,
+"accessBearing": 340,
+"directionConfirmed": false
+},
+{
+"name": "무주",
+"routeName": "통영대전선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 35.93471333,
+"longitude": 127.6598176,
+"accessBearing": 190,
+"directionConfirmed": true
+},
+{
+"name": "무주",
+"routeName": "통영대전선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 35.911465,
+"longitude": 127.666254,
+"accessBearing": 359,
+"directionConfirmed": true
+},
+{
+"name": "논산",
+"routeName": "호남지선",
+"routeDirection": "회덕기점 + 논산종점",
+"latitude": 36.1595499,
+"longitude": 127.1757655,
+"accessBearing": 237,
+"directionConfirmed": true
+},
+{
+"name": "논산",
+"routeName": "호남지선",
+"routeDirection": "논산기점 + 회덕종점",
+"latitude": 36.15344577,
+"longitude": 127.164785,
+"accessBearing": 57,
+"directionConfirmed": true
+},
+{
+"name": "완주",
+"routeName": "익산장수선",
+"routeDirection": "장수기점 + 익산종점",
+"latitude": 35.92802974,
+"longitude": 127.1011742,
+"accessBearing": 326,
+"directionConfirmed": false
+},
+{
+"name": "완주",
+"routeName": "익산장수선",
+"routeDirection": "익산기점 + 장수종점",
+"latitude": 35.92835808,
+"longitude": 127.1007658,
+"accessBearing": 148,
+"directionConfirmed": true
+},
+{
+"name": "서김제",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 35.8529422,
+"longitude": 126.8426538,
+"accessBearing": 187,
+"directionConfirmed": true
+},
+{
+"name": "서김제",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 35.8525746,
+"longitude": 126.8428673,
+"accessBearing": 7,
+"directionConfirmed": true
+},
+{
+"name": "줄포",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 35.5704338,
+"longitude": 126.6947728,
+"accessBearing": 194,
+"directionConfirmed": true
+},
+{
+"name": "고창",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 35.37775703,
+"longitude": 126.6040472,
+"accessBearing": 228,
+"directionConfirmed": true
+},
+{
+"name": "광천",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 36.47863534,
+"longitude": 126.5872371,
+"accessBearing": 346,
+"directionConfirmed": true
+},
+{
+"name": "무창포",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 36.2749228,
+"longitude": 126.5791253,
+"accessBearing": 47,
+"directionConfirmed": true
+},
+{
+"name": "춘장대",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 36.18898038,
+"longitude": 126.5929585,
+"accessBearing": 163,
+"directionConfirmed": false
+},
+{
+"name": "춘장대",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 36.19893677,
+"longitude": 126.5884265,
+"accessBearing": 336,
+"directionConfirmed": true
+},
+{
+"name": "서천",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 36.06879574,
+"longitude": 126.747055,
+"accessBearing": 119,
+"directionConfirmed": true
+},
+{
+"name": "서천",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 36.06879574,
+"longitude": 126.747055,
+"accessBearing": 299,
+"directionConfirmed": true
+},
+{
+"name": "담양",
+"routeName": "광주광역시대구선",
+"routeDirection": "광주광역시기점 + 대구종점",
+"latitude": 35.26094439,
+"longitude": 126.9711687,
+"accessBearing": 23,
+"directionConfirmed": true
+},
+{
+"name": "장성",
+"routeName": "호남선",
+"routeDirection": "천안기점 + 순천종점",
+"latitude": 35.31545483,
+"longitude": 126.7935583,
+"accessBearing": 192,
+"directionConfirmed": true
+},
+{
+"name": "장성",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.3168901,
+"longitude": 126.7939767,
+"accessBearing": 11,
+"directionConfirmed": true
+},
+{
+"name": "광산",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.22685633,
+"longitude": 126.8263096,
+"accessBearing": 355,
+"directionConfirmed": true
+},
+{
+"name": "대덕",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.24506423,
+"longitude": 127.0258298,
+"accessBearing": 245,
+"directionConfirmed": true
+},
+{
+"name": "삼기",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.23404867,
+"longitude": 127.2041699,
+"accessBearing": 313,
+"directionConfirmed": false
+},
+{
+"name": "삼기",
+"routeName": "호남선",
+"routeDirection": "천안기점 + 순천종점",
+"latitude": 35.23383947,
+"longitude": 127.2041806,
+"accessBearing": 133,
+"directionConfirmed": true
+},
+{
+"name": "장성물류",
+"routeName": "고창담양선",
+"routeDirection": "담양기점 + 고창종점",
+"latitude": 35.347596,
+"longitude": 126.778012,
+"accessBearing": 296,
+"directionConfirmed": true
+},
+{
+"name": "장성물류",
+"routeName": "고창담양선",
+"routeDirection": "고창기점 + 담양종점",
+"latitude": 35.34725215,
+"longitude": 126.7777965,
+"accessBearing": 116,
+"directionConfirmed": true
+},
+{
+"name": "태령",
+"routeName": "고창담양선",
+"routeDirection": "담양기점 + 고창종점",
+"latitude": 35.24883378,
+"longitude": 126.9283468,
+"accessBearing": 285,
+"directionConfirmed": true
+},
+{
+"name": "태령",
+"routeName": "고창담양선",
+"routeDirection": "고창기점 + 담양종점",
+"latitude": 35.24883378,
+"longitude": 126.9283468,
+"accessBearing": 105,
+"directionConfirmed": false
+},
+{
+"name": "주암",
+"routeName": "호남선",
+"routeDirection": "순천기점 + 천안종점",
+"latitude": 35.05593487,
+"longitude": 127.2773555,
+"accessBearing": 311,
+"directionConfirmed": true
+},
+{
+"name": "주암",
+"routeName": "호남선",
+"routeDirection": "천안기점 + 순천종점",
+"latitude": 35.05593487,
+"longitude": 127.2773555,
+"accessBearing": 131,
+"directionConfirmed": false
+},
+{
+"name": "순천",
+"routeName": "남해선",
+"routeDirection": "부산기점 + 순천종점",
+"latitude": 34.99606303,
+"longitude": 127.4936989,
+"accessBearing": null,
+"directionConfirmed": false
+},
+{
+"name": "광양",
+"routeName": "남해선",
+"routeDirection": "부산기점 + 순천종점",
+"latitude": 34.9840263101,
+"longitude": 127.5891467,
+"accessBearing": 308,
+"directionConfirmed": false
+},
+{
+"name": "광양",
+"routeName": "남해선",
+"routeDirection": "순천기점 + 부산종점",
+"latitude": 34.9840263101,
+"longitude": 127.5891467,
+"accessBearing": 128,
+"directionConfirmed": true
+},
+{
+"name": "영광",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 35.24945575,
+"longitude": 126.5189718,
+"accessBearing": 41,
+"directionConfirmed": true
+},
+{
+"name": "진주",
+"routeName": "통영대전선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 35.1974427,
+"longitude": 128.0291887,
+"accessBearing": 306,
+"directionConfirmed": true
+},
+{
+"name": "진주",
+"routeName": "통영대전선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 35.19697858,
+"longitude": 128.0295319,
+"accessBearing": 126,
+"directionConfirmed": true
+},
+{
+"name": "울산",
+"routeName": "울산선",
+"routeDirection": "울산기점 + 언양종점",
+"latitude": 35.55044188,
+"longitude": 129.1675288,
+"accessBearing": 251,
+"directionConfirmed": true
+},
+{
+"name": "울산",
+"routeName": "울산선",
+"routeDirection": "언양기점 + 울산종점",
+"latitude": 35.55007712,
+"longitude": 129.1676029,
+"accessBearing": 72,
+"directionConfirmed": true
+},
+{
+"name": "현풍",
+"routeName": "중부내륙선",
+"routeDirection": "양평기점 + 창원종점",
+"latitude": 35.66671716,
+"longitude": 128.435925,
+"accessBearing": 163,
+"directionConfirmed": true
+},
+{
+"name": "창녕",
+"routeName": "중부내륙선",
+"routeDirection": "창원기점 + 양평종점",
+"latitude": 35.53087935,
+"longitude": 128.4885717,
+"accessBearing": 287,
+"directionConfirmed": true
+},
+{
+"name": "창녕",
+"routeName": "중부내륙선",
+"routeDirection": "양평기점 + 창원종점",
+"latitude": 35.54493533,
+"longitude": 128.4757461,
+"accessBearing": 172,
+"directionConfirmed": true
+},
+{
+"name": "금곡",
+"routeName": "통영대전선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 35.09473045,
+"longitude": 128.1642909,
+"accessBearing": 114,
+"directionConfirmed": true
+},
+{
+"name": "금곡",
+"routeName": "통영대전선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 35.09495156,
+"longitude": 128.1644658,
+"accessBearing": 294,
+"directionConfirmed": true
+},
+{
+"name": "고성",
+"routeName": "통영대전선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 34.98175411,
+"longitude": 128.3735157,
+"accessBearing": 125,
+"directionConfirmed": true
+},
+{
+"name": "고성",
+"routeName": "통영대전선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 34.98175411,
+"longitude": 128.3735157,
+"accessBearing": 305,
+"directionConfirmed": false
+},
+{
+"name": "내남",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 35.75225939,
+"longitude": 129.194721,
+"accessBearing": 353,
+"directionConfirmed": true
+},
+{
+"name": "언양",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 35.59837007,
+"longitude": 129.140183,
+"accessBearing": 202,
+"directionConfirmed": true
+},
+{
+"name": "삼남",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 35.545332,
+"longitude": 129.118872,
+"accessBearing": 30,
+"directionConfirmed": true
+},
+{
+"name": "양산",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 35.34312987,
+"longitude": 129.0428034,
+"accessBearing": 210,
+"directionConfirmed": true
+},
+{
+"name": "양산",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 35.34235591,
+"longitude": 129.0421478,
+"accessBearing": 30,
+"directionConfirmed": true
+},
+{
+"name": "김해",
+"routeName": "남해선",
+"routeDirection": "순천기점 + 부산종점",
+"latitude": 35.22085404,
+"longitude": 128.8702906,
+"accessBearing": 77,
+"directionConfirmed": true
+},
+{
+"name": "북창원",
+"routeName": "남해선",
+"routeDirection": "순천기점 + 부산종점",
+"latitude": 35.28314827,
+"longitude": 128.6172025,
+"accessBearing": 115,
+"directionConfirmed": false
+},
+{
+"name": "진례",
+"routeName": "남해선",
+"routeDirection": "순천기점 + 부산종점",
+"latitude": 35.24932395,
+"longitude": 128.7589787,
+"accessBearing": 170,
+"directionConfirmed": true
+},
+{
+"name": "진례",
+"routeName": "남해선",
+"routeDirection": "부산기점 + 순천종점",
+"latitude": 35.24528591,
+"longitude": 128.7603006,
+"accessBearing": 350,
+"directionConfirmed": true
+},
+{
+"name": "창원",
+"routeName": "남해1지선",
+"routeDirection": "창원기점 + 산인종점",
+"latitude": 35.26331546,
+"longitude": 128.6120097,
+"accessBearing": 221,
+"directionConfirmed": false
+},
+{
+"name": "창원",
+"routeName": "남해1지선",
+"routeDirection": "산인기점 + 창원종점",
+"latitude": 35.26331546,
+"longitude": 128.6120097,
+"accessBearing": 44,
+"directionConfirmed": true
+},
+{
+"name": "곤양",
+"routeName": "남해선",
+"routeDirection": "부산기점 + 순천종점",
+"latitude": 35.05317013,
+"longitude": 127.9446964,
+"accessBearing": 282,
+"directionConfirmed": false
+},
+{
+"name": "곤양",
+"routeName": "남해선",
+"routeDirection": "순천기점 + 부산종점",
+"latitude": 35.05317013,
+"longitude": 127.9446964,
+"accessBearing": 102,
+"directionConfirmed": true
+},
+{
+"name": "지수",
+"routeName": "남해선",
+"routeDirection": "부산기점 + 순천종점",
+"latitude": 35.20659712,
+"longitude": 128.2537064,
+"accessBearing": 231,
+"directionConfirmed": true
+},
+{
+"name": "지수",
+"routeName": "남해선",
+"routeDirection": "순천기점 + 부산종점",
+"latitude": 35.20799567,
+"longitude": 128.2582372,
+"accessBearing": 48,
+"directionConfirmed": true
+},
+{
+"name": "서상",
+"routeName": "통영대전선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 35.63527857,
+"longitude": 127.7088355,
+"accessBearing": 122,
+"directionConfirmed": true
+},
+{
+"name": "서상",
+"routeName": "통영대전선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 35.63350327,
+"longitude": 127.7139066,
+"accessBearing": 290,
+"directionConfirmed": true
+},
+{
+"name": "수동",
+"routeName": "통영대전선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 35.51724618,
+"longitude": 127.7962334,
+"accessBearing": 101,
+"directionConfirmed": false
+},
+{
+"name": "수동",
+"routeName": "통영대전선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 35.51724618,
+"longitude": 127.7962334,
+"accessBearing": 280,
+"directionConfirmed": true
+},
+{
+"name": "금서",
+"routeName": "통영대전선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 35.44032162,
+"longitude": 127.8532348,
+"accessBearing": 150,
+"directionConfirmed": true
+},
+{
+"name": "금서",
+"routeName": "통영대전선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 35.43837913,
+"longitude": 127.8547834,
+"accessBearing": 329,
+"directionConfirmed": true
+},
+{
+"name": "보문",
+"routeName": "중앙선",
+"routeDirection": "부산기점 + 춘천종점",
+"latitude": 36.68978886,
+"longitude": 128.554036,
+"accessBearing": 17,
+"directionConfirmed": true
+},
+{
+"name": "풍산",
+"routeName": "중앙선",
+"routeDirection": "춘천기점 + 부산종점",
+"latitude": 36.60315372,
+"longitude": 128.5841601,
+"accessBearing": 142,
+"directionConfirmed": true
+},
+{
+"name": "죽령",
+"routeName": "중앙선",
+"routeDirection": "춘천기점 + 부산종점",
+"latitude": 36.91350622,
+"longitude": 128.3977005,
+"accessBearing": 103,
+"directionConfirmed": true
+},
+{
+"name": "죽령",
+"routeName": "중앙선",
+"routeDirection": "부산기점 + 춘천종점",
+"latitude": 36.91372023,
+"longitude": 128.3969014,
+"accessBearing": 284,
+"directionConfirmed": false
+},
+{
+"name": "아포",
+"routeName": "중부내륙선",
+"routeDirection": "양평기점 + 창원종점",
+"latitude": 36.19807703,
+"longitude": 128.2591005,
+"accessBearing": 184,
+"directionConfirmed": true
+},
+{
+"name": "선산",
+"routeName": "중부내륙선",
+"routeDirection": "창원기점 + 양평종점",
+"latitude": 36.21309917,
+"longitude": 128.2621289,
+"accessBearing": 9,
+"directionConfirmed": true
+},
+{
+"name": "오봉",
+"routeName": "중부내륙선",
+"routeDirection": "양기점 + 창원종점",
+"latitude": 36.09261436,
+"longitude": 128.2616627,
+"accessBearing": 6,
+"directionConfirmed": true
+},
+{
+"name": "개진",
+"routeName": "중부내륙선",
+"routeDirection": "창원기점 + 양평종점",
+"latitude": 35.7041488,
+"longitude": 128.417746,
+"accessBearing": 331,
+"directionConfirmed": true
+},
+{
+"name": "삼춘",
+"routeName": "청주영덕선",
+"routeDirection": "청주기점 + 영덕종점",
+"latitude": 36.42102683,
+"longitude": 128.576998,
+"accessBearing": 74,
+"directionConfirmed": true
+},
+{
+"name": "하화",
+"routeName": "청주영덕선",
+"routeDirection": "영덕기점 + 청주종점",
+"latitude": 36.41882715,
+"longitude": 128.699326,
+"accessBearing": 270,
+"directionConfirmed": true
+},
+{
+"name": "묵계",
+"routeName": "청주영덕선",
+"routeDirection": "청주기점 + 영덕종점",
+"latitude": 36.43786162,
+"longitude": 128.9287923,
+"accessBearing": 87,
+"directionConfirmed": false
+},
+{
+"name": "지품",
+"routeName": "청주영덕선",
+"routeDirection": "영덕기점 + 청주종점",
+"latitude": 36.4809483,
+"longitude": 129.1747296,
+"accessBearing": 275,
+"directionConfirmed": true
+},
+{
+"name": "수암",
+"routeName": "청주영덕선",
+"routeDirection": "청주기점 + 영덕종점",
+"latitude": 36.46159596,
+"longitude": 129.2107704,
+"accessBearing": 107,
+"directionConfirmed": true
+},
+{
+"name": "일광",
+"routeName": "부산외곽순환선",
+"routeDirection": "창원기점 + 기장종점",
+"latitude": 35.29233912,
+"longitude": 129.2061941,
+"accessBearing": null,
+"directionConfirmed": false
+},
+{
+"name": "일광",
+"routeName": "부산외곽순환선",
+"routeDirection": "기장기점 + 창원종점",
+"latitude": 35.29233912,
+"longitude": 129.2061941,
+"accessBearing": null,
+"directionConfirmed": false
+},
+{
+"name": "김해",
+"routeName": "남해선",
+"routeDirection": "부산기점 + 순천종점",
+"latitude": 35.22085404,
+"longitude": 128.8702906,
+"accessBearing": 257,
+"directionConfirmed": true
+},
+{
+"name": "북안",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 35.924622,
+"longitude": 128.9980117,
+"accessBearing": 127,
+"directionConfirmed": true
+},
+{
+"name": "북안",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 35.9246295,
+"longitude": 128.999844,
+"accessBearing": 306,
+"directionConfirmed": true
+},
+{
+"name": "칠곡",
+"routeName": "대구외곽순환선",
+"routeDirection": "동대구기점 + 달서종점",
+"latitude": 35.90491377,
+"longitude": 128.4794864,
+"accessBearing": 240,
+"directionConfirmed": true
+},
+{
+"name": "칠곡",
+"routeName": "대구외곽순환선",
+"routeDirection": "달서기점 + 동대구종점",
+"latitude": 35.910297,
+"longitude": 128.504056,
+"accessBearing": 63,
+"directionConfirmed": true
+},
+{
+"name": "봉무",
+"routeName": "대구외곽순환선",
+"routeDirection": "동대구기점 + 달서종점",
+"latitude": 35.93259366,
+"longitude": 128.6510886,
+"accessBearing": 299,
+"directionConfirmed": true
+},
+{
+"name": "봉무",
+"routeName": "대구외곽순환선",
+"routeDirection": "달서기점 + 동대구종점",
+"latitude": 35.93148217,
+"longitude": 128.6525431,
+"accessBearing": 119,
+"directionConfirmed": true
+},
+{
+"name": "안평",
+"routeName": "중앙선",
+"routeDirection": "춘천기점 + 부산종점",
+"latitude": 36.37976405,
+"longitude": 128.5771112,
+"accessBearing": 193,
+"directionConfirmed": true
+},
+{
+"name": "안평",
+"routeName": "중앙선",
+"routeDirection": "부산기점 + 춘천종점",
+"latitude": 36.37903059,
+"longitude": 128.5774794,
+"accessBearing": 14,
+"directionConfirmed": true
+},
+{
+"name": "명곡",
+"routeName": "중앙선",
+"routeDirection": "춘천기점 + 부산종점",
+"latitude": 36.12565427,
+"longitude": 128.5410969,
+"accessBearing": 188,
+"directionConfirmed": true
+},
+{
+"name": "명곡",
+"routeName": "중앙선",
+"routeDirection": "부산기점 + 춘천종점",
+"latitude": 36.12560806,
+"longitude": 128.5417815,
+"accessBearing": 8,
+"directionConfirmed": true
+},
+{
+"name": "읍내",
+"routeName": "중앙선",
+"routeDirection": "부산기점 + 춘천종점",
+"latitude": 35.94842006,
+"longitude": 128.5476662,
+"accessBearing": 46,
+"directionConfirmed": true
+},
+{
+"name": "화산",
+"routeName": "대구포항선",
+"routeDirection": "대구기점 + 포항종점",
+"latitude": 36.01706571,
+"longitude": 128.8854996,
+"accessBearing": 48,
+"directionConfirmed": true
+},
+{
+"name": "남상",
+"routeName": "광주광역시대구선",
+"routeDirection": "대구기점 + 광주광역시종점",
+"latitude": 35.61123398,
+"longitude": 127.881546,
+"accessBearing": 191,
+"directionConfirmed": true
+},
+{
+"name": "남상",
+"routeName": "광주광역시대구선",
+"routeDirection": "광주광역시기점 + 대구종점",
+"latitude": 35.636051,
+"longitude": 127.906245,
+"accessBearing": 41,
+"directionConfirmed": true
+},
+{
+"name": "쌍림",
+"routeName": "광주광역시대구선",
+"routeDirection": "대구기점 + 광주광역시종점",
+"latitude": 35.7006443,
+"longitude": 128.2338851,
+"accessBearing": 291,
+"directionConfirmed": false
+},
+{
+"name": "고령",
+"routeName": "광주광역시대구선",
+"routeDirection": "광주광역시기점 + 대구종점",
+"latitude": 35.72240209,
+"longitude": 128.2973482,
+"accessBearing": 18,
+"directionConfirmed": true
+},
+{
+"name": "몽탄",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 34.95257541,
+"longitude": 126.5038207,
+"accessBearing": 162,
+"directionConfirmed": false
+},
+{
+"name": "몽탄",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 34.94576778,
+"longitude": 126.504596,
+"accessBearing": 13,
+"directionConfirmed": true
+},
+{
+"name": "벌교",
+"routeName": "남해선(영암순천)",
+"routeDirection": "순천기점 + 영암종점",
+"latitude": 34.823812,
+"longitude": 127.381603,
+"accessBearing": 258,
+"directionConfirmed": true
+},
+{
+"name": "강진",
+"routeName": "남해선(영암순천)",
+"routeDirection": "영암기점 + 순천종점",
+"latitude": 34.68656192,
+"longitude": 126.7740237,
+"accessBearing": 101,
+"directionConfirmed": true
+},
+{
+"name": "강진",
+"routeName": "남해선(영암순천)",
+"routeDirection": "순천기점 + 영암종점",
+"latitude": 34.694235,
+"longitude": 126.755097,
+"accessBearing": 304,
+"directionConfirmed": true
+},
+{
+"name": "대강",
+"routeName": "광주광역시대구선",
+"routeDirection": "대구기점 + 광주광역시종점",
+"latitude": 35.38527305,
+"longitude": 127.2343431,
+"accessBearing": 270,
+"directionConfirmed": true
+},
+{
+"name": "봉산",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 36.15643219,
+"longitude": 128.0256800293,
+"accessBearing": 139,
+"directionConfirmed": true
+},
+{
+"name": "봉산",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 36.15651708,
+"longitude": 128.0264901,
+"accessBearing": 321,
+"directionConfirmed": true
+},
+{
+"name": "대신",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 36.15251095,
+"longitude": 128.1912392,
+"accessBearing": 210,
+"directionConfirmed": false
+},
+{
+"name": "대신",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 36.15281944,
+"longitude": 128.1907565,
+"accessBearing": 30,
+"directionConfirmed": false
+},
+{
+"name": "선기",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 36.13630671,
+"longitude": 128.3161787,
+"accessBearing": 104,
+"directionConfirmed": true
+},
+{
+"name": "선기",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 36.13627142,
+"longitude": 128.3165002,
+"accessBearing": 283,
+"directionConfirmed": false
+},
+{
+"name": "석적",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 36.05163274,
+"longitude": 128.4080556,
+"accessBearing": 339,
+"directionConfirmed": true
+},
+{
+"name": "지천",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 35.92212137,
+"longitude": 128.4844738,
+"accessBearing": 157,
+"directionConfirmed": false
+},
+{
+"name": "검단",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 35.91491799,
+"longitude": 128.6134722,
+"accessBearing": 77,
+"directionConfirmed": true
+},
+{
+"name": "검단",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 35.91573946,
+"longitude": 128.6144513,
+"accessBearing": 257,
+"directionConfirmed": true
+},
+{
+"name": "오창",
+"routeName": "중부선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 36.73464638,
+"longitude": 127.4566151,
+"accessBearing": 35,
+"directionConfirmed": true
+},
+{
+"name": "봉양",
+"routeName": "중앙선",
+"routeDirection": "부산기점 + 춘천종점",
+"latitude": 37.17850371,
+"longitude": 128.1289432,
+"accessBearing": 8,
+"directionConfirmed": true
+},
+{
+"name": "가남",
+"routeName": "중부내륙선",
+"routeDirection": "양평기점 + 창원종점",
+"latitude": 37.1690741,
+"longitude": 127.6265365,
+"accessBearing": 132,
+"directionConfirmed": true
+},
+{
+"name": "앙성",
+"routeName": "중부내륙선",
+"routeDirection": "창원기점 + 양평종점",
+"latitude": 37.09940663,
+"longitude": 127.7157274,
+"accessBearing": 346,
+"directionConfirmed": false
+},
+{
+"name": "노은",
+"routeName": "중부내륙선",
+"routeDirection": "양평기점 + 창원종점",
+"latitude": 37.03983887,
+"longitude": 127.7703458,
+"accessBearing": 97,
+"directionConfirmed": true
+},
+{
+"name": "대소원",
+"routeName": "중부내륙선",
+"routeDirection": "창원기점 + 양평종점",
+"latitude": 36.97440026,
+"longitude": 127.8477682,
+"accessBearing": 349,
+"directionConfirmed": true
+},
+{
+"name": "회인",
+"routeName": "청주영덕선",
+"routeDirection": "영덕기점 + 청주종점",
+"latitude": 36.50179435,
+"longitude": 127.5917497,
+"accessBearing": 312,
+"directionConfirmed": true
+},
+{
+"name": "탄부",
+"routeName": "청주영덕선",
+"routeDirection": "영덕기점 + 청주종점",
+"latitude": 36.45441271,
+"longitude": 127.769757,
+"accessBearing": 266,
+"directionConfirmed": false
+},
+{
+"name": "탄부",
+"routeName": "청주영덕선",
+"routeDirection": "청주기점 + 영덕종점",
+"latitude": 36.45441271,
+"longitude": 127.769757,
+"accessBearing": 86,
+"directionConfirmed": true
+},
+{
+"name": "상주",
+"routeName": "청주영덕선",
+"routeDirection": "영덕기점 + 청주종점",
+"latitude": 36.42575645,
+"longitude": 128.0442945,
+"accessBearing": 307,
+"directionConfirmed": true
+},
+{
+"name": "상주",
+"routeName": "청주영덕선",
+"routeDirection": "청주기점 + 영덕종점",
+"latitude": 36.40745802,
+"longitude": 128.0699237,
+"accessBearing": 103,
+"directionConfirmed": true
+},
+{
+"name": "중앙탑",
+"routeName": "평택제천선",
+"routeDirection": "제천기점 + 평택종점",
+"latitude": 37.04140228,
+"longitude": 127.8318915,
+"accessBearing": 262,
+"directionConfirmed": true
+},
+{
+"name": "중앙탑",
+"routeName": "평택제천선",
+"routeDirection": "평택기점 + 제천종점",
+"latitude": 37.04071855,
+"longitude": 127.8304502,
+"accessBearing": 84,
+"directionConfirmed": true
+},
+{
+"name": "금성",
+"routeName": "평택제천선",
+"routeDirection": "제천기점 + 평택종점",
+"latitude": 37.07816706,
+"longitude": 128.1504306,
+"accessBearing": 262,
+"directionConfirmed": true
+},
+{
+"name": "금성",
+"routeName": "평택제천선",
+"routeDirection": "평택기점 + 제천종점",
+"latitude": 37.07784786,
+"longitude": 128.1502779,
+"accessBearing": 82,
+"directionConfirmed": false
+},
+{
+"name": "인제",
+"routeName": "서울양양선",
+"routeDirection": "양양기점 + 서울종점",
+"latitude": 37.84093096,
+"longitude": 128.233328,
+"accessBearing": 210,
+"directionConfirmed": true
+},
+{
+"name": "양양",
+"routeName": "서울양양선",
+"routeDirection": "서울기점 + 양양종점",
+"latitude": 37.99622926,
+"longitude": 128.5344015,
+"accessBearing": 36,
+"directionConfirmed": true
+},
+{
+"name": "양양",
+"routeName": "서울양양선",
+"routeDirection": "양양기점 + 서울종점",
+"latitude": 37.99956719,
+"longitude": 128.5363842,
+"accessBearing": 204,
+"directionConfirmed": false
+},
+{
+"name": "이천",
+"routeName": "영동선",
+"routeDirection": "강릉기점 + 인천종점",
+"latitude": 37.24279698,
+"longitude": 127.4670635,
+"accessBearing": 246,
+"directionConfirmed": true
+},
+{
+"name": "이천",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.24176915,
+"longitude": 127.4654933,
+"accessBearing": 68,
+"directionConfirmed": true
+},
+{
+"name": "여주",
+"routeName": "중부내륙선",
+"routeDirection": "창원기점 + 양평종점",
+"latitude": 37.34228633,
+"longitude": 127.5464181,
+"accessBearing": 326,
+"directionConfirmed": true
+},
+{
+"name": "여주",
+"routeName": "중부내륙선",
+"routeDirection": "양평기점 + 창원종점",
+"latitude": 37.34166074,
+"longitude": 127.5467197,
+"accessBearing": 147,
+"directionConfirmed": true
+},
+{
+"name": "모가",
+"routeName": "중부선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 37.19659002,
+"longitude": 127.4433182,
+"accessBearing": 189,
+"directionConfirmed": false
+},
+{
+"name": "모가",
+"routeName": "중부선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 37.19685569,
+"longitude": 127.4434293,
+"accessBearing": 9,
+"directionConfirmed": true
+},
+{
+"name": "일죽",
+"routeName": "중부선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 37.08423849,
+"longitude": 127.4570094,
+"accessBearing": 145,
+"directionConfirmed": false
+},
+{
+"name": "일죽",
+"routeName": "중부선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 37.08423849,
+"longitude": 127.4570094,
+"accessBearing": 325,
+"directionConfirmed": true
+},
+{
+"name": "대소",
+"routeName": "중부선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 36.97707396,
+"longitude": 127.4692814,
+"accessBearing": 18,
+"directionConfirmed": true
+},
+{
+"name": "진천",
+"routeName": "중부선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 36.85361062,
+"longitude": 127.4868784,
+"accessBearing": 322,
+"directionConfirmed": true
+},
+{
+"name": "농다리",
+"routeName": "중부선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 36.83465606,
+"longitude": 127.494039,
+"accessBearing": 184,
+"directionConfirmed": true
+},
+{
+"name": "오창",
+"routeName": "중부선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 36.73519974,
+"longitude": 127.4563134,
+"accessBearing": 215,
+"directionConfirmed": true
+},
+{
+"name": "삽교",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.52216459,
+"longitude": 128.2743265,
+"accessBearing": 71,
+"directionConfirmed": true
+},
+{
+"name": "월정",
+"routeName": "영동선",
+"routeDirection": "강릉기점 + 인천종점",
+"latitude": 37.66472501,
+"longitude": 128.5932277,
+"accessBearing": 245,
+"directionConfirmed": true
+},
+{
+"name": "월정",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.66392828,
+"longitude": 128.5932328,
+"accessBearing": 65,
+"directionConfirmed": true
+},
+{
+"name": "대관령",
+"routeName": "영동선",
+"routeDirection": "강릉기점 + 인천종점",
+"latitude": 37.6751734,
+"longitude": 128.7202156,
+"accessBearing": 307,
+"directionConfirmed": true
+},
+{
+"name": "대관령전망대",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.72400902,
+"longitude": 128.7790019,
+"accessBearing": 36,
+"directionConfirmed": true
+},
+{
+"name": "홍천강",
+"routeName": "중앙선",
+"routeDirection": "춘천기점 + 부산종점",
+"latitude": 37.71175324,
+"longitude": 127.8275845,
+"accessBearing": 111,
+"directionConfirmed": true
+},
+{
+"name": "만종",
+"routeName": "중앙선",
+"routeDirection": "춘천기점 + 부산종점",
+"latitude": 37.3495824,
+"longitude": 127.908801,
+"accessBearing": 166,
+"directionConfirmed": true
+},
+{
+"name": "만종",
+"routeName": "중앙선",
+"routeDirection": "부산기점 + 춘천종점",
+"latitude": 37.35014699,
+"longitude": 127.9099097,
+"accessBearing": 345,
+"directionConfirmed": true
+},
+{
+"name": "횡성",
+"routeName": "중앙선",
+"routeDirection": "부산기점 + 춘천종점",
+"latitude": 37.573915,
+"longitude": 127.973639,
+"accessBearing": 6,
+"directionConfirmed": true
+},
+{
+"name": "횡성",
+"routeName": "중앙선",
+"routeDirection": "춘천기점 + 부산종점",
+"latitude": 37.58111815,
+"longitude": 127.9741438,
+"accessBearing": 184,
+"directionConfirmed": true
+},
+{
+"name": "북방",
+"routeName": "서울양양선",
+"routeDirection": "양양기점 + 서울종점",
+"latitude": 37.75810138,
+"longitude": 127.880209,
+"accessBearing": 292,
+"directionConfirmed": true
+},
+{
+"name": "단봉",
+"routeName": "동해선",
+"routeDirection": "속초기점 + 삼척종점",
+"latitude": 37.45971546,
+"longitude": 129.107133,
+"accessBearing": 144,
+"directionConfirmed": true
+},
+{
+"name": "강현",
+"routeName": "동해선",
+"routeDirection": "속초기점 + 삼척종점",
+"latitude": 38.1184743,
+"longitude": 128.5795826,
+"accessBearing": 164,
+"directionConfirmed": true
+},
+{
+"name": "강현",
+"routeName": "동해선",
+"routeDirection": "삼척기점 + 속초종점",
+"latitude": 38.11953935,
+"longitude": 128.5797114,
+"accessBearing": 347,
+"directionConfirmed": false
+},
+{
+"name": "인제",
+"routeName": "서울양양선",
+"routeDirection": "서울기점 + 양양종점",
+"latitude": 37.84347461,
+"longitude": 128.2354008,
+"accessBearing": 29,
+"directionConfirmed": true
+},
+{
+"name": "번천",
+"routeName": "중부선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 37.45446159,
+"longitude": 127.254336,
+"accessBearing": 145,
+"directionConfirmed": true
+},
+{
+"name": "번천",
+"routeName": "중부선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 37.45446159,
+"longitude": 127.254336,
+"accessBearing": 326,
+"directionConfirmed": true
+},
+{
+"name": "도척",
+"routeName": "중부선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 37.32332718,
+"longitude": 127.3387835,
+"accessBearing": 154,
+"directionConfirmed": true
+},
+{
+"name": "도척",
+"routeName": "중부선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 37.32332718,
+"longitude": 127.3387835,
+"accessBearing": 334,
+"directionConfirmed": true
+},
+{
+"name": "상번천",
+"routeName": "제2중부선",
+"routeDirection": "하남기점 + 통영종점",
+"latitude": 37.44865226,
+"longitude": 127.2736769,
+"accessBearing": 121,
+"directionConfirmed": false
+},
+{
+"name": "상번천",
+"routeName": "제2중부선",
+"routeDirection": "통영기점 + 하남종점",
+"latitude": 37.44787093,
+"longitude": 127.275447,
+"accessBearing": 302,
+"directionConfirmed": true
+},
+{
+"name": "청계",
+"routeName": "서울외곽선",
+"routeDirection": "판교기점 + 일산종점",
+"latitude": 37.39327011,
+"longitude": 127.0223096,
+"accessBearing": 268,
+"directionConfirmed": true
+},
+{
+"name": "성남",
+"routeName": "서울외곽선",
+"routeDirection": "퇴계원기점 + 구리종점",
+"latitude": 37.44119064,
+"longitude": 127.1347192,
+"accessBearing": null,
+"directionConfirmed": false
+},
+{
+"name": "구리남양주",
+"routeName": "서울외곽선",
+"routeDirection": "판교기점 + 일산종점",
+"latitude": 37.58970285,
+"longitude": 127.1559021,
+"accessBearing": 5,
+"directionConfirmed": false
+},
+{
+"name": "생태습지",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.23526586,
+"longitude": 127.6038416,
+"accessBearing": 63,
+"directionConfirmed": false
+},
+{
+"name": "적금",
+"routeName": "영동선",
+"routeDirection": "강릉기점 + 인천종점",
+"latitude": 37.25285377,
+"longitude": 127.7036535,
+"accessBearing": 289,
+"directionConfirmed": true
+},
+{
+"name": "적금",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.25885706,
+"longitude": 127.7153001,
+"accessBearing": null,
+"directionConfirmed": false
+},
+{
+"name": "소초",
+"routeName": "영동선",
+"routeDirection": "강릉기점 + 인천종점",
+"latitude": 37.42026395,
+"longitude": 128.0019496,
+"accessBearing": 207,
+"directionConfirmed": true
+},
+{
+"name": "소초",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.42026395,
+"longitude": 128.0019496,
+"accessBearing": 27,
+"directionConfirmed": false
+},
+{
+"name": "삽교",
+"routeName": "영동선",
+"routeDirection": "강릉기점 + 인천종점",
+"latitude": 37.52293298,
+"longitude": 128.2754878,
+"accessBearing": 245,
+"directionConfirmed": true
+},
+{
+"name": "김포",
+"routeName": "서울외곽선",
+"routeDirection": "판교기점 + 일산종점",
+"latitude": 37.592299,
+"longitude": 126.768356,
+"accessBearing": 47,
+"directionConfirmed": true
+},
+{
+"name": "김포",
+"routeName": "서울외곽선",
+"routeDirection": "일산기점 + 판교종점",
+"latitude": 37.58700244,
+"longitude": 126.7606632,
+"accessBearing": 221,
+"directionConfirmed": true
+},
+{
+"name": "시흥",
+"routeName": "서울외곽선",
+"routeDirection": "판교기점 + 일산종점",
+"latitude": 37.45071304,
+"longitude": 126.8038421,
+"accessBearing": 324,
+"directionConfirmed": true
+},
+{
+"name": "시흥",
+"routeName": "서울외곽선",
+"routeDirection": "일산기점 + 판교종점",
+"latitude": 37.45048055,
+"longitude": 126.8031881,
+"accessBearing": 143,
+"directionConfirmed": true
+},
+{
+"name": "서서울",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 37.35664272,
+"longitude": 126.8648238,
+"accessBearing": 20,
+"directionConfirmed": true
+},
+{
+"name": "서서울",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 37.35493291,
+"longitude": 126.8619876,
+"accessBearing": 197,
+"directionConfirmed": true
+},
+{
+"name": "군자",
+"routeName": "영동선",
+"routeDirection": "강릉기점 + 인천종점",
+"latitude": 37.35875579,
+"longitude": 126.7807808,
+"accessBearing": 294,
+"directionConfirmed": true
+},
+{
+"name": "이목",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.31955099,
+"longitude": 126.9857648,
+"accessBearing": 102,
+"directionConfirmed": true
+},
+{
+"name": "용인",
+"routeName": "영동선",
+"routeDirection": "인천기점 + 강릉종점",
+"latitude": 37.28861576,
+"longitude": 127.1387267,
+"accessBearing": 89,
+"directionConfirmed": false
+},
+{
+"name": "향남",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 37.07012149,
+"longitude": 126.8883559,
+"accessBearing": 173,
+"directionConfirmed": true
+},
+{
+"name": "송탄",
+"routeName": "평택제천선",
+"routeDirection": "제천기점 + 평택종점",
+"latitude": 37.030977,
+"longitude": 127.0803249,
+"accessBearing": 228,
+"directionConfirmed": false
+},
+{
+"name": "송탄",
+"routeName": "평택제천선",
+"routeDirection": "평택기점 + 제천종점",
+"latitude": 37.032321,
+"longitude": 127.081361,
+"accessBearing": 47,
+"directionConfirmed": false
+},
+{
+"name": "오산",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 37.15670802,
+"longitude": 127.0871649,
+"accessBearing": 200,
+"directionConfirmed": true
+},
+{
+"name": "오산",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 37.1542659,
+"longitude": 127.0861027,
+"accessBearing": 21,
+"directionConfirmed": true
+},
+{
+"name": "남사",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 37.09619177,
+"longitude": 127.1207375,
+"accessBearing": 160,
+"directionConfirmed": true
+},
+{
+"name": "원곡",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 37.00111198,
+"longitude": 127.1519713,
+"accessBearing": 344,
+"directionConfirmed": true
+},
+{
+"name": "광혜원",
+"routeName": "평택제천선",
+"routeDirection": "제천기점 + 평택종점",
+"latitude": 36.95214955,
+"longitude": 127.4258721,
+"accessBearing": 288,
+"directionConfirmed": true
+},
+{
+"name": "문경",
+"routeName": "중부내륙선",
+"routeDirection": "양평기점 + 창원종점",
+"latitude": 36.74701103,
+"longitude": 128.0611382,
+"accessBearing": 96,
+"directionConfirmed": true
+},
+{
+"name": "사벌",
+"routeName": "중부내륙선",
+"routeDirection": "양평기점 + 창원종점",
+"latitude": 36.46288735,
+"longitude": 128.200327,
+"accessBearing": 183,
+"directionConfirmed": true
+},
+{
+"name": "낙상",
+"routeName": "중부내륙선",
+"routeDirection": "창원기점 + 양평종점",
+"latitude": 36.44756543,
+"longitude": 128.2059013,
+"accessBearing": 328,
+"directionConfirmed": true
+},
+{
+"name": "문경",
+"routeName": "중부내륙선",
+"routeDirection": "창원기점 + 양평종점",
+"latitude": 36.7178625657,
+"longitude": 128.1041866733,
+"accessBearing": 311,
+"directionConfirmed": true
+},
+{
+"name": "연곡",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 36.95431144,
+"longitude": 127.1830073,
+"accessBearing": 147,
+"directionConfirmed": false
+},
+{
+"name": "입장",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 36.91443246,
+"longitude": 127.1884647,
+"accessBearing": 180,
+"directionConfirmed": true
+},
+{
+"name": "옥산",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 36.655882,
+"longitude": 127.372294,
+"accessBearing": 344,
+"directionConfirmed": true
+},
+{
+"name": "신탄진",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 36.42535428,
+"longitude": 127.4166966,
+"accessBearing": 176,
+"directionConfirmed": true
+},
+{
+"name": "서대전",
+"routeName": "호남지선",
+"routeDirection": "회턱기점 + 논산종점",
+"latitude": 36.31569355,
+"longitude": 127.3066125,
+"accessBearing": 181,
+"directionConfirmed": true
+},
+{
+"name": "유성",
+"routeName": "호남지선",
+"routeDirection": "논산기점 + 회덕종점",
+"latitude": 36.38088562,
+"longitude": 127.3354653,
+"accessBearing": 21,
+"directionConfirmed": true
+},
+{
+"name": "북대전",
+"routeName": "호남지선",
+"routeDirection": "회덕기점 + 논산종점",
+"latitude": 36.40660321,
+"longitude": 127.3675659,
+"accessBearing": 240,
+"directionConfirmed": true
+},
+{
+"name": "북대전",
+"routeName": "호남지선",
+"routeDirection": "논산기점 + 회덕종점",
+"latitude": 36.40617198,
+"longitude": 127.3678197,
+"accessBearing": 60,
+"directionConfirmed": true
+},
+{
+"name": "옥천",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 36.32809569,
+"longitude": 127.5408926,
+"accessBearing": 128,
+"directionConfirmed": true
+},
+{
+"name": "옥천",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 36.33624741,
+"longitude": 127.5284274,
+"accessBearing": 310,
+"directionConfirmed": true
+},
+{
+"name": "청성",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 36.27171161,
+"longitude": 127.7407581,
+"accessBearing": 289,
+"directionConfirmed": true
+},
+{
+"name": "추풍령",
+"routeName": "경부선",
+"routeDirection": "서울기점 + 부산종점",
+"latitude": 36.21062321,
+"longitude": 127.9886414,
+"accessBearing": 92,
+"directionConfirmed": true
+},
+{
+"name": "추풍령",
+"routeName": "경부선",
+"routeDirection": "부산기점 + 서울종점",
+"latitude": 36.21098462,
+"longitude": 127.9885463,
+"accessBearing": 271,
+"directionConfirmed": true
+},
+{
+"name": "산내",
+"routeName": "대전라남도부순환선",
+"routeDirection": "서대전기점 + 산내종점",
+"latitude": 36.28080824,
+"longitude": 127.4495555,
+"accessBearing": 173,
+"directionConfirmed": true
+},
+{
+"name": "당진",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 36.90075043,
+"longitude": 126.7184687,
+"accessBearing": 231,
+"directionConfirmed": true
+},
+{
+"name": "당진",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 36.90075043,
+"longitude": 126.7184687,
+"accessBearing": 51,
+"directionConfirmed": false
+},
+{
+"name": "용연",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 36.86123428,
+"longitude": 126.645546,
+"accessBearing": 78,
+"directionConfirmed": true
+},
+{
+"name": "고북",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 36.65116146,
+"longitude": 126.5583118,
+"accessBearing": 190,
+"directionConfirmed": false
+},
+{
+"name": "갈산",
+"routeName": "서해안선",
+"routeDirection": "목포기점 + 서울종점",
+"latitude": 36.63471618,
+"longitude": 126.5531285,
+"accessBearing": 9,
+"directionConfirmed": true
+},
+{
+"name": "서산",
+"routeName": "서해안선",
+"routeDirection": "서울기점 + 목포종점",
+"latitude": 36.828862,
+"longitude": 126.588515,
+"accessBearing": 214,
+"directionConfirmed": true
+},
+{
+"name": "금남",
+"routeName": "당진대전선",
+"routeDirection": "당진기점 + 대전종점",
+"latitude": 36.45062776,
+"longitude": 127.2540825,
+"accessBearing": 139,
+"directionConfirmed": true
+}
+]

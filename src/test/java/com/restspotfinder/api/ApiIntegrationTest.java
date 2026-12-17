@@ -12,6 +12,8 @@ import com.restspotfinder.domain.route.service.NaverRouteService;
 import com.restspotfinder.domain.search.entity.Search;
 import com.restspotfinder.domain.search.enums.SearchType;
 import com.restspotfinder.domain.search.repository.SearchRepository;
+import com.restspotfinder.domain.sleeparea.domain.SleepArea;
+import com.restspotfinder.domain.sleeparea.repository.SleepAreaRepository;
 import com.restspotfinder.support.Geo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -66,6 +68,8 @@ class ApiIntegrationTest {
     private RouteRepository routeRepository;
     @Autowired
     private SearchRepository searchRepository;
+    @Autowired
+    private SleepAreaRepository sleepAreaRepository;
     @MockitoBean
     private NaverRouteService naverRouteService;
 
@@ -76,6 +80,7 @@ class ApiIntegrationTest {
         routeRepository.deleteAll();
         searchRepository.deleteAll();
         restAreaRepository.deleteAll();
+        sleepAreaRepository.deleteAll();
         restAreaRepository.saveAll(List.of(
                 restArea("둘째(상행)", "상행", 0, 120, 45_000),
                 restArea("첫째(상행)", "상행", 0, 120, 15_000),
@@ -107,6 +112,25 @@ class ApiIntegrationTest {
         assertThat(restAreas.get(0).get("nextRestAreaDistance").asInt()).isEqualTo(30);
         assertThat(restAreas.get(0).get("minutesFromStart").asInt()).isEqualTo(15);
         assertThat(restAreas.get(1).get("nextRestAreaDistance").asInt()).isZero();
+    }
+
+    @Test
+    @DisplayName("경로의 졸음쉼터를 진행 순서대로 조회하고, 방향이 확인되지 않은 곳은 빠진다")
+    void sleepAreasOnRoute() throws Exception {
+        sleepAreaRepository.saveAll(List.of(
+                sleepArea("둘째", 0, true, 30, 40_000),
+                sleepArea("첫째", 0, true, 30, 10_000),
+                sleepArea("반대 방향", 180, true, -30, 20_000),
+                sleepArea("보류", 0, false, 30, 30_000)));
+        long routeId = getJson("/api/route?start=" + START + "&goal=127.0,36.54").get(0).get("routeId").asLong();
+
+        JsonNode sleepAreas = getJson("/api/sleeparea/route?routeId=" + routeId);
+
+        assertThat(sleepAreas).extracting(node -> node.get("name").asText()).containsExactly("첫째", "둘째");
+        assertThat(sleepAreas.get(0).get("distanceFromStart").asDouble()).isBetween(9.8, 10.2);
+        assertThat(sleepAreas.get(0).get("minutesFromStart").asInt()).isEqualTo(10);
+        assertThat(sleepAreas.get(0).get("hasRestroom").asBoolean()).isTrue();
+        assertThat(sleepAreas.get(0).get("parkingSpaceCount").asInt()).isEqualTo(8);
     }
 
     @Test
@@ -255,6 +279,21 @@ class ApiIntegrationTest {
             coordinates[i] = new Coordinate(latLng[1], latLng[0]);
         }
         return coordinates;
+    }
+
+    private static SleepArea sleepArea(String name, Integer accessBearing, boolean confirmed, double eastMeters, double northMeters) {
+        double[] latLng = Geo.at(eastMeters, northMeters);
+        return SleepArea.builder()
+                .sleepAreaName(name)
+                .routeName("테스트선")
+                .routeDirection("남기점 + 북종점")
+                .accessBearing(accessBearing)
+                .directionConfirmed(confirmed)
+                .parkingSpaceCount(8)
+                .hasRestroom(true)
+                .latitude(latLng[0])
+                .longitude(latLng[1])
+                .build();
     }
 
     private static RestArea restArea(String name, String direction, Integer accessBearing, double eastMeters, double northMeters) {
