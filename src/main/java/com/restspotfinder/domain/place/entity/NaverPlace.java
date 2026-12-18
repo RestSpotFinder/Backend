@@ -47,12 +47,14 @@ public class NaverPlace {
         return title.replaceAll("<.*?>", "");
     }
 
+    /** 경도. 소수 형식이면 그대로, 10^7 을 곱한 정수 형식(예: 1269706069)이면 소수점을 넣는다 */
     private static String formatX(String mapX) {
-        return mapX.substring(0, 3) + "." + mapX.substring(3);
+        return mapX.contains(".") ? mapX : mapX.substring(0, 3) + "." + mapX.substring(3);
     }
 
+    /** 위도. 소수 형식이면 그대로, 10^7 을 곱한 정수 형식(예: 375549948)이면 소수점을 넣는다 */
     private static String formatY(String mapY) {
-        return mapY.substring(0, 2) + "." + mapY.substring(2);
+        return mapY.contains(".") ? mapY : mapY.substring(0, 2) + "." + mapY.substring(2);
     }
 
     private static String formatCategory(String category) {

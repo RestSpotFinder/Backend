@@ -17,7 +17,12 @@ import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
 
-/** NAVER Developers 지역 검색 API 클라이언트 */
+/**
+ * NAVER API HUB 지역 검색 API 클라이언트.
+ * <p>
+ * 개발자센터(openapi.naver.com) 검색 API 는 2026-07-31 부터 신규 신청이 막혀 NAVER API HUB 로 옮겼다.
+ * 개발자센터 키는 쓸 수 없고 NAVER API HUB 에서 받은 키를 쓴다.
+ */
 @Slf4j
 @Component
 public class NaverPlaceService {
@@ -32,9 +37,9 @@ public class NaverPlaceService {
     public NaverPlaceService(
             ApiCountService apiCountService,
             RestClient externalApiRestClient,
-            @Value("${naver.developers.search-url}") String searchUrl,
-            @Value("${naver.developers.client-id}") String clientId,
-            @Value("${naver.developers.client-secret}") String clientSecret) {
+            @Value("${naver.api-hub.local-search-url:https://naverapihub.apigw.ntruss.com/search/v1/local}") String searchUrl,
+            @Value("${naver.api-hub.client-id}") String clientId,
+            @Value("${naver.api-hub.client-secret}") String clientSecret) {
         this.apiCountService = apiCountService;
         this.restClient = externalApiRestClient;
         this.searchUrl = searchUrl;
@@ -63,8 +68,8 @@ public class NaverPlaceService {
         try {
             JsonNode body = restClient.get()
                     .uri(uri)
-                    .header("X-Naver-Client-Id", clientId)
-                    .header("X-Naver-Client-Secret", clientSecret)
+                    .header("X-NCP-APIGW-API-KEY-ID", clientId)
+                    .header("X-NCP-APIGW-API-KEY", clientSecret)
                     .retrieve()
                     .body(JsonNode.class);
             if (body == null) {
