@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.6'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -8,7 +8,10 @@ group = 'com'
 version = '0.0.1-SNAPSHOT'
 
 java {
-    sourceCompatibility = '17'
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+        vendor = JvmVendorSpec.AMAZON
+    }
 }
 
 allprojects {
@@ -17,10 +20,16 @@ allprojects {
     }
 }
 
+configurations {
+    // JDK 21 부터 실행 중 에이전트 부착이 막혀서, Mockito 를 테스트 JVM 시작 시 에이전트로 붙인다
+    mockitoAgent
+}
+
 dependencies {
     // Spring Boot Starter
     implementation 'org.springframework.boot:spring-boot-starter'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-restclient'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
 
@@ -29,9 +38,12 @@ dependencies {
 
     // Spring Boot Test
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    mockitoAgent('org.mockito:mockito-core') { transitive = false }
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
-    testImplementation 'org.testcontainers:junit-jupiter'
-    testImplementation 'org.testcontainers:postgresql'
+    testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+    testImplementation 'org.testcontainers:testcontainers-postgresql'
 
     // Database Drivers
     runtimeOnly 'org.postgresql:postgresql'
@@ -49,7 +61,7 @@ dependencies {
     implementation 'org.apache.httpcomponents.client5:httpclient5'
 
     // Swagger
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0'
 
 //    // 크롤러
 //    implementation 'org.seleniumhq.selenium:selenium-java:4.15.0'
@@ -62,11 +74,6 @@ tasks.named('bootJar') {
     enabled = true
 }
 
-configurations {
-    configureEach {
-        exclude group: 'commons-logging', module: 'commons-logging'
-    }
-}
 
 processResources.dependsOn('copySecret')
 
@@ -77,6 +84,7 @@ tasks.register('copySecret', Copy) {
 }
 
 test {
+    jvmArgs += "-javaagent:${configurations.mockitoAgent.asPath}"
     useJUnitPlatform {
         // 실제 DB·외부 API 설정(Config 서브모듈)이 필요한 테스트는 -PincludeIntegration 을 줄 때만 실행한다
         if (!project.hasProperty('includeIntegration')) {
@@ -86,4 +94,7 @@ test {
     testLogging {
         events "passed", "skipped", "failed"
     }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-Xlint:deprecation']
 }

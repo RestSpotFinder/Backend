@@ -1,7 +1,7 @@
 package com.restspotfinder.sleeparea;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import com.restspotfinder.domain.route.geo.PolylineCodec;
 import com.restspotfinder.domain.route.geo.RoutePath;
@@ -40,9 +40,9 @@ class SleepAreaRealRouteTest {
         for (JsonNode node : readJson("/fixtures/sleep-areas.json")) {
             sleepAreas.add(SleepArea.builder()
                     .sleepAreaId(id++)
-                    .sleepAreaName(node.get("name").asText())
-                    .routeName(node.get("routeName").asText())
-                    .routeDirection(node.get("routeDirection").asText())
+                    .sleepAreaName(node.get("name").asString())
+                    .routeName(node.get("routeName").asString())
+                    .routeDirection(node.get("routeDirection").asString())
                     .latitude(node.get("latitude").asDouble())
                     .longitude(node.get("longitude").asDouble())
                     .accessBearing(node.get("accessBearing").isNull() ? null : node.get("accessBearing").asInt())
@@ -93,7 +93,7 @@ class SleepAreaRealRouteTest {
     @DisplayName("같은 길을 반대로 달리면 겹치는 졸음쉼터가 하나도 없다")
     void reverseRouteSharesNothing() {
         for (JsonNode route : routes) {
-            Coordinate[] forward = PolylineCodec.decode(route.get("polyline").asText());
+            Coordinate[] forward = PolylineCodec.decode(route.get("polyline").asString());
             Coordinate[] backward = new Coordinate[forward.length];
             for (int i = 0; i < forward.length; i++) {
                 backward[i] = forward[forward.length - 1 - i];
@@ -102,7 +102,7 @@ class SleepAreaRealRouteTest {
             Set<Long> onForward = idsOn(forward);
             Set<Long> onBackward = idsOn(backward);
 
-            assertThat(onForward).as(route.get("name").asText()).doesNotContainAnyElementsOf(onBackward);
+            assertThat(onForward).as(route.get("name").asString()).doesNotContainAnyElementsOf(onBackward);
         }
     }
 
@@ -115,7 +115,7 @@ class SleepAreaRealRouteTest {
 
     private static JsonNode route(String name) {
         for (JsonNode route : routes) {
-            if (route.get("name").asText().equals(name)) {
+            if (route.get("name").asString().equals(name)) {
                 return route;
             }
         }
@@ -123,7 +123,7 @@ class SleepAreaRealRouteTest {
     }
 
     private static RoutePath pathOf(JsonNode route) {
-        return RoutePath.from(new GeometryFactory().createLineString(PolylineCodec.decode(route.get("polyline").asText())));
+        return RoutePath.from(new GeometryFactory().createLineString(PolylineCodec.decode(route.get("polyline").asString())));
     }
 
     private static JsonNode readJson(String resource) throws IOException {

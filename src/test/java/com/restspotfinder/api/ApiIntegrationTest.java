@@ -1,7 +1,7 @@
 package com.restspotfinder.api;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import com.restspotfinder.domain.restarea.repository.RestAreaRepository;
 import com.restspotfinder.domain.route.entity.NaverRoute;
@@ -24,7 +24,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
@@ -52,7 +52,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 class ApiIntegrationTest {
     @Container
     @ServiceConnection
-    static final PostgreSQLContainer<?> POSTGIS = new PostgreSQLContainer<>(
+    static final PostgreSQLContainer POSTGIS = new PostgreSQLContainer(
             DockerImageName.parse("postgis/postgis:17-3.5").asCompatibleSubstituteFor("postgres"));
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
@@ -103,11 +103,11 @@ class ApiIntegrationTest {
         assertThat(routes).hasSize(1);
         JsonNode route = routes.get(0);
         assertThat(route.get("coordinates")).hasSize(PATH.length);
-        assertThat(route.get("optionText").asText()).isEqualTo("실시간 최적");
+        assertThat(route.get("optionText").asString()).isEqualTo("실시간 최적");
 
         JsonNode restAreas = getJson("/api/restarea/route?routeId=" + route.get("routeId").asLong());
 
-        assertThat(restAreas).extracting(node -> node.get("name").asText()).containsExactly("첫째(상행)", "둘째(상행)");
+        assertThat(restAreas).extracting(node -> node.get("name").asString()).containsExactly("첫째(상행)", "둘째(상행)");
         assertThat(restAreas.get(0).get("distanceFromStart").asDouble()).isBetween(14.8, 15.2);
         assertThat(restAreas.get(0).get("nextRestAreaDistance").asInt()).isEqualTo(30);
         assertThat(restAreas.get(0).get("minutesFromStart").asInt()).isEqualTo(15);
@@ -126,7 +126,7 @@ class ApiIntegrationTest {
 
         JsonNode sleepAreas = getJson("/api/sleeparea/route?routeId=" + routeId);
 
-        assertThat(sleepAreas).extracting(node -> node.get("name").asText()).containsExactly("첫째", "둘째");
+        assertThat(sleepAreas).extracting(node -> node.get("name").asString()).containsExactly("첫째", "둘째");
         assertThat(sleepAreas.get(0).get("distanceFromStart").asDouble()).isBetween(9.8, 10.2);
         assertThat(sleepAreas.get(0).get("minutesFromStart").asInt()).isEqualTo(10);
         assertThat(sleepAreas.get(0).get("hasRestroom").asBoolean()).isTrue();
@@ -139,7 +139,7 @@ class ApiIntegrationTest {
         JsonNode route = getJson("/api/route?start=" + START + "&goal=127.0,36.54&pathFormat=polyline").get(0);
 
         assertThat(route.has("coordinates")).isFalse();
-        assertThat(PolylineCodec.decode(route.get("polyline").asText())).hasSize(PATH.length);
+        assertThat(PolylineCodec.decode(route.get("polyline").asString())).hasSize(PATH.length);
     }
 
     @Test
@@ -162,7 +162,7 @@ class ApiIntegrationTest {
         HttpResponse<String> response = get("/api/route/search?searchId=999999", false);
 
         assertThat(response.statusCode()).isEqualTo(404);
-        assertThat(OBJECT_MAPPER.readTree(response.body()).get("code").asText()).isEqualTo("ROUTE_EXPIRED");
+        assertThat(OBJECT_MAPPER.readTree(response.body()).get("code").asString()).isEqualTo("ROUTE_EXPIRED");
     }
 
     @Test
@@ -171,7 +171,7 @@ class ApiIntegrationTest {
         HttpResponse<String> response = get("/api/restarea/route?routeId=999999", false);
 
         assertThat(response.statusCode()).isEqualTo(404);
-        assertThat(OBJECT_MAPPER.readTree(response.body()).get("code").asText()).isEqualTo("ROUTE_NOT_FOUND");
+        assertThat(OBJECT_MAPPER.readTree(response.body()).get("code").asString()).isEqualTo("ROUTE_NOT_FOUND");
     }
 
     @Test
@@ -197,8 +197,8 @@ class ApiIntegrationTest {
 
         JsonNode body = OBJECT_MAPPER.readTree(response.body());
         assertThat(response.statusCode()).isEqualTo(400);
-        assertThat(body.get("code").asText()).isEqualTo("VALIDATION_FAILED");
-        assertThat(body.get("message").asText()).contains("출발지");
+        assertThat(body.get("code").asString()).isEqualTo("VALIDATION_FAILED");
+        assertThat(body.get("message").asString()).contains("출발지");
         verifyNoInteractions(naverRouteService);
     }
 
@@ -235,7 +235,7 @@ class ApiIntegrationTest {
         HttpResponse<String> response = get("/api/place/naver?searchTerm=", false);
 
         assertThat(response.statusCode()).isEqualTo(400);
-        assertThat(OBJECT_MAPPER.readTree(response.body()).get("message").asText()).isEqualTo("검색어를 입력해 주세요.");
+        assertThat(OBJECT_MAPPER.readTree(response.body()).get("message").asString()).isEqualTo("검색어를 입력해 주세요.");
     }
 
     @Test

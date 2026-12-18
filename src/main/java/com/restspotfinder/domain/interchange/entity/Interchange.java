@@ -1,7 +1,7 @@
 package com.restspotfinder.domain.interchange.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.restspotfinder.domain.place.entity.NaverPlace;
 import jakarta.persistence.*;
 import lombok.*;
@@ -44,8 +44,8 @@ public class Interchange {
         double yValue = node.get("위도").asDouble(0);
         Point point = geometryFactory.createPoint(new Coordinate(xValue, yValue));
         return Interchange.builder()
-                .name(node.get("IC명").asText("")) // 기본값으로 "" 사용
-                .routeName(node.get("노선명").asText(""))
+                .name(node.get("IC명").asString("")) // 기본값으로 "" 사용
+                .routeName(node.get("노선명").asString(""))
                 .point(point)
                 .latitude(yValue) // 기본값으로 0 사용
                 .longitude(xValue)

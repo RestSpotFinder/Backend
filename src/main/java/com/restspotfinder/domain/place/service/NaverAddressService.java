@@ -1,6 +1,6 @@
 package com.restspotfinder.domain.place.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.restspotfinder.domain.apicount.service.ApiCountService;
 import com.restspotfinder.domain.place.entity.NaverPlace;
 import com.restspotfinder.domain.place.error.PlaceErrorCode;
@@ -43,7 +43,7 @@ public class NaverAddressService {
     public List<NaverPlace> getPlaceListByAddress(String address) {
         apiCountService.checkAddressSearchCount(LocalDate.now());
 
-        URI uri = UriComponentsBuilder.fromHttpUrl(geocodeUrl)
+        URI uri = UriComponentsBuilder.fromUriString(geocodeUrl)
                 .queryParam("query", "{query}")
                 .encode()
                 .buildAndExpand(address)

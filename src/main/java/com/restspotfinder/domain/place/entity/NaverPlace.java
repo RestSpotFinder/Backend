@@ -1,7 +1,7 @@
 package com.restspotfinder.domain.place.entity;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -25,15 +25,15 @@ public class NaverPlace {
 
     public static NaverPlace from(JsonNode node) {
         return NaverPlace.builder()
-                .title(formatTitle(node.get("title").asText()))
-                .mapX(formatX(node.get("mapx").asText()))
-                .mapY(formatY(node.get("mapy").asText()))
-                .category(formatCategory(node.get("category").asText()))
-                .address(node.get("address").asText())
-                .roadAddress(node.get("roadAddress").asText())
-                .link(node.get("link").asText())
-                .description(node.get("description").asText())
-                .telephone(node.get("telephone").asText())
+                .title(formatTitle(node.get("title").asString()))
+                .mapX(formatX(node.get("mapx").asString()))
+                .mapY(formatY(node.get("mapy").asString()))
+                .category(formatCategory(node.get("category").asString()))
+                .address(node.get("address").asString())
+                .roadAddress(node.get("roadAddress").asString())
+                .link(node.get("link").asString())
+                .description(node.get("description").asString())
+                .telephone(node.get("telephone").asString())
                 .build();
     }
 
@@ -61,16 +61,16 @@ public class NaverPlace {
     }
 
     public static NaverPlace fromJsonNode(JsonNode node) {
-        String title = node.has("roadAddress") && !node.get("roadAddress").asText().isEmpty()
-                ? node.get("roadAddress").asText() : node.get("jibunAddress").asText();
+        String title = node.has("roadAddress") && !node.get("roadAddress").asString().isEmpty()
+                ? node.get("roadAddress").asString() : node.get("jibunAddress").asString();
 
         return NaverPlace.builder()
                 .title(title)  // 도로명 또는 지번 주소
-                .mapX(node.get("x").asText())
-                .mapY(node.get("y").asText())
+                .mapX(node.get("x").asString())
+                .mapY(node.get("y").asString())
                 .category(null)
-                .address(node.get("jibunAddress").asText())  // 지번 주소
-                .roadAddress(node.get("roadAddress").asText())  // 도로명 주소
+                .address(node.get("jibunAddress").asString())  // 지번 주소
+                .roadAddress(node.get("roadAddress").asString())  // 도로명 주소
                 .link(null)
                 .description(null)
                 .telephone(null)

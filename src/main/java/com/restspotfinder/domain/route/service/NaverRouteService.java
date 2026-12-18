@@ -1,6 +1,6 @@
 package com.restspotfinder.domain.route.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.restspotfinder.domain.route.controller.request.RouteRequestDTO;
 import com.restspotfinder.domain.route.entity.NaverRoute;
 import com.restspotfinder.domain.route.enums.RouteOption;
@@ -43,7 +43,7 @@ public class NaverRouteService {
 
         // code 0 이 아니면 경로를 만들 수 없는 요청이다 (출발지=도착지, 도로 주변이 아님, 경로 없음 등)
         if (resultNode == null || resultNode.path("code").asInt(-1) != SUCCESS_CODE) {
-            String reason = resultNode == null ? "응답 없음" : resultNode.path("message").asText("");
+            String reason = resultNode == null ? "응답 없음" : resultNode.path("message").asString("");
             log.warn("네이버 경로 탐색 실패: {}", reason);
             throw new BusinessException(RouteErrorCode.ROUTE_UNAVAILABLE);
         }

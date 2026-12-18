@@ -1,7 +1,7 @@
 package com.restspotfinder.restarea.locator;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import com.restspotfinder.domain.restarea.locator.RestAreaLocator;
 import com.restspotfinder.domain.restarea.locator.RestAreaOnRoute;
@@ -42,9 +42,9 @@ class RestAreaLocatorGoldenTest {
         for (JsonNode node : readJson("/fixtures/rest-areas.json")) {
             restAreas.add(RestArea.builder()
                     .restAreaId(node.get("restAreaId").asLong())
-                    .name(node.get("name").asText())
-                    .routeName(node.get("routeName").asText())
-                    .routeDirection(node.get("routeDirection").asText())
+                    .name(node.get("name").asString())
+                    .routeName(node.get("routeName").asString())
+                    .routeDirection(node.get("routeDirection").asString())
                     .latitude(node.get("latitude").asDouble())
                     .longitude(node.get("longitude").asDouble())
                     .accessBearing(node.get("accessBearing").isNull() ? null : node.get("accessBearing").asInt())
@@ -57,9 +57,9 @@ class RestAreaLocatorGoldenTest {
     @DisplayName("실제 경로에서 진입 가능한 휴게소를 경로 순서대로 찾는다")
     List<DynamicTest> realRoutes() {
         return StreamSupport.stream(routes.spliterator(), false)
-                .map(route -> DynamicTest.dynamicTest(route.get("name").asText(), () -> {
+                .map(route -> DynamicTest.dynamicTest(route.get("name").asString(), () -> {
                     List<String> expected = StreamSupport.stream(route.get("expectedRestAreas").spliterator(), false)
-                            .map(JsonNode::asText)
+                            .map(JsonNode::asString)
                             .toList();
 
                     List<RestAreaOnRoute> found = locator.locate(pathOf(route), restAreas);
@@ -74,7 +74,7 @@ class RestAreaLocatorGoldenTest {
     @DisplayName("대구 → 광주 경로는 광주 방향 휴게소만 돌려준다 (기존 로직은 대구 방향을 돌려줬다)")
     void daeguToGwangju() {
         JsonNode route = StreamSupport.stream(routes.spliterator(), false)
-                .filter(node -> node.get("name").asText().startsWith("대구광역시청"))
+                .filter(node -> node.get("name").asString().startsWith("대구광역시청"))
                 .findFirst()
                 .orElseThrow();
 
@@ -100,7 +100,7 @@ class RestAreaLocatorGoldenTest {
     }
 
     private static RoutePath pathOf(JsonNode route) {
-        return RoutePath.from(new GeometryFactory().createLineString(PolylineCodec.decode(route.get("polyline").asText())));
+        return RoutePath.from(new GeometryFactory().createLineString(PolylineCodec.decode(route.get("polyline").asString())));
     }
 
     private static JsonNode readJson(String resource) throws IOException {

@@ -17,6 +17,9 @@ import java.util.UUID;
 @Component
 @RequiredArgsConstructor
 public class LoggingFilter implements Filter {
+    /** 로그에 남길 요청 본문 최대 크기. 이 API 의 요청 본문은 공지·유가 갱신 정도라 충분하다 */
+    private static final int REQUEST_BODY_CACHE_LIMIT = 64 * 1024;
+
 
     private final LoggingService loggingService;
 
@@ -46,7 +49,7 @@ public class LoggingFilter implements Filter {
         MDC.put("method", httpRequest.getMethod());
         MDC.put("uri", requestUri);
 
-        ContentCachingRequestWrapper wrappedRequest = new ContentCachingRequestWrapper(httpRequest);
+        ContentCachingRequestWrapper wrappedRequest = new ContentCachingRequestWrapper(httpRequest, REQUEST_BODY_CACHE_LIMIT);
         ContentCachingResponseWrapper wrappedResponse = new ContentCachingResponseWrapper(httpResponse);
 
         long startTime = System.currentTimeMillis();
