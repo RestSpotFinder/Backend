@@ -4,7 +4,7 @@
 
 ## 왜 필요한가
 
-`rest_area` 에 국도·지방도 휴게소 495곳이 추가된다(데이터 SQL `05_insert_national_road_rest_area.sql`).
+`rest_area` 에 국도·지방도 휴게소 494곳이 추가된다(데이터 SQL `05_insert_national_road_rest_area.sql`).
 `RestAreaLocator` 는 경로 500m 안의 좌표와 진입 방위각만 보므로, 고속도로 바로 옆 국도 휴게소가 고속도로 경로에도 나온다.
 고속도로를 달리는 중에는 들어갈 수 없는 곳이다. 반대로 국도를 달릴 때 옆 고속도로 휴게소가 나오는 경우도 있다.
 
@@ -57,7 +57,7 @@
 | `restarea/entity/RestArea` | `roadType` 칼럼, `fitsRoad(...)` |
 | `restarea/locator/RestAreaLocator`, `RestAreaServiceImpl` | 경로의 고속도로 구간을 받아 판정 |
 | `sleeparea/domain/SleepArea`, `SleepAreaLocator`, `SleepAreaService` | 같은 판정 |
-| `db/migration/V20261218_2__road_type.sql` | `rest_area.road_type`, `route.expressway_ranges` 추가와 기존 행 채우기 |
+| `db/migration/V20261218_3__road_type.sql` | `rest_area.road_type`, `route.expressway_ranges` 추가와 기존 행 채우기 |
 
 기름가격 관련 코드(`FuelStation`, `FuelUpdateHistory`, 상세 응답)는 건드리지 않는다.
 `RestArea.java`·`RestAreaServiceImpl.java` 는 두 작업이 같이 만지는 파일이라, 칼럼 추가와 목록 조회 메서드만 바꿔 충돌을 줄인다.
@@ -73,7 +73,7 @@
 
 ## 배포 순서
 
-1. 운영 DB에 `V20261218_2__road_type.sql` (승인 후).
+1. 운영 DB에 `V20261218_3__road_type.sql` (승인 후).
 2. 데이터 SQL 03·05 (road_type 을 같이 넣는다).
 3. 백엔드 배포. 배포 후 새로 검색한 경로부터 도로 종류 판정이 적용된다.
 
