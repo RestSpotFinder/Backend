@@ -1,6 +1,7 @@
 package com.restspotfinder.support;
 
 import com.restspotfinder.domain.restarea.entity.RestArea;
+import com.restspotfinder.domain.route.geo.ExpresswayRanges;
 import com.restspotfinder.domain.route.geo.RoutePath;
 import com.restspotfinder.domain.sleeparea.domain.SleepArea;
 import tools.jackson.databind.JsonNode;
@@ -71,19 +72,39 @@ public final class AreaFixtures {
         return sleepAreas;
     }
 
-    /** 키: 휴게소 "R{id}", 졸음쉼터 "S{id}" */
+    /**
+     * 키: 휴게소 "R{id}", 졸음쉼터 "S{id}".
+     * 과거 검색 경로 구간(area-road-segments.json)이 기본이고, 그것이 없는 곳은 네이버로 받은 구간(area-road-live-segments.json)을 쓴다.
+     */
     public static synchronized Map<String, RoadSegments> roadSegments() {
         if (segments == null) {
             Map<String, RoadSegments> map = new LinkedHashMap<>();
-            JsonNode root = read("/fixtures/area-road-segments.json");
-            for (Map.Entry<String, JsonNode> entry : root.properties()) {
-                JsonNode node = entry.getValue();
-                map.put(entry.getKey(), new RoadSegments(node.get("reference").asDouble(),
-                        segment(node.get("forward")), segment(node.get("reverse"))));
-            }
+            readSegments("/fixtures/area-road-segments.json", map);
+            readSegments("/fixtures/area-road-live-segments.json", map);
             segments = map;
         }
         return segments;
+    }
+
+    /** 네이버 구간을 받지 못한 곳과 그 이유 */
+    public static synchronized Map<String, String> liveSegmentFailures() {
+        Map<String, String> map = new LinkedHashMap<>();
+        JsonNode failed = read("/fixtures/area-road-live-segments.json").get("_failed");
+        if (failed != null) {
+            failed.properties().forEach(e -> map.put(e.getKey(), e.getValue().asString()));
+        }
+        return map;
+    }
+
+    private static void readSegments(String path, Map<String, RoadSegments> map) {
+        for (Map.Entry<String, JsonNode> entry : read(path).properties()) {
+            if (entry.getKey().startsWith("_") || map.containsKey(entry.getKey())) {
+                continue;
+            }
+            JsonNode node = entry.getValue();
+            map.put(entry.getKey(), new RoadSegments(node.get("reference").asDouble(),
+                    segment(node.get("forward")), segment(node.get("reverse"))));
+        }
     }
 
     public static String label(RestArea restArea) {
@@ -141,7 +162,7 @@ public final class AreaFixtures {
             return null;
         }
         return new Segment(node.get("routeId").asLong(), node.get("distance").asDouble(), node.get("heading").asDouble(),
-                node.get("polyline").asString());
+                node.get("polyline").asString(), text(node, "expresswayRanges"));
     }
 
     private static String text(JsonNode node, String field) {
@@ -175,7 +196,19 @@ public final class AreaFixtures {
     public record RoadSegments(double reference, Segment forward, Segment reverse) {
     }
 
-    /** 과거 검색 경로(route_id)에서 최근접점 앞뒤 2km 를 잘라 낸 구간 */
-    public record Segment(long routeId, double distanceMeters, double heading, String polyline) {
+    /**
+     * 경로에서 최근접점 앞뒤 2km 를 잘라 낸 구간.
+     *
+     * @param routeId          과거 검색 경로의 route_id. 네이버로 새로 받은 구간은 0
+     * @param expresswayRanges 네이버 guide 로 만든 고속도로 구간(이 구간의 path 인덱스). 과거 경로는 guide 가 없어 null(모름)
+     */
+    public record Segment(long routeId, double distanceMeters, double heading, String polyline, String expresswayRanges) {
+        public boolean live() {
+            return routeId == 0;
+        }
+
+        public ExpresswayRanges.Spans spans(RoutePath path) {
+            return ExpresswayRanges.decode(expresswayRanges).toSpans(path);
+        }
     }
 }

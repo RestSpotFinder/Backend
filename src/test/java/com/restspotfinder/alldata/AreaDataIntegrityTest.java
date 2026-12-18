@@ -36,7 +36,7 @@ class AreaDataIntegrityTest {
      */
     private static final Set<Long> EXPRESSWAY_WITHOUT_BEARING = Set.of(
             128L, 161L, 162L,                    // 양주, 의정부(구리), 별내(포천): DB 좌표가 실제 위치와 다름 (V20261218 마이그레이션 주석)
-            279L, 280L, 282L, 283L, 284L, 285L,  // 2026 신규 휴게소 (rest_area_update 01·02): 방위각 미지정
+            279L, 280L, 282L, 283L, 285L,        // 2026 신규 휴게소 (rest_area_update 01·02): 방위각 미지정 (284 서부산(순천)은 03 에서 282°)
             287L, 288L, 289L, 290L, 291L, 292L, 293L);
 
     private static double meters(double lat1, double lng1, double lat2, double lng2) {

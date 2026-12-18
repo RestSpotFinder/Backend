@@ -2670,7 +2670,7 @@
   "roadType": "고속도로",
   "latitude": 35.157197,
   "longitude": 128.948638,
-  "accessBearing": null
+  "accessBearing": 282
  },
  {
   "id": 285,
@@ -3446,7 +3446,7 @@
   "id": 355,
   "name": "여울산휴게소",
   "routeName": "",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "도로변휴게소",
   "roadType": "일반도로",
   "latitude": 37.33872,
@@ -3720,12 +3720,12 @@
  {
   "id": 380,
   "name": "중앙휴게소",
-  "routeName": "",
-  "routeDirection": null,
+  "routeName": "월암로",
+  "routeDirection": "양방향",
   "type": "도로변휴게소",
   "roadType": "일반도로",
-  "latitude": 36.883403,
-  "longitude": 127.035371,
+  "latitude": 36.83830017717408,
+  "longitude": 127.0749900184582,
   "accessBearing": null
  },
  {
@@ -4315,7 +4315,7 @@
   "id": 434,
   "name": "운장산휴게소",
   "routeName": "",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "도로변휴게소",
   "roadType": "일반도로",
   "latitude": 35.92898,
@@ -4612,7 +4612,7 @@
   "id": 461,
   "name": "황매산휴게소",
   "routeName": "신차로",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "지방도휴게소",
   "roadType": "일반도로",
   "latitude": 35.446878,
@@ -4909,12 +4909,12 @@
   "id": 488,
   "name": "만항재야생화쉼터",
   "routeName": "함백산로",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "도로변휴게소",
   "roadType": "일반도로",
   "latitude": 37.1485813,
   "longitude": 128.8990248,
-  "accessBearing": 209
+  "accessBearing": null
  },
  {
   "id": 489,
@@ -6812,7 +6812,7 @@
   "id": 661,
   "name": "황장재휴게소",
   "routeName": "경동로",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "국도휴게소",
   "roadType": "일반도로",
   "latitude": 36.4897147,
@@ -7021,7 +7021,7 @@
   "id": 680,
   "name": "고흥만남의광장",
   "routeName": "고흥로",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "국도휴게소",
   "roadType": "일반도로",
   "latitude": 34.8237111,
@@ -7131,7 +7131,7 @@
   "id": 690,
   "name": "돌탑휴게소",
   "routeName": "민속마을길",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "도로변휴게소",
   "roadType": "일반도로",
   "latitude": 34.9069218,
@@ -8275,12 +8275,12 @@
   "id": 794,
   "name": "현도휴게소",
   "routeName": "청남로",
-  "routeDirection": null,
+  "routeDirection": "",
   "type": "도로변휴게소",
   "roadType": "일반도로",
   "latitude": 36.4781146,
   "longitude": 127.426805,
-  "accessBearing": null
+  "accessBearing": 359
  },
  {
   "id": 795,
@@ -8473,7 +8473,7 @@
   "id": 812,
   "name": "아라마루휴게소",
   "routeName": "아라로",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "도로변휴게소",
   "roadType": "일반도로",
   "latitude": 37.5729015,
