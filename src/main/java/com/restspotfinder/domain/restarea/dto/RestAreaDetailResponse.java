@@ -1,5 +1,6 @@
 package com.restspotfinder.domain.restarea.dto;
 
+import com.restspotfinder.domain.fuel.entity.FuelStation;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
@@ -85,7 +86,7 @@ public class RestAreaDetailResponse {
     @Schema(description = "주유소 가격 정보 존재 여부")
     private Boolean hasFuelData;
     
-    @Schema(description = "주유소 가격 정보 최근 업데이트 날짜")
+    @Schema(description = "이 휴게소 주유소 가격의 마지막 갱신 시각. 가격 정보가 없으면 null")
     private LocalDateTime lastFuelUpdateDate;
     
     @Schema(description = "휘발유 가격")
@@ -97,11 +98,17 @@ public class RestAreaDetailResponse {
     @Schema(description = "LPG 가격")
     private String lpgPrice;
     
-    public static RestAreaDetailResponse of(RestArea restArea, LocalDateTime lastFuelUpdateDate) {
-        boolean hasFuelData = restArea.getFuelStation() != null;
-        String gasolinePrice = hasFuelData ?  restArea.getFuelStation().getGasolinePrice() : null;
-        String dieselPrice = hasFuelData ?  restArea.getFuelStation().getDiselPrice() : null;
-        String lpgPrice = hasFuelData ?  restArea.getFuelStation().getLpgPrice() : null;
+    /**
+     * 연결된 주유소가 없거나, 있어도 STALE_AFTER 넘게 갱신되지 않았으면 기름값을 비워 보낸다.
+     * API 에서 사라진 주유소의 예전 가격이 최신처럼 보이지 않게 하기 위해서다.
+     */
+    public static RestAreaDetailResponse of(RestArea restArea, LocalDateTime now) {
+        FuelStation station = restArea.getFuelStation();
+        boolean hasFuelData = station != null && station.isFresh(now);
+        String gasolinePrice = hasFuelData ? station.getGasolinePrice() : null;
+        String dieselPrice = hasFuelData ? station.getDiselPrice() : null;
+        String lpgPrice = hasFuelData ? station.getLpgPrice() : null;
+        LocalDateTime lastFuelUpdateDate = hasFuelData ? station.getUpdatedAt() : null;
 
         return RestAreaDetailResponse.builder()
                 .restAreaId(restArea.getRestAreaId())
