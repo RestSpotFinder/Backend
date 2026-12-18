@@ -36,9 +36,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * 같은 출발·도착지를 네이버 Directions 5 와 카카오모빌리티 길찾기에 동시에 보내 결과를 비교한다.
  * <p>
- * 실제 API 를 부르므로 평소 테스트에서는 빠진다. 키를 환경변수로 넣고 아래처럼 직접 실행한다.
+ * 실제 API 를 부르므로 평소 테스트에서는 빠진다. 키를 Backend/route-comparison.env (git 제외) 에
+ * KEY=값 으로 적거나 환경변수로 넣고 아래처럼 직접 실행한다. 키가 비어 있으면 건너뛴다.
  * <pre>
- * $env:NCP_CLIENT_ID = '...'; $env:NCP_CLIENT_SECRET = '...'; $env:KAKAO_REST_API_KEY = '...'
  * .\gradlew.bat test -ProuteComparison --tests "*NaverKakaoRouteComparisonTest"
  * </pre>
  * 결과는 build/reports/route-comparison/ 에 마크다운으로 남는다.

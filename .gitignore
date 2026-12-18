@@ -11,6 +11,8 @@ logs/
 # Config 서브모듈에서 복사해 오는 설정 파일 (API 키 포함) 은 커밋하지 않는다
 src/main/resources/application.yml
 src/main/resources/application-*.yml
+# 네이버·카카오 길찾기 비교 테스트용 키
+route-comparison.env
 
 ### STS ###
 .apt_generated

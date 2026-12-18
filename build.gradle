@@ -95,6 +95,21 @@ test {
             excludeTags 'route-comparison'
         }
     }
+    // 비교 테스트용 키는 git 에 올리지 않는 route-comparison.env (KEY=값 한 줄씩) 에서 읽는다
+    def routeComparisonEnv = file('route-comparison.env')
+    if (project.hasProperty('routeComparison')) {
+        // 실시간 API 결과를 보려는 실행이므로 코드가 그대로여도 매번 다시 돌린다
+        outputs.upToDateWhen { false }
+    }
+    if (project.hasProperty('routeComparison') && routeComparisonEnv.exists()) {
+        routeComparisonEnv.readLines('UTF-8').each { line ->
+            def trimmed = line.trim()
+            int separator = trimmed.indexOf('=')
+            if (!trimmed.startsWith('#') && separator > 0) {
+                environment trimmed.substring(0, separator).trim(), trimmed.substring(separator + 1).trim()
+            }
+        }
+    }
     testLogging {
         events "passed", "skipped", "failed"
     }
