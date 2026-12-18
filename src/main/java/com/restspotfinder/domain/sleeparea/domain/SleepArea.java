@@ -1,21 +1,17 @@
 package com.restspotfinder.domain.sleeparea.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.JsonNode;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import com.restspotfinder.domain.restarea.entity.RestArea;
+import com.restspotfinder.domain.route.geo.RoutePath;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import lombok.ToString;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Point;
 
 @Entity
 @NoArgsConstructor
@@ -36,9 +32,6 @@ public class SleepArea {
     private String routeDirection; // "도로노션방향"
     private String address; // "소재지도로명주소"
     private String addressOld; // "소재지지번주소"
-    @JsonIgnore
-    @Column(columnDefinition = "geometry(Point, 4326)")
-    private Point point;
     private double latitude; // "위도"
     private double longitude; // "경도"
     private int parkingSpaceCount; // "주차면수"
@@ -48,15 +41,23 @@ public class SleepArea {
     private String managementPhone; // "관리기관전화번호"
     private String dataDate; // "데이터기준일자"
 
-    @Setter
-    private Integer weight; // 방향 판단 가중치
+    /** 이 졸음쉼터에 들어갈 수 있는 차량의 진행 방위각 (0=북, 90=동) */
+    private Integer accessBearing;
+    /** 방향 표기와 좌표가 서로 맞는지 확인된 곳만 true. false 인 곳은 경로별 조회에서 제외한다 */
+    private boolean directionConfirmed;
     private String naverMapUrl; // 매칭되는 네이버 맵 페이지 URL
 
+    /** 경로가 이 졸음쉼터 옆을 지나는 방향으로 진입할 수 있는지 판별한다 */
+    public boolean isAccessibleFrom(RoutePath.Pass pass) {
+        return directionConfirmed
+                && accessBearing != null
+                && RoutePath.headingDifference(pass.headingDegrees(), accessBearing) <= RestArea.MAX_HEADING_DIFFERENCE;
+    }
+
     public static SleepArea from(JsonNode node) {
-        GeometryFactory geometryFactory = new GeometryFactory();
         double longitude = node.get("경도").asDouble(0);  // 기본값으로 0 사용
         double latitude = node.get("위도").asDouble(0);
-        Point point = geometryFactory.createPoint(new Coordinate(longitude, latitude));
+
         return SleepArea.builder()
                 .sleepAreaName(node.get("졸음쉼터명").asText(""))
                 .stateName(node.get("시도명").asText(""))
@@ -67,7 +68,6 @@ public class SleepArea {
                 .routeDirection(node.get("도로노선방향").asText(""))
                 .address(node.get("소재지도로명주소").asText(""))
                 .addressOld(node.get("소재지지번주소").asText(""))
-                .point(point)
                 .latitude(latitude)
                 .longitude(longitude)
                 .parkingSpaceCount(node.get("주차면수").asInt(0))

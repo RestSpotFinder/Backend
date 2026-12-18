@@ -1,7 +1,7 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.2.2'
-    id 'io.spring.dependency-management' version '1.1.4'
+    id 'org.springframework.boot' version '3.5.6'
+    id 'io.spring.dependency-management' version '1.1.7'
 }
 
 group = 'com'
@@ -22,32 +22,34 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-quartz'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
 
     // Spring Boot DevTools
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
     // Spring Boot Test
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.2'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.2'
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'org.testcontainers:postgresql'
 
     // Database Drivers
     runtimeOnly 'org.postgresql:postgresql'
 
-    // hibernate-spatial
-    implementation 'org.hibernate:hibernate-spatial:6.2.2.Final'
+    // hibernate-spatial (버전은 Spring Boot 가 관리하는 Hibernate 버전을 따른다)
+    implementation 'org.hibernate.orm:hibernate-spatial'
 
     // Lombok
-    implementation 'org.projectlombok:lombok:1.18.24'
+    compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
 
-    // RestTemplate
-    implementation 'org.apache.httpcomponents:httpclient:4.5.14'
+    // HTTP Client (RestClient 가 사용)
     implementation 'org.apache.httpcomponents.client5:httpclient5'
 
     // Swagger
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9'
 
 //    // 크롤러
 //    implementation 'org.seleniumhq.selenium:selenium-java:4.15.0'
@@ -75,7 +77,12 @@ tasks.register('copySecret', Copy) {
 }
 
 test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        // 실제 DB·외부 API 설정(Config 서브모듈)이 필요한 테스트는 -PincludeIntegration 을 줄 때만 실행한다
+        if (!project.hasProperty('includeIntegration')) {
+            excludeTags 'integration'
+        }
+    }
     testLogging {
         events "passed", "skipped", "failed"
     }

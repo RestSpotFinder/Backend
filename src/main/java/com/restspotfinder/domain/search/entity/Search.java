@@ -36,18 +36,12 @@ public class Search {
                 .build();
     }
 
-    public static Search fromRoutes(Routes routes){
-        return Search.builder()
-                .type(SearchType.route)
-                .startName(routes.getStartName())
-                .goalName(routes.getGoalName())
-                .createdAt(LocalDateTime.now())
-                .build();
-    }
-
-    public static Search fromSearch(){
+    /** 최근 검색 목록에서 이전 경로를 다시 열어본 기록 */
+    public static Search fromRecent(Routes routes){
         return Search.builder()
                 .type(SearchType.recent)
+                .startName(routes.getStartName())
+                .goalName(routes.getGoalName())
                 .createdAt(LocalDateTime.now())
                 .build();
     }

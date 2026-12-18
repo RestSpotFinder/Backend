@@ -1,58 +1,71 @@
 package com.restspotfinder.domain.route.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.restspotfinder.domain.route.controller.request.RouteRequestDTO;
 import com.restspotfinder.domain.route.entity.NaverRoute;
 import com.restspotfinder.domain.route.enums.RouteOption;
-import lombok.RequiredArgsConstructor;
+import com.restspotfinder.domain.route.error.RouteErrorCode;
+import com.restspotfinder.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
+import java.net.URI;
 import java.util.List;
 
-
+/** NAVER Cloud Platform Directions 5 API 클라이언트 */
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class NaverRouteService {
-    @Value("${naver.cloud-platform.direct5-url}")
-    String DIRECT5_URL;
-    @Value("${naver.cloud-platform.client-id}")
-    String CLIENT_ID;
-    @Value("${naver.cloud-platform.client-secret}")
-    String CLIENT_SECRET;
+    private static final int SUCCESS_CODE = 0;
 
-    public List<NaverRoute> getRouteData(RouteRequestDTO routeRequestDTO) {
-        List<RouteOption> routeOption = RouteOption.getOptionList(routeRequestDTO.getPage());
-        String requestURL = routeRequestDTO.getDirect5RequestUrl(DIRECT5_URL);
-        JsonNode resultNode = connect(requestURL);
+    private final RestClient restClient;
+    private final String directionsUrl;
+    private final String clientId;
+    private final String clientSecret;
 
-        return NaverRoute.fromList(resultNode, routeOption);
+    public NaverRouteService(
+            RestClient externalApiRestClient,
+            @Value("${naver.cloud-platform.direct5-url}") String directionsUrl,
+            @Value("${naver.cloud-platform.client-id}") String clientId,
+            @Value("${naver.cloud-platform.client-secret}") String clientSecret) {
+        this.restClient = externalApiRestClient;
+        this.directionsUrl = directionsUrl;
+        this.clientId = clientId;
+        this.clientSecret = clientSecret;
     }
 
-    public JsonNode connect(String requestURL) {
+    public List<NaverRoute> getRouteData(RouteRequestDTO routeRequestDTO) {
+        List<RouteOption> routeOptions = RouteOption.getOptionList(routeRequestDTO.getPage());
+        JsonNode resultNode = request(routeRequestDTO.toDirectionsUri(directionsUrl));
+
+        // code 0 이 아니면 경로를 만들 수 없는 요청이다 (출발지=도착지, 도로 주변이 아님, 경로 없음 등)
+        if (resultNode == null || resultNode.path("code").asInt(-1) != SUCCESS_CODE) {
+            String reason = resultNode == null ? "응답 없음" : resultNode.path("message").asText("");
+            log.warn("네이버 경로 탐색 실패: {}", reason);
+            throw new BusinessException(RouteErrorCode.ROUTE_UNAVAILABLE);
+        }
+
+        List<NaverRoute> naverRoutes = NaverRoute.fromList(resultNode, routeOptions);
+        if (naverRoutes.isEmpty()) {
+            throw new BusinessException(RouteErrorCode.ROUTE_UNAVAILABLE);
+        }
+        return naverRoutes;
+    }
+
+    private JsonNode request(URI uri) {
         try {
-            HttpComponentsClientHttpRequestFactory httpRequestFactory = new HttpComponentsClientHttpRequestFactory();
-            RestTemplate restTemplate = new RestTemplate(httpRequestFactory);
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("x-ncp-apigw-api-key-id", CLIENT_ID);
-            headers.set("x-ncp-apigw-api-key", CLIENT_SECRET);
-
-            HttpEntity<Object> entity = new HttpEntity<>(headers);
-            ResponseEntity<String> responseEntity = restTemplate.exchange(requestURL, HttpMethod.GET, entity, String.class);
-
-            return new ObjectMapper().readTree(responseEntity.getBody());
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException();
+            return restClient.get()
+                    .uri(uri)
+                    .header("x-ncp-apigw-api-key-id", clientId)
+                    .header("x-ncp-apigw-api-key", clientSecret)
+                    .retrieve()
+                    .body(JsonNode.class);
+        } catch (RestClientException e) {
+            log.error("네이버 경로 API 호출 실패: {}", e.getMessage());
+            throw new BusinessException(RouteErrorCode.EXTERNAL_API_ERROR, e);
         }
     }
 }

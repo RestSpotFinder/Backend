@@ -1,5 +1,9 @@
 package com.restspotfinder.domain.route.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.restspotfinder.domain.route.enums.PathFormat;
+import com.restspotfinder.domain.route.geo.PolylineCodec;
+import org.locationtech.jts.geom.Coordinate;
 import com.restspotfinder.domain.route.collection.Routes;
 import com.restspotfinder.domain.route.entity.Route;
 import com.restspotfinder.domain.route.enums.RouteOption;
@@ -12,6 +16,7 @@ import java.util.List;
 
 @Getter
 @Builder
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class RouteResponse {
     @Schema(description = "검색 고유 ID")
     private Long searchId;
@@ -31,10 +36,13 @@ public class RouteResponse {
     private String fuelPrice; // 연료비
     @Schema(description = "경로 조회 날짜")
     private LocalDateTime createdDate;
-    @Schema(description = "경로 Path")
+    @Schema(description = "경로 Path. pathFormat=coordinates(기본값) 일 때만 내려간다")
     private List<CoordinateResponse> coordinates;
+    @Schema(description = "경로 Path (Encoded Polyline, 정밀도 5). pathFormat=polyline 일 때만 내려간다")
+    private String polyline;
 
-    public static RouteResponse from(Route route) {
+    public static RouteResponse from(Route route, PathFormat pathFormat) {
+        Coordinate[] path = route.getLineString().getCoordinates();
         return RouteResponse.builder()
                 .routeId(route.getRouteId())
                 .searchId(route.getSearchId())
@@ -45,11 +53,12 @@ public class RouteResponse {
                 .routeOption(route.getRouteOption())
                 .optionText(route.getRouteOption().getDesc())
                 .createdDate(route.getCreatedDate())
-                .coordinates(CoordinateResponse.fromArray(route.getLineString().getCoordinates()))
+                .coordinates(pathFormat == PathFormat.polyline ? null : CoordinateResponse.fromArray(path))
+                .polyline(pathFormat == PathFormat.polyline ? PolylineCodec.encode(path) : null)
                 .build();
     }
 
-    public static List<RouteResponse> fromRoutes(Routes routes){
-        return routes.routeList().stream().map(RouteResponse::from).toList();
+    public static List<RouteResponse> fromRoutes(Routes routes, PathFormat pathFormat) {
+        return routes.routeList().stream().map(route -> RouteResponse.from(route, pathFormat)).toList();
     }
 }

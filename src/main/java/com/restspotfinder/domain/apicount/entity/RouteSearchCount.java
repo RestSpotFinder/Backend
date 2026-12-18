@@ -27,7 +27,4 @@ public class RouteSearchCount {
                 .build();
     }
 
-    public void increase(){
-        ++naverCount;
-    }
 }

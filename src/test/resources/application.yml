@@ -1,0 +1,21 @@
+# 테스트 전용 설정. 실제 키가 들어 있는 Config 서브모듈 없이도 테스트가 돌도록 더미 값을 둔다.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create
+    open-in-view: false
+
+naver:
+  cloud-platform:
+    direct5-url: https://naver.test/map-direction/v1/driving
+    geocode-url: https://naver.test/map-geocode/v2/geocode
+    client-id: test-client-id
+    client-secret: test-client-secret
+  developers:
+    search-url: https://naver.test/v1/search/local.json
+    client-id: test-client-id
+    client-secret: test-client-secret
+
+ex:
+  api:
+    key: test-key

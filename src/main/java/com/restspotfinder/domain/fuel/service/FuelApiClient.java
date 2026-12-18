@@ -1,61 +1,72 @@
 package com.restspotfinder.domain.fuel.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.restspotfinder.domain.fuel.entity.FuelStation;
-import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.util.UriComponentsBuilder;
-import org.springframework.web.client.RestTemplate;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
+/** 한국도로공사 휴게소 주유소 가격 API 클라이언트 */
+@Slf4j
 @Component
-@RequiredArgsConstructor
 public class FuelApiClient {
+    private static final int ROWS_PER_PAGE = 100;
+    private static final int MAX_PAGE = 4;
 
-    private final RestTemplate restTemplate = new RestTemplate();
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestClient restClient;
+    private final String apiUrl;
+    private final String apiKey;
 
-    @Value("${ex.api.key}")
-    private String API_KEY;
-    private static final String API_URL = "https://data.ex.co.kr/openapi/business/curStateStation";
+    public FuelApiClient(
+            RestClient externalApiRestClient,
+            @Value("${ex.api.url:https://data.ex.co.kr/openapi/business/curStateStation}") String apiUrl,
+            @Value("${ex.api.key}") String apiKey) {
+        this.restClient = externalApiRestClient;
+        this.apiUrl = apiUrl;
+        this.apiKey = apiKey;
+    }
 
+    /**
+     * 전체 주유소 가격을 페이지 단위로 모두 가져온다.
+     * 중간 페이지에서 실패하면 그때까지 모은 데이터만 돌려준다.
+     */
     public List<FuelStation> fetchAll() {
-        int pageNo = 1;
-        int numOfRows = 100; // 한 페이지 최대 row 수 (API 문서에 따라 조정)
-        int maxPage = 4;
         List<FuelStation> result = new ArrayList<>();
-        boolean hasMore = true;
-
-        while (hasMore && pageNo <= maxPage) {
-            String uri = UriComponentsBuilder.fromHttpUrl(API_URL)
-                    .queryParam("key", API_KEY)
-                    .queryParam("type", "json")
-                    .queryParam("pageNo", pageNo)
-                    .queryParam("numOfRows", numOfRows)
-                    .toUriString();
-            try {
-                String response = restTemplate.getForObject(uri, String.class);
-                JsonNode root = objectMapper.readTree(response);
-                JsonNode list = root.path("list");
-
-                if (list.isArray() && list.size() > 0) {
-                    for (JsonNode node : list) {
-                        FuelStation station = FuelStation.from(node);
-                        result.add(station);
-                    }
-                    pageNo++;
-                } else {
-                    hasMore = false;
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-                hasMore = false;
+        for (int pageNo = 1; pageNo <= MAX_PAGE; pageNo++) {
+            JsonNode list = fetchPage(pageNo);
+            if (list == null || !list.isArray() || list.isEmpty()) {
+                break;
+            }
+            for (JsonNode node : list) {
+                result.add(FuelStation.from(node));
             }
         }
         return result;
+    }
+
+    private JsonNode fetchPage(int pageNo) {
+        URI uri = UriComponentsBuilder.fromHttpUrl(apiUrl)
+                .queryParam("key", apiKey)
+                .queryParam("type", "json")
+                .queryParam("pageNo", pageNo)
+                .queryParam("numOfRows", ROWS_PER_PAGE)
+                .build()
+                .encode()
+                .toUri();
+        try {
+            JsonNode body = restClient.get().uri(uri).retrieve().body(JsonNode.class);
+            return body == null ? null : body.path("list");
+        } catch (RestClientException e) {
+            // 인증키가 쿼리 문자열에 들어 있으므로 URI 는 로그에 남기지 않는다
+            log.error("주유소 가격 API 호출 실패 (page {}): {}", pageNo, e.getClass().getSimpleName());
+            return null;
+        }
     }
 }

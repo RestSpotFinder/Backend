@@ -35,7 +35,11 @@ public class NaverRoute {
     }
 
     public static List<NaverRoute> fromList(JsonNode jsonNode, List<RouteOption> optionList) {
-        return optionList.stream().map(option -> NaverRoute.from(jsonNode, option)).toList();
+        // 네이버가 일부 옵션의 경로를 내려주지 않는 경우가 있어, 응답에 있는 옵션만 변환한다
+        return optionList.stream()
+                .filter(option -> jsonNode.path("route").path(option.getValue()).path(0).has("path"))
+                .map(option -> NaverRoute.from(jsonNode, option))
+                .toList();
     }
 
     public static String extractText(JsonNode node, RouteOption option, String term){

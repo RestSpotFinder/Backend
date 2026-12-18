@@ -1,5 +1,6 @@
 package com.restspotfinder.common.data;
 
+import lombok.extern.slf4j.Slf4j;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+@Slf4j
 @Service
 public class PublicDataService {
     public List<RestArea> getRestAreaData() {
@@ -27,10 +29,9 @@ public class PublicDataService {
             for (JsonNode node : recordsNode) {
                 RestArea restArea = RestArea.from(node);
                 restAreaList.add(restArea);
-                System.out.println("restArea = " + objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(restArea));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("공공 데이터 파일을 읽지 못했습니다.", e);
         }
         return restAreaList;
     }
@@ -47,7 +48,7 @@ public class PublicDataService {
                 interchangeList.add(ic);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("공공 데이터 파일을 읽지 못했습니다.", e);
         }
         return interchangeList;
     }
@@ -63,10 +64,9 @@ public class PublicDataService {
             for (JsonNode node : recordsNode) {
                 SleepArea sleepArea = SleepArea.from(node);
                 sleepAreaList.add(sleepArea);
-                System.out.println("sleepArea = " + objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(sleepArea));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("공공 데이터 파일을 읽지 못했습니다.", e);
         }
         return sleepAreaList;
     }

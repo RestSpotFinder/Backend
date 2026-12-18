@@ -25,11 +25,8 @@ public class RestAreaDataConverter {
 
             for (JsonNode node : recordsNode) {
                 RestArea restArea = RestArea.from(node);
-                System.out.println("restArea = " + restArea);
                 restAreaList.add(restArea);
             }
-
-            System.out.println("restAreaList = " + restAreaList.size());
         } catch (IOException e) {
             throw new BusinessException(RestAreaErrorCode.JSON_CONVERT_ERROR);
         }

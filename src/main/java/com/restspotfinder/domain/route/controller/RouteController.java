@@ -3,6 +3,7 @@ package com.restspotfinder.domain.route.controller;
 import com.restspotfinder.domain.route.collection.Routes;
 import com.restspotfinder.domain.route.controller.request.RouteRequestDTO;
 import com.restspotfinder.domain.route.dto.RouteResponse;
+import com.restspotfinder.domain.route.enums.PathFormat;
 import com.restspotfinder.domain.route.service.RouteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -10,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,21 +28,24 @@ public class RouteController {
             "<br> <b>Ex) 127.1464289,36.8102415%7C127.3923500,36.6470900 </b> " +
             "<br> <br> page 는 1 or 2를 사용 한다. " +
             "<br> <b>Ex) 1일 경우 [fast, optimal, comfort] 2일 경우 [avoidtoll, avoidcaronly] 타입을 반환 한다.</b>" +
+            "<br> <br> pathFormat=polyline 을 주면 좌표 배열 대신 Encoded Polyline(정밀도 5) 문자열을 내려준다. " +
             "<br> <br> 월간 API 호출 제한량은 60,000 건이다. <b>60,000 건 초과 시 303 에러(API_CALL_LIMIT_ERROR)가 발생 한다.</b>")
     @ApiResponse(responseCode = "200", content = {@Content(mediaType = "application/json", array =
     @ArraySchema(schema = @Schema(implementation = RouteResponse.class)))})
     @GetMapping
-    public ResponseEntity<?> getRouteByPoint(@ModelAttribute RouteRequestDTO routeRequestDTO) {
+    public ResponseEntity<?> getRouteByPoint(@Valid @ModelAttribute RouteRequestDTO routeRequestDTO,
+                                             @RequestParam(defaultValue = "coordinates") PathFormat pathFormat) {
         Routes routes = routeService.create(routeRequestDTO);
-        
-        return ResponseEntity.ok(RouteResponse.fromRoutes(routes));
+
+        return ResponseEntity.ok(RouteResponse.fromRoutes(routes, pathFormat));
     }
 
     @Operation(summary = "SearchId로 경로 검색 API")
     @GetMapping("/search")
-    public ResponseEntity<?> getRouteById(@RequestParam long searchId) {
+    public ResponseEntity<?> getRouteById(@RequestParam long searchId,
+                                          @RequestParam(defaultValue = "coordinates") PathFormat pathFormat) {
         Routes routes = routeService.getListBySearchId(searchId);
-        
-        return ResponseEntity.ok(RouteResponse.fromRoutes(routes));
+
+        return ResponseEntity.ok(RouteResponse.fromRoutes(routes, pathFormat));
     }
 }
