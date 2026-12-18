@@ -1,6 +1,7 @@
 package com.restspotfinder.restarea.service;
 
-import com.restspotfinder.domain.fuel.repository.FuelUpdateHistoryRepository;
+import com.restspotfinder.domain.fuel.entity.FuelStation;
+import com.restspotfinder.domain.restarea.dto.RestAreaDetailResponse;
 import com.restspotfinder.domain.restarea.dto.RestAreaResponse;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import com.restspotfinder.domain.restarea.locator.RestAreaLocator;
@@ -19,6 +20,7 @@ import org.locationtech.jts.geom.GeometryFactory;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,14 +37,12 @@ class RestAreaServiceTest {
     private RestAreaRepository restAreaRepository;
     @Mock
     private RouteRepository routeRepository;
-    @Mock
-    private FuelUpdateHistoryRepository fuelUpdateHistoryRepository;
 
     private RestAreaServiceImpl restAreaService;
 
     @BeforeEach
     void setUp() {
-        restAreaService = new RestAreaServiceImpl(restAreaRepository, routeRepository, fuelUpdateHistoryRepository, new RestAreaLocator());
+        restAreaService = new RestAreaServiceImpl(restAreaRepository, routeRepository, new RestAreaLocator());
     }
 
     @Test
@@ -117,6 +117,77 @@ class RestAreaServiceTest {
         given(routeRepository.findById(ROUTE_ID)).willReturn(Optional.of(northboundRoute(100_000, "3600000", null)));
         assertThat(restAreaService.getRestAreasWithPointCounts(ROUTE_ID)).extracting(RestAreaResponse::getName)
                 .containsExactly("고속휴게소", "고속도로옆국도휴게소", "출구뒤국도휴게소");
+    }
+
+    @Test
+    @DisplayName("상세: 주유소가 연결되지 않은 휴게소도 갱신 이력과 상관없이 조회되고 기름값만 비어 있다")
+    void detailWithoutFuelStation() {
+        given(restAreaRepository.findByIdWithFuelStation(1L)).willReturn(Optional.of(restArea(1L, "첫번째", "상행", 0, 0, 0)));
+
+        RestAreaDetailResponse detail = restAreaService.getDetailById(1L);
+
+        assertThat(detail.getName()).isEqualTo("첫번째");
+        assertThat(detail.getHasFuelData()).isFalse();
+        assertThat(detail.getLastFuelUpdateDate()).isNull();
+        assertThat(detail.getGasolinePrice()).isNull();
+    }
+
+    @Test
+    @DisplayName("상세: 최근에 갱신된 주유소는 가격과 그 주유소의 갱신 시각을 보낸다")
+    void detailWithFreshFuel() {
+        LocalDateTime updatedAt = LocalDateTime.now().minusHours(5);
+        givenDetail(fuelStation(updatedAt));
+
+        RestAreaDetailResponse detail = restAreaService.getDetailById(1L);
+
+        assertThat(detail.getHasFuelData()).isTrue();
+        assertThat(detail.getLastFuelUpdateDate()).isEqualTo(updatedAt);
+        assertThat(detail.getGasolinePrice()).isEqualTo("1,779원");
+        assertThat(detail.getDieselPrice()).isEqualTo("1,782원");
+        assertThat(detail.getLpgPrice()).isEqualTo("X");
+    }
+
+    @Test
+    @DisplayName("상세: 3일 넘게 갱신되지 않았거나 갱신 기록이 없는 주유소는 가격을 숨긴다")
+    void detailWithStaleFuel() {
+        givenDetail(fuelStation(LocalDateTime.now().minus(FuelStation.STALE_AFTER).minusMinutes(1)));
+        RestAreaDetailResponse stale = restAreaService.getDetailById(1L);
+
+        givenDetail(fuelStation(null));
+        RestAreaDetailResponse neverUpdated = restAreaService.getDetailById(1L);
+
+        for (RestAreaDetailResponse detail : List.of(stale, neverUpdated)) {
+            assertThat(detail.getHasFuelData()).isFalse();
+            assertThat(detail.getLastFuelUpdateDate()).isNull();
+            assertThat(detail.getGasolinePrice()).isNull();
+            assertThat(detail.getDieselPrice()).isNull();
+            assertThat(detail.getLpgPrice()).isNull();
+        }
+    }
+
+    @Test
+    @DisplayName("상세: 없는 휴게소를 조회하면 RESTAREA_NOT_FOUND 예외를 던진다")
+    void detailNotFound() {
+        given(restAreaRepository.findByIdWithFuelStation(9L)).willReturn(Optional.empty());
+
+        assertThatThrownBy(() -> restAreaService.getDetailById(9L))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(e -> assertThat(((BusinessException) e).getErrorCode().getCode()).isEqualTo("RESTAREA_NOT_FOUND"));
+    }
+
+    private void givenDetail(FuelStation station) {
+        RestArea restArea = RestArea.builder().restAreaId(1L).name("첫번째").fuelStation(station).build();
+        given(restAreaRepository.findByIdWithFuelStation(1L)).willReturn(Optional.of(restArea));
+    }
+
+    private static FuelStation fuelStation(LocalDateTime updatedAt) {
+        return FuelStation.builder()
+                .serviceAreaCode("B00001")
+                .gasolinePrice("1,779원")
+                .diselPrice("1,782원")
+                .lpgPrice("X")
+                .updatedAt(updatedAt)
+                .build();
     }
 
     private static Route northboundRoute(double lengthMeters, String durationMs) {
