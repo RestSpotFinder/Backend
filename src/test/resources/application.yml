@@ -11,8 +11,8 @@ naver:
     geocode-url: https://naver.test/map-geocode/v2/geocode
     client-id: test-client-id
     client-secret: test-client-secret
-  developers:
-    search-url: https://naver.test/v1/search/local.json
+  api-hub:
+    local-search-url: https://naver.test/search/v1/local
     client-id: test-client-id
     client-secret: test-client-secret
 
