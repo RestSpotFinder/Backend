@@ -80,6 +80,11 @@ public final class RoutePath {
         return lats.length;
     }
 
+    /** 출발지부터 index 번째 좌표까지 경로를 따라 잰 거리(m) */
+    public double offsetAtIndex(int index) {
+        return cumulative[index];
+    }
+
     /**
      * 경로가 주어진 좌표의 반경 안을 지나가는 '통과' 목록을 경로 순서대로 반환한다.
      * 왕복·순환 경로처럼 같은 지점을 여러 번 지나면 통과가 여러 개 나온다.

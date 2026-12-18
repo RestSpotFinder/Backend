@@ -110,6 +110,25 @@ class NaverRouteServiceTest {
         return request;
     }
 
+    @Test
+    @DisplayName("guide 안내 코드로 고속도로 구간을 만들고, guide 가 없는 옵션은 정보 없음으로 둔다")
+    void expresswayRangesFromGuide() {
+        String summary = "\"summary\":{\"distance\":1000,\"duration\":60000,\"tollFare\":0,\"fuelPrice\":100}";
+        String path = "\"path\":[[127.0,37.0],[127.0,37.01],[127.0,37.02],[127.0,37.03]]";
+        String body = "{\"code\":0,\"route\":{"
+                + "\"trafast\":[{" + summary + "," + path
+                + ",\"guide\":[{\"pointIndex\":1,\"type\":50},{\"pointIndex\":2,\"type\":41},{\"pointIndex\":3,\"type\":88}]}],"
+                + "\"traoptimal\":[{" + summary + "," + path + "}]}}";
+        server.expect(requestTo(URL + "?start=" + START + "&goal=" + GOAL + "&option=trafast:traoptimal:tracomfort"))
+                .andRespond(withSuccess(body, MediaType.APPLICATION_JSON));
+
+        List<NaverRoute> routes = naverRouteService.getRouteData(request(null, 1));
+
+        assertThat(routes).extracting(NaverRoute::getOption).containsExactly(RouteOption.fast, RouteOption.optimal);
+        assertThat(routes.get(0).getExpresswayRanges().encode()).isEqualTo("1-3");
+        assertThat(routes.get(1).getExpresswayRanges().isKnown()).isFalse();
+    }
+
     private static String response(String... options) {
         StringBuilder routes = new StringBuilder();
         for (String option : options) {

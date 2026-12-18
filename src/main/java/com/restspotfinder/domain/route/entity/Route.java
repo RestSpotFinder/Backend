@@ -2,6 +2,8 @@ package com.restspotfinder.domain.route.entity;
 
 import com.restspotfinder.domain.route.controller.request.RouteRequestDTO;
 import com.restspotfinder.domain.route.enums.RouteOption;
+import com.restspotfinder.domain.route.geo.ExpresswayRanges;
+import com.restspotfinder.domain.route.geo.RoutePath;
 import jakarta.persistence.*;
 import lombok.*;
 import org.locationtech.jts.geom.Coordinate;
@@ -31,6 +33,9 @@ public class Route {
     private RouteOption routeOption;  // 경로 옵션
     @Column(columnDefinition = "geometry(LineString, 4326)")
     private LineString lineString; // 경로 Path
+    /** 고속도로 구간(path 인덱스 쌍, 예: "208-4302"). null 이면 정보 없음(이전에 저장된 경로), 빈 문자열이면 고속도로 없음 */
+    @Column(columnDefinition = "text")
+    private String expresswayRanges;
     private LocalDateTime createdDate;
 
     private Point start; // 출발지
@@ -51,6 +56,7 @@ public class Route {
                 .tollFare(naverRoute.getTollFare())
                 .fuelPrice(naverRoute.getFuelPrice())
                 .lineString(new GeometryFactory().createLineString(naverRoute.getPath()))
+                .expresswayRanges(naverRoute.getExpresswayRanges() == null ? null : naverRoute.getExpresswayRanges().encode())
                 .routeOption(naverRoute.getOption())
                 .createdDate(LocalDateTime.now())
                 .start(convertStringToPoint(routeRequestDTO.getStart()))
@@ -78,6 +84,11 @@ public class Route {
 
     public static List<Route> fromList(List<NaverRoute> naverRouteList, long searchId, RouteRequestDTO routeRequestDTO) {
         return naverRouteList.stream().map(naverRoute -> Route.from(naverRoute, searchId, routeRequestDTO)).toList();
+    }
+
+    /** 경로 거리(m) 기준 고속도로 구간. 정보가 없으면 아무것도 거르지 않는다 */
+    public ExpresswayRanges.Spans getExpresswaySpans(RoutePath path) {
+        return ExpresswayRanges.decode(expresswayRanges).toSpans(path);
     }
 
     /** 소요 시간(ms). 값이 없거나 숫자가 아니면 null */
