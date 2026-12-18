@@ -22,11 +22,19 @@ public class FuelUpdateHistory {
     private Integer updatedCount;
     private LocalDateTime updateStartedAt;
 
-    public static FuelUpdateHistory create(Boolean isSuccess, Integer updatedCount) {
+    public static FuelUpdateHistory success(int updatedCount, LocalDateTime startedAt) {
         return FuelUpdateHistory.builder()
-                .isSuccess(isSuccess)
+                .isSuccess(true)
                 .updatedCount(updatedCount)
-                .updateStartedAt(LocalDateTime.now())
+                .updateStartedAt(startedAt)
+                .build();
+    }
+
+    public static FuelUpdateHistory failure(LocalDateTime startedAt) {
+        return FuelUpdateHistory.builder()
+                .isSuccess(false)
+                .updatedCount(0)
+                .updateStartedAt(startedAt)
                 .build();
     }
 }
