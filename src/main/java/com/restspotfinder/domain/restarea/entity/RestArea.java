@@ -2,6 +2,7 @@ package com.restspotfinder.domain.restarea.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import tools.jackson.databind.JsonNode;
+import com.restspotfinder.domain.route.geo.ExpresswayRanges;
 import com.restspotfinder.domain.route.geo.RoutePath;
 import com.restspotfinder.domain.fuel.entity.FuelStation;
 import jakarta.persistence.*;
@@ -22,6 +23,8 @@ public class RestArea {
     public static final String BOTH_DIRECTIONS = "양방향";
     /** 경로 진행 방위각과 진입 방위각의 허용 오차(도) */
     public static final double MAX_HEADING_DIFFERENCE = 60;
+    public static final String ROAD_TYPE_EXPRESSWAY = "고속도로";
+    public static final String ROAD_TYPE_GENERAL = "일반도로";
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -63,6 +66,8 @@ public class RestArea {
      * 양방향 휴게소이거나 아직 지정하지 않았으면 null.
      */
     private Integer accessBearing;
+    /** 휴게소가 붙은 도로: '고속도로' | '일반도로'(국도·지방도 등). 비어 있으면 도로 종류로 거르지 않는다 */
+    private String roadType;
     
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fuelId", referencedColumnName = "serviceAreaCode", insertable = false, updatable = false)
@@ -84,6 +89,21 @@ public class RestArea {
             return RoutePath.headingDifference(pass.headingDegrees(), accessBearing) <= MAX_HEADING_DIFFERENCE;
         }
         return pass.onRightSide();
+    }
+
+    /**
+     * 경로가 이 휴게소 옆을 지날 때 달리는 도로가 휴게소의 도로 종류와 맞는지 판별한다.
+     * 고속도로를 달리는 중에는 옆 국도 휴게소에, 국도를 달리는 중에는 옆 고속도로 휴게소에 들어갈 수 없다.
+     * 경로나 휴게소에 도로 종류 정보가 없으면 거르지 않는다.
+     */
+    public boolean fitsRoad(RoutePath.Pass pass, ExpresswayRanges.Spans expressways) {
+        if (ROAD_TYPE_EXPRESSWAY.equals(roadType)) {
+            return !expressways.clearlyOffExpressway(pass.offsetMeters());
+        }
+        if (ROAD_TYPE_GENERAL.equals(roadType)) {
+            return !expressways.clearlyOnExpressway(pass.offsetMeters());
+        }
+        return true;
     }
 
     public static RestArea from(JsonNode node) {

@@ -102,6 +102,24 @@ class RestAreaServiceTest {
     }
 
     @Test
+    @DisplayName("저장된 고속도로 구간으로 고속도로 옆 국도 휴게소를 빼고, 구간 정보가 없는 경로는 그대로 둔다")
+    void usesStoredExpresswayRanges() {
+        // 꼭짓점이 500m 간격이라 인덱스 20 = 10km, 180 = 90km: 10~90km 가 고속도로
+        RestArea expressway = restArea(1L, "고속휴게소", "상행", 0, 120, 50_000, RestArea.ROAD_TYPE_EXPRESSWAY);
+        RestArea besideExpressway = restArea(2L, "고속도로옆국도휴게소", RestArea.BOTH_DIRECTIONS, null, 200, 52_000, RestArea.ROAD_TYPE_GENERAL);
+        RestArea afterExit = restArea(3L, "출구뒤국도휴게소", RestArea.BOTH_DIRECTIONS, null, 200, 95_000, RestArea.ROAD_TYPE_GENERAL);
+        given(restAreaRepository.findAll()).willReturn(List.of(expressway, besideExpressway, afterExit));
+
+        given(routeRepository.findById(ROUTE_ID)).willReturn(Optional.of(northboundRoute(100_000, "3600000", "20-180")));
+        assertThat(restAreaService.getRestAreasWithPointCounts(ROUTE_ID)).extracting(RestAreaResponse::getName)
+                .containsExactly("고속휴게소", "출구뒤국도휴게소");
+
+        given(routeRepository.findById(ROUTE_ID)).willReturn(Optional.of(northboundRoute(100_000, "3600000", null)));
+        assertThat(restAreaService.getRestAreasWithPointCounts(ROUTE_ID)).extracting(RestAreaResponse::getName)
+                .containsExactly("고속휴게소", "고속도로옆국도휴게소", "출구뒤국도휴게소");
+    }
+
+    @Test
     @DisplayName("상세: 주유소가 연결되지 않은 휴게소도 갱신 이력과 상관없이 조회되고 기름값만 비어 있다")
     void detailWithoutFuelStation() {
         given(restAreaRepository.findByIdWithFuelStation(1L)).willReturn(Optional.of(restArea(1L, "첫번째", "상행", 0, 0, 0)));
@@ -173,6 +191,10 @@ class RestAreaServiceTest {
     }
 
     private static Route northboundRoute(double lengthMeters, String durationMs) {
+        return northboundRoute(lengthMeters, durationMs, null);
+    }
+
+    private static Route northboundRoute(double lengthMeters, String durationMs, String expresswayRanges) {
         int steps = (int) (lengthMeters / 500);
         Coordinate[] coordinates = new Coordinate[steps + 1];
         for (int i = 0; i <= steps; i++) {
@@ -183,13 +205,20 @@ class RestAreaServiceTest {
                 .routeId(ROUTE_ID)
                 .duration(durationMs)
                 .lineString(new GeometryFactory().createLineString(coordinates))
+                .expresswayRanges(expresswayRanges)
                 .build();
     }
 
     private static RestArea restArea(long id, String name, String direction, Integer accessBearing, double eastMeters, double northMeters) {
+        return restArea(id, name, direction, accessBearing, eastMeters, northMeters, null);
+    }
+
+    private static RestArea restArea(long id, String name, String direction, Integer accessBearing, double eastMeters, double northMeters,
+                                     String roadType) {
         double[] latLng = Geo.at(eastMeters, northMeters);
         return RestArea.builder()
                 .restAreaId(id)
+                .roadType(roadType)
                 .name(name)
                 .routeDirection(direction)
                 .accessBearing(accessBearing)

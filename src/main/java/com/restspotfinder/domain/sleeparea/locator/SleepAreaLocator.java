@@ -1,5 +1,6 @@
 package com.restspotfinder.domain.sleeparea.locator;
 
+import com.restspotfinder.domain.route.geo.ExpresswayRanges;
 import com.restspotfinder.domain.route.geo.RoutePath;
 import com.restspotfinder.domain.sleeparea.domain.SleepArea;
 import org.springframework.stereotype.Component;
@@ -21,18 +22,25 @@ public class SleepAreaLocator {
      */
     public static final double SEARCH_RADIUS_METERS = 300;
 
+    /** 도로 종류 정보가 없는 경로: 좌표와 진입 방향만으로 찾는다 */
     public List<SleepAreaOnRoute> locate(RoutePath path, Collection<SleepArea> sleepAreas) {
+        return locate(path, ExpresswayRanges.Spans.UNKNOWN, sleepAreas);
+    }
+
+    /** @param expressways 경로의 고속도로 구간. 고속도로 졸음쉼터는 고속도로를 달리는 통과만 인정한다 */
+    public List<SleepAreaOnRoute> locate(RoutePath path, ExpresswayRanges.Spans expressways, Collection<SleepArea> sleepAreas) {
         return sleepAreas.stream()
-                .map(sleepArea -> firstAccessiblePass(path, sleepArea)
+                .map(sleepArea -> firstAccessiblePass(path, expressways, sleepArea)
                         .map(pass -> new SleepAreaOnRoute(sleepArea, pass.offsetMeters())))
                 .flatMap(Optional::stream)
                 .sorted(Comparator.comparingDouble(SleepAreaOnRoute::offsetMeters))
                 .toList();
     }
 
-    private Optional<RoutePath.Pass> firstAccessiblePass(RoutePath path, SleepArea sleepArea) {
+    private Optional<RoutePath.Pass> firstAccessiblePass(RoutePath path, ExpresswayRanges.Spans expressways, SleepArea sleepArea) {
         return path.passesNear(sleepArea.getLatitude(), sleepArea.getLongitude(), SEARCH_RADIUS_METERS).stream()
                 .filter(sleepArea::isAccessibleFrom)
+                .filter(pass -> sleepArea.fitsRoad(pass, expressways))
                 .findFirst();
     }
 }

@@ -3,6 +3,7 @@ package com.restspotfinder.restarea.locator;
 import com.restspotfinder.domain.restarea.entity.RestArea;
 import com.restspotfinder.domain.restarea.locator.RestAreaLocator;
 import com.restspotfinder.domain.restarea.locator.RestAreaOnRoute;
+import com.restspotfinder.domain.route.geo.ExpresswayRanges;
 import com.restspotfinder.domain.route.geo.RoutePath;
 import com.restspotfinder.support.Geo;
 import org.junit.jupiter.api.DisplayName;
@@ -130,10 +131,53 @@ class RestAreaLocatorTest {
         assertThat(names(locator.locate(northbound, List.of(within, outside)))).containsExactly("허용");
     }
 
+    @Test
+    @DisplayName("고속도로를 달리는 구간에서는 옆 국도 휴게소를 빼고, IC 부근과 국도 구간에서는 남긴다")
+    void excludesGeneralRoadRestAreaWhileOnExpressway() {
+        // 5km ~ 15km 가 고속도로 (Geo.path 는 100m 간격이라 인덱스 50 = 5km)
+        ExpresswayRanges.Spans expressways = ExpresswayRanges.decode("50-150").toSpans(northbound);
+        RestArea besideExpressway = restArea("오갑산휴게소", RestArea.BOTH_DIRECTIONS, null, 200, 10_000, RestArea.ROAD_TYPE_GENERAL);
+        RestArea nearInterchange = restArea("IC앞휴게소", RestArea.BOTH_DIRECTIONS, null, 200, 5_100, RestArea.ROAD_TYPE_GENERAL);
+        RestArea onGeneralRoad = restArea("국도휴게소", RestArea.BOTH_DIRECTIONS, null, 200, 2_000, RestArea.ROAD_TYPE_GENERAL);
+
+        List<RestAreaOnRoute> found = locator.locate(northbound, expressways, List.of(besideExpressway, nearInterchange, onGeneralRoad));
+
+        assertThat(names(found)).containsExactly("국도휴게소", "IC앞휴게소");
+    }
+
+    @Test
+    @DisplayName("국도를 달리는 구간에서는 옆 고속도로 휴게소를 뺀다")
+    void excludesExpresswayRestAreaWhileOnGeneralRoad() {
+        ExpresswayRanges.Spans expressways = ExpresswayRanges.decode("50-150").toSpans(northbound);
+        RestArea onExpressway = restArea("고속(중간)", "상행", NORTH, 120, 10_000, RestArea.ROAD_TYPE_EXPRESSWAY);
+        RestArea besideGeneralRoad = restArea("고속(옆)", "상행", NORTH, 120, 18_000, RestArea.ROAD_TYPE_EXPRESSWAY);
+        RestArea noRoadType = restArea("미지정", "상행", NORTH, 120, 18_500);
+
+        List<RestAreaOnRoute> found = locator.locate(northbound, expressways, List.of(onExpressway, besideGeneralRoad, noRoadType));
+
+        assertThat(names(found)).containsExactly("고속(중간)", "미지정");
+    }
+
+    @Test
+    @DisplayName("도로 종류 정보가 없는 경로는 도로 종류로 거르지 않는다")
+    void unknownRouteKeepsAll() {
+        RestArea general = restArea("국도휴게소", RestArea.BOTH_DIRECTIONS, null, 200, 10_000, RestArea.ROAD_TYPE_GENERAL);
+        RestArea expressway = restArea("고속휴게소", "상행", NORTH, 120, 12_000, RestArea.ROAD_TYPE_EXPRESSWAY);
+
+        assertThat(names(locator.locate(northbound, List.of(general, expressway)))).containsExactly("국도휴게소", "고속휴게소");
+        assertThat(names(locator.locate(northbound, ExpresswayRanges.decode(null).toSpans(northbound), List.of(general, expressway))))
+                .containsExactly("국도휴게소", "고속휴게소");
+    }
+
     private static RestArea restArea(String name, String direction, Integer accessBearing, double eastMeters, double northMeters) {
+        return restArea(name, direction, accessBearing, eastMeters, northMeters, null);
+    }
+
+    private static RestArea restArea(String name, String direction, Integer accessBearing, double eastMeters, double northMeters, String roadType) {
         double[] latLng = Geo.at(eastMeters, northMeters);
         return RestArea.builder()
                 .name(name)
+                .roadType(roadType)
                 .routeDirection(direction)
                 .accessBearing(accessBearing)
                 .latitude(latLng[0])
