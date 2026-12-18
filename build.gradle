@@ -90,6 +90,10 @@ test {
         if (!project.hasProperty('includeIntegration')) {
             excludeTags 'integration'
         }
+        // 네이버·카카오 길찾기를 실제로 호출해 비교하는 테스트는 -ProuteComparison 을 줄 때만 실행한다
+        if (!project.hasProperty('routeComparison')) {
+            excludeTags 'route-comparison'
+        }
     }
     testLogging {
         events "passed", "skipped", "failed"
