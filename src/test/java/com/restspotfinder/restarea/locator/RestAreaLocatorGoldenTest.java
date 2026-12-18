@@ -85,6 +85,27 @@ class RestAreaLocatorGoldenTest {
     }
 
     @Test
+    @DisplayName("밀양울산선 울주 휴게소는 동쪽으로 가면 (울산), 서쪽으로 가면 (함양) 하나만 찾는다")
+    void ulju() {
+        // 두 휴게소 사이(위도 35.512)를 동서로 지나는 6km 직선
+        RoutePath eastbound = straight(35.512, 129.10, 35.512, 129.16);
+        RoutePath westbound = straight(35.512, 129.16, 35.512, 129.10);
+
+        assertThat(namesOf(locator.locate(eastbound, restAreas))).containsExactly("울주(울산)");
+        assertThat(namesOf(locator.locate(westbound, restAreas))).containsExactly("울주(함양)");
+    }
+
+    @Test
+    @DisplayName("울주 휴게소는 오른쪽 규칙이 아니라 진입 방위각으로 판정한다")
+    void uljuUsesBearing() {
+        assertThat(restAreas.stream()
+                .filter(restArea -> restArea.getName().startsWith("울주"))
+                .map(RestArea::getAccessBearing))
+                .hasSize(2)
+                .doesNotContainNull();
+    }
+
+    @Test
     @DisplayName("찾은 휴게소는 출발지 기준 거리가 늘어나는 순서이고 경로 길이를 넘지 않는다")
     void offsetsAreMonotonic() {
         for (JsonNode route : routes) {
@@ -97,6 +118,14 @@ class RestAreaLocatorGoldenTest {
                 assertThat(located.distanceFromRouteMeters()).isLessThanOrEqualTo(RestAreaLocator.SEARCH_RADIUS_METERS);
             });
         }
+    }
+
+    private static RoutePath straight(double fromLat, double fromLng, double toLat, double toLng) {
+        return RoutePath.ofLatLng(new double[][]{{fromLat, fromLng}, {toLat, toLng}});
+    }
+
+    private static List<String> namesOf(List<RestAreaOnRoute> found) {
+        return found.stream().map(located -> located.restArea().getName()).toList();
     }
 
     private static RoutePath pathOf(JsonNode route) {
