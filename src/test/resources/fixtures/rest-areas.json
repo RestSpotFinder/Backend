@@ -743,7 +743,7 @@
         "longitude": 129.130435,
         "routeName": "밀양울산선",
         "restAreaId": 83,
-        "accessBearing": null,
+        "accessBearing": 90,
         "routeDirection": "상행"
     },
     {
@@ -752,7 +752,7 @@
         "longitude": 129.128519,
         "routeName": "밀양울산선",
         "restAreaId": 84,
-        "accessBearing": null,
+        "accessBearing": 274,
         "routeDirection": "하행"
     },
     {
