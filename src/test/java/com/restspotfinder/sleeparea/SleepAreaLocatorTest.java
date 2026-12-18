@@ -1,5 +1,6 @@
 package com.restspotfinder.sleeparea;
 
+import com.restspotfinder.domain.route.geo.ExpresswayRanges;
 import com.restspotfinder.domain.route.geo.RoutePath;
 import com.restspotfinder.domain.sleeparea.domain.SleepArea;
 import com.restspotfinder.domain.sleeparea.locator.SleepAreaLocator;
@@ -69,6 +70,32 @@ class SleepAreaLocatorTest {
 
         assertThat(found).extracting(located -> located.sleepArea().getSleepAreaName())
                 .containsExactly("첫째", "둘째", "셋째");
+    }
+
+    @Test
+    @DisplayName("고속국도 졸음쉼터는 국도를 달리는 구간에서 빼고, 도로종류가 없는 곳은 남긴다")
+    void excludesExpresswayShelterWhileOnGeneralRoad() {
+        // 5km ~ 15km 가 고속도로
+        ExpresswayRanges.Spans expressways = ExpresswayRanges.decode("50-150").toSpans(northbound);
+        SleepArea onExpressway = withRouteType(sleepArea("고속(중간)", 0, true, 30, 10_000), SleepArea.EXPRESSWAY_ROUTE_TYPE);
+        SleepArea besideGeneralRoad = withRouteType(sleepArea("고속(옆)", 0, true, 30, 18_000), SleepArea.EXPRESSWAY_ROUTE_TYPE);
+        SleepArea unclassified = withRouteType(sleepArea("미분류", 0, true, 30, 18_500), "미분류");
+
+        List<SleepAreaOnRoute> found = locator.locate(northbound, expressways, List.of(onExpressway, besideGeneralRoad, unclassified));
+
+        assertThat(found).extracting(located -> located.sleepArea().getSleepAreaName()).containsExactly("고속(중간)", "미분류");
+        assertThat(locator.locate(northbound, List.of(besideGeneralRoad))).hasSize(1);
+    }
+
+    private static SleepArea withRouteType(SleepArea sleepArea, String routeType) {
+        return SleepArea.builder()
+                .sleepAreaName(sleepArea.getSleepAreaName())
+                .accessBearing(sleepArea.getAccessBearing())
+                .directionConfirmed(sleepArea.isDirectionConfirmed())
+                .latitude(sleepArea.getLatitude())
+                .longitude(sleepArea.getLongitude())
+                .routeType(routeType)
+                .build();
     }
 
     private static SleepArea sleepArea(String name, Integer accessBearing, boolean confirmed, double eastMeters, double northMeters) {

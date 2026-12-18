@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import com.restspotfinder.domain.restarea.entity.RestArea;
+import com.restspotfinder.domain.route.geo.ExpresswayRanges;
 import com.restspotfinder.domain.route.geo.RoutePath;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -20,6 +21,9 @@ import lombok.ToString;
 @Builder
 @ToString
 public class SleepArea {
+    /** 공공데이터 도로종류 중 고속도로 */
+    public static final String EXPRESSWAY_ROUTE_TYPE = "고속국도";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long sleepAreaId;
@@ -52,6 +56,17 @@ public class SleepArea {
         return directionConfirmed
                 && accessBearing != null
                 && RoutePath.headingDifference(pass.headingDegrees(), accessBearing) <= RestArea.MAX_HEADING_DIFFERENCE;
+    }
+
+    /**
+     * 경로가 이 졸음쉼터 옆을 지날 때 달리는 도로가 맞는지 판별한다.
+     * 도로종류가 '고속국도'인 곳은 고속도로를 달릴 때만 들어갈 수 있다. 그 밖의 값은 거르지 않는다.
+     */
+    public boolean fitsRoad(RoutePath.Pass pass, ExpresswayRanges.Spans expressways) {
+        if (EXPRESSWAY_ROUTE_TYPE.equals(routeType)) {
+            return !expressways.clearlyOffExpressway(pass.offsetMeters());
+        }
+        return true;
     }
 
     public static SleepArea from(JsonNode node) {

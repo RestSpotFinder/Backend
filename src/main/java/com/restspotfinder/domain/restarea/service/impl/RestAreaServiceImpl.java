@@ -49,7 +49,7 @@ public class RestAreaServiceImpl implements RestAreaService {
                 .orElseThrow(() -> new BusinessException(RouteErrorCode.NOT_FOUND));
 
         RoutePath path = RoutePath.from(route.getLineString());
-        List<RestAreaOnRoute> located = restAreaLocator.locate(path, restAreaRepository.findAll());
+        List<RestAreaOnRoute> located = restAreaLocator.locate(path, route.getExpresswaySpans(path), restAreaRepository.findAll());
 
         return IntStream.range(0, located.size())
                 .mapToObj(i -> {

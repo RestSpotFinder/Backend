@@ -25,7 +25,7 @@ public class SleepAreaService {
         Route route = routeService.getOneById(routeId);
         RoutePath path = RoutePath.from(route.getLineString());
 
-        return sleepAreaLocator.locate(path, sleepAreaRepository.findByDirectionConfirmedTrue()).stream()
+        return sleepAreaLocator.locate(path, route.getExpresswaySpans(path), sleepAreaRepository.findByDirectionConfirmedTrue()).stream()
                 .map(onRoute -> SleepAreaResponse.of(onRoute, path.lengthMeters(), route.getDurationMillis()))
                 .toList();
     }
