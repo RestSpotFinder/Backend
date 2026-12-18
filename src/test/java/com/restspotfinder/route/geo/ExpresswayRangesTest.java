@@ -62,6 +62,43 @@ class ExpresswayRangesTest {
         assertThat(ranges.encode()).isEqualTo("20-60,100-200");
     }
 
+    /** 실제 네이버 응답(2026-12-18)의 안내 코드 순서 {pointIndex, type}. 좌표는 쓰지 않는다 */
+    @Test
+    @DisplayName("실제 응답: 서울시청 → 부산시청은 한남IC 진입부터 동래IC(도시고속도로) 출구까지 한 구간이다")
+    void realSeoulToBusan() {
+        int[][] guides = {{5, 3}, {11, 3}, {35, 3}, {58, 2}, {69, 3}, {134, 121}, {154, 55}, {174, 4}, {206, 42},
+                {208, 50}, {399, 121}, {444, 41}, {1067, 41}, {1236, 41}, {1464, 41}, {1695, 41}, {3093, 41}, {3188, 41},
+                {3227, 5}, {4005, 123}, {4057, 41}, {4089, 121}, {4132, 5}, {4140, 1}, {4251, 4}, {4253, 121}, {4302, 69},
+                {4325, 121}, {4381, 3}, {4413, 88}};
+
+        assertThat(ExpresswayRanges.fromGuides(guides(guides), 4413).encode()).isEqualTo("208-4302");
+    }
+
+    @Test
+    @DisplayName("실제 응답: 서울 → 양평은 올림픽대로(도시고속도로)를 지나 강일IC~미사 구간만 고속도로다")
+    void realSeoulToYangpyeong() {
+        int[][] guides = {{1, 2}, {141, 2}, {156, 68}, {333, 50}, {357, 67}, {398, 64}, {409, 56}, {438, 56},
+                {457, 4}, {468, 5}, {483, 5}, {504, 5}, {520, 5}, {1019, 5}, {1072, 3}, {1105, 2}, {1120, 88}};
+
+        assertThat(ExpresswayRanges.fromGuides(guides(guides), 1120).encode()).isEqualTo("333-357");
+    }
+
+    @Test
+    @DisplayName("실제 응답: 춘천 → 속초(44번 국도)는 고속도로가 없다. 미시령 톨게이트도 고속도로로 보지 않는다")
+    void realChuncheonToSokcho() {
+        int[][] guides = {{1, 2}, {6, 2}, {15, 2}, {44, 13}, {47, 1}, {98, 14}, {111, 13}, {174, 1}, {188, 8},
+                {281, 5}, {301, 100}, {330, 4}, {406, 99}, {775, 91}, {913, 97}, {932, 5}, {1446, 4}, {1580, 2},
+                {2034, 121}, {2275, 14}, {2291, 2}, {2296, 3}, {2303, 3}, {2307, 88}};
+
+        ExpresswayRanges ranges = ExpresswayRanges.fromGuides(guides(guides), 2307);
+        assertThat(ranges.isKnown()).isTrue();
+        assertThat(ranges.encode()).isEmpty();
+    }
+
+    private static List<Guide> guides(int[][] pairs) {
+        return java.util.Arrays.stream(pairs).map(pair -> new Guide(pair[0], pair[1])).toList();
+    }
+
     @Test
     @DisplayName("저장 문자열에서 복원한다: null 은 정보 없음, 빈 문자열은 고속도로 없음")
     void decode() {
