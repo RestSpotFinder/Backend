@@ -1,6 +1,8 @@
 package com.restspotfinder.domain.place.service;
 
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
 import com.restspotfinder.domain.apicount.service.ApiCountService;
 import com.restspotfinder.domain.place.entity.NaverPlace;
@@ -27,6 +29,7 @@ import java.util.List;
 @Component
 public class NaverPlaceService {
     private static final int DISPLAY_COUNT = 5;
+    private static final ObjectMapper JSON = new ObjectMapper();
 
     private final ApiCountService apiCountService;
     private final RestClient restClient;
@@ -65,19 +68,26 @@ public class NaverPlaceService {
     }
 
     private JsonNode request(URI uri) {
+        String body;
         try {
-            JsonNode body = restClient.get()
+            // API HUB 는 JSON 을 text/plain 으로 보내므로 문자열로 받아 직접 파싱한다
+            body = restClient.get()
                     .uri(uri)
                     .header("X-NCP-APIGW-API-KEY-ID", clientId)
                     .header("X-NCP-APIGW-API-KEY", clientSecret)
                     .retrieve()
-                    .body(JsonNode.class);
-            if (body == null) {
-                throw new BusinessException(PlaceErrorCode.EXTERNAL_API_ERROR);
-            }
-            return body;
+                    .body(String.class);
         } catch (RestClientException e) {
             log.error("네이버 장소 검색 API 호출 실패: {}", e.getMessage());
+            throw new BusinessException(PlaceErrorCode.EXTERNAL_API_ERROR, e);
+        }
+        if (body == null || body.isBlank()) {
+            throw new BusinessException(PlaceErrorCode.EXTERNAL_API_ERROR);
+        }
+        try {
+            return JSON.readTree(body);
+        } catch (JacksonException e) {
+            log.error("네이버 장소 검색 응답을 읽지 못함: {}", e.getMessage());
             throw new BusinessException(PlaceErrorCode.EXTERNAL_API_ERROR, e);
         }
     }

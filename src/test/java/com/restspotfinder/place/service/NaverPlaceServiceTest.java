@@ -70,6 +70,23 @@ class NaverPlaceServiceTest {
     }
 
     @Test
+    @DisplayName("API HUB 는 JSON 을 text/plain 으로 보내므로 Content-Type 과 상관없이 JSON 으로 읽는다")
+    void textPlainJson() {
+        server.expect(queryParam("display", "5"))
+                .andRespond(withSuccess("""
+                        {"items":[{"title":"<b>부산역<\\/b> (고속철도)","link":"","category":"기차,철도>KTX정차역","description":"",
+                        "telephone":"","address":"부산광역시 동구 초량동 1187-1","roadAddress":"부산광역시 동구 중앙대로 206",
+                        "mapx":"1290416007","mapy":"351151869"}]}
+                        """, MediaType.parseMediaType("text/plain;charset=UTF-8")));
+
+        NaverPlace place = naverPlaceService.getPlaceListBySearchTerm("부산역").get(0);
+
+        assertThat(place.getTitle()).isEqualTo("부산역 (고속철도)");
+        assertThat(place.getMapX()).isEqualTo("129.0416007");
+        assertThat(place.getMapY()).isEqualTo("35.1151869");
+    }
+
+    @Test
     @DisplayName("좌표가 소수 형식으로 오면 그대로 쓴다")
     void decimalCoordinates() {
         server.expect(queryParam("display", "5"))
