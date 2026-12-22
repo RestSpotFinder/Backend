@@ -1980,17 +1980,6 @@
   "directionConfirmed": true
  },
  {
-  "id": 181,
-  "name": "청계",
-  "routeType": "고속국도",
-  "routeName": "서울외곽선",
-  "routeDirection": "판교기점 + 일산종점",
-  "latitude": 37.39327011,
-  "longitude": 127.0223096,
-  "accessBearing": 268,
-  "directionConfirmed": true
- },
- {
   "id": 182,
   "name": "성남",
   "routeType": "고속국도",

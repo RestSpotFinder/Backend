@@ -18,7 +18,7 @@ import static com.restspotfinder.support.AreaFixtures.label;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * 휴게소 774곳·졸음쉼터 373곳 하나하나에 대해, 그곳 옆을 곧게 지나가는 가상 도로를 만들어 판정을 확인한다.
+ * 휴게소 776곳·졸음쉼터 372곳 하나하나에 대해, 그곳 옆을 곧게 지나가는 가상 도로를 만들어 판정을 확인한다.
  * <p>
  * 도로는 대상의 진입 방위각(없으면 정북) 방향으로 달리고, 대상은 진행 방향 오른쪽 80m 에 있다.
  * 같은 도로를 반대로 달리는 경우와, 그 도로가 고속도로 / 일반도로인 경우를 모두 본다 (곳마다 4가지).
@@ -48,7 +48,7 @@ class EveryAreaDriveByTest {
     }
 
     @TestFactory
-    @DisplayName("휴게소 774곳: 진입 방향·반대 방향 × 고속도로·일반도로·정보 없음")
+    @DisplayName("휴게소 776곳: 진입 방향·반대 방향 × 고속도로·일반도로·정보 없음")
     Stream<DynamicTest> everyRestArea() {
         return AreaFixtures.restAreas().stream().map(restArea -> DynamicTest.dynamicTest(label(restArea), () -> {
             double heading = headingOf(restArea.getAccessBearing());
@@ -69,7 +69,7 @@ class EveryAreaDriveByTest {
     }
 
     @TestFactory
-    @DisplayName("졸음쉼터 373곳: 확인된 곳만, 진입 방향으로, 고속국도는 고속도로에서만")
+    @DisplayName("졸음쉼터 372곳: 확인된 곳만, 진입 방향으로, 고속국도는 고속도로에서만")
     Stream<DynamicTest> everySleepArea() {
         return AreaFixtures.sleepAreas().stream().map(sleepArea -> DynamicTest.dynamicTest(label(sleepArea), () -> {
             double heading = headingOf(sleepArea.getAccessBearing());

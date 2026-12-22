@@ -2725,13 +2725,13 @@
   "roadType": "고속도로",
   "latitude": 37.72761,
   "longitude": 127.29278,
-  "accessBearing": null
+  "accessBearing": 155
  },
  {
   "id": 290,
   "name": "평택호",
   "routeName": "서부내륙선",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "일반휴게소",
   "roadType": "고속도로",
   "latitude": 36.92346,
@@ -2742,7 +2742,7 @@
   "id": 291,
   "name": "예산예당호",
   "routeName": "서부내륙선",
-  "routeDirection": null,
+  "routeDirection": "양방향",
   "type": "일반휴게소",
   "roadType": "고속도로",
   "latitude": 36.62828,
@@ -2767,8 +2767,8 @@
   "routeDirection": "상행",
   "type": "일반휴게소",
   "roadType": "고속도로",
-  "latitude": 37.347,
-  "longitude": 126.9852,
+  "latitude": 37.39332,
+  "longitude": 127.02235,
   "accessBearing": null
  },
  {
@@ -8512,5 +8512,27 @@
   "latitude": 36.4435414,
   "longitude": 127.1983956,
   "accessBearing": 302
+ },
+ {
+  "id": 816,
+  "name": "의왕휴게소(서울)",
+  "routeName": "과천의왕간고속도로",
+  "routeDirection": null,
+  "type": "도로변휴게소",
+  "roadType": "일반도로",
+  "latitude": 37.3469966,
+  "longitude": 126.9851772,
+  "accessBearing": 38
+ },
+ {
+  "id": 817,
+  "name": "의왕휴게소(의왕)",
+  "routeName": "과천의왕간고속도로",
+  "routeDirection": null,
+  "type": "도로변휴게소",
+  "roadType": "일반도로",
+  "latitude": 37.3488258,
+  "longitude": 126.9845194,
+  "accessBearing": 218
  }
 ]

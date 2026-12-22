@@ -20,7 +20,7 @@ import static com.restspotfinder.support.AreaFixtures.label;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * 전체 휴게소(고속도로 280 + 국도·지방도 494)와 졸음쉼터 373곳의 데이터가 판정 로직의 전제를 지키는지 확인한다.
+ * 전체 휴게소(고속도로 280 + 국도·지방도 496)와 졸음쉼터 372곳의 데이터가 판정 로직의 전제를 지키는지 확인한다.
  * 실패 메시지에는 어긋난 곳의 id 와 이름을 모두 적는다.
  */
 class AreaDataIntegrityTest {
@@ -37,7 +37,7 @@ class AreaDataIntegrityTest {
     private static final Set<Long> EXPRESSWAY_WITHOUT_BEARING = Set.of(
             128L, 161L, 162L,                    // 양주, 의정부(구리), 별내(포천): DB 좌표가 실제 위치와 다름 (V20261218 마이그레이션 주석)
             279L, 280L, 282L, 283L, 285L,        // 2026 신규 휴게소 (rest_area_update 01·02): 방위각 미지정 (284 서부산(순천)은 03 에서 282°)
-            287L, 288L, 289L, 290L, 291L, 292L, 293L);
+            287L, 288L, 292L, 293L);
 
     private static double meters(double lat1, double lng1, double lat2, double lng2) {
         double dLat = Math.toRadians(lat2 - lat1);
@@ -62,14 +62,14 @@ class AreaDataIntegrityTest {
         private final List<RestArea> restAreas = AreaFixtures.restAreas();
 
         @Test
-        @DisplayName("전체 774곳: 고속도로 280, 일반도로 494")
+        @DisplayName("전체 776곳: 고속도로 280, 일반도로 496")
         void counts() {
             Map<String, Long> byRoadType = restAreas.stream()
                     .collect(Collectors.groupingBy(r -> String.valueOf(r.getRoadType()), Collectors.counting()));
 
-            assertThat(restAreas).hasSize(774);
+            assertThat(restAreas).hasSize(776);
             assertThat(byRoadType).containsExactlyInAnyOrderEntriesOf(Map.of(
-                    RestArea.ROAD_TYPE_EXPRESSWAY, 280L, RestArea.ROAD_TYPE_GENERAL, 494L));
+                    RestArea.ROAD_TYPE_EXPRESSWAY, 280L, RestArea.ROAD_TYPE_GENERAL, 496L));
         }
 
         @Test
@@ -111,7 +111,7 @@ class AreaDataIntegrityTest {
         }
 
         @Test
-        @DisplayName("방위각 없는 고속도로 단방향 휴게소는 알려진 16곳뿐이다")
+        @DisplayName("방위각 없는 고속도로 단방향 휴게소는 알려진 12곳뿐이다")
         void expresswayWithoutBearing() {
             List<Long> withoutBearing = restAreas.stream()
                     .filter(r -> RestArea.ROAD_TYPE_EXPRESSWAY.equals(r.getRoadType()))
@@ -170,10 +170,10 @@ class AreaDataIntegrityTest {
         private final List<SleepArea> sleepAreas = AreaFixtures.sleepAreas();
 
         @Test
-        @DisplayName("전체 373곳 중 방향이 확인된 288곳만 조회 대상이다")
+        @DisplayName("전체 372곳 중 방향이 확인된 287곳만 조회 대상이다")
         void counts() {
-            assertThat(sleepAreas).hasSize(373);
-            assertThat(sleepAreas).filteredOn(SleepArea::isDirectionConfirmed).hasSize(288);
+            assertThat(sleepAreas).hasSize(372);
+            assertThat(sleepAreas).filteredOn(SleepArea::isDirectionConfirmed).hasSize(287);
             assertThat(sleepAreas).extracting(SleepArea::getSleepAreaId).doesNotHaveDuplicates();
         }
 
