@@ -95,6 +95,11 @@ test {
             excludeTags 'route-comparison'
         }
     }
+    // Spring Boot 는 작업 폴더의 ./config/ 도 설정 위치로 읽는다. Windows 는 대소문자를 구분하지 않아 Config 서브모듈의
+    // application.yml(dev 프로필, ddl-auto: none)이 테스트 설정을 덮어쓰므로 classpath 설정만 읽게 한다
+    if (!project.hasProperty('includeIntegration')) {
+        systemProperty 'spring.config.location', 'classpath:/'
+    }
     // 비교 테스트용 키는 git 에 올리지 않는 route-comparison.env (KEY=값 한 줄씩) 에서 읽는다
     def routeComparisonEnv = file('route-comparison.env')
     if (project.hasProperty('routeComparison')) {
