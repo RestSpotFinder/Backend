@@ -60,14 +60,14 @@ class EveryAreaRealRoadTest {
     private final SleepAreaLocator sleepAreaLocator = new SleepAreaLocator();
 
     @TestFactory
-    @DisplayName("휴게소 774곳을 실제 도로 구간으로 확인한다")
+    @DisplayName("휴게소 776곳을 실제 도로 구간으로 확인한다")
     Stream<DynamicTest> everyRestArea() {
         return AreaFixtures.restAreas().stream()
                 .map(restArea -> DynamicTest.dynamicTest(label(restArea), () -> verify(evaluate(restArea))));
     }
 
     @TestFactory
-    @DisplayName("졸음쉼터 373곳을 실제 도로 구간으로 확인한다")
+    @DisplayName("졸음쉼터 372곳을 실제 도로 구간으로 확인한다")
     Stream<DynamicTest> everySleepArea() {
         return AreaFixtures.sleepAreas().stream()
                 .map(sleepArea -> DynamicTest.dynamicTest(label(sleepArea), () -> verify(evaluate(sleepArea))));

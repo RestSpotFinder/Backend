@@ -4,7 +4,7 @@
 
 ## 왜 필요한가
 
-`rest_area` 에 국도·지방도 휴게소 494곳이 추가된다(데이터 SQL `05_insert_national_road_rest_area.sql`).
+`rest_area` 에 국도·지방도 휴게소 496곳이 추가된다(데이터 SQL `05_insert_national_road_rest_area.sql`).
 `RestAreaLocator` 는 경로 500m 안의 좌표와 진입 방위각만 보므로, 고속도로 바로 옆 국도 휴게소가 고속도로 경로에도 나온다.
 고속도로를 달리는 중에는 들어갈 수 없는 곳이다. 반대로 국도를 달릴 때 옆 고속도로 휴게소가 나오는 경우도 있다.
 
